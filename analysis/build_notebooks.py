@@ -69,7 +69,7 @@ cell is independent; pick what you present. The same figures for the fair GNEs a
 # Overview, f-GNE: the same figures at the fair GNEs
 
 Selected GNEs from `batch_fgne.py` (lean: middle day of every month × 84 structures, 1 h,
-24 h horizon, no regularisation), all verified GNEs. Pick the points in `POINTS`; every figure
+24 h horizon, same costs as the batch incl. the quadratic p_cost), all verified GNEs. Pick the points in `POINTS`; every figure
 draws one row per point on the identical set of days, y-axes shared per column.
 
 | point | selection over $\mathcal K$ (Hall, Nax & Bolognani 2026, Table 1) |
@@ -77,7 +77,7 @@ draws one row per point on the identical set of days, y-axes shared per column.
 | `SW` | v-GNE of the same run, $\min\sum_i J_i$ (reference) |
 | `NBS` | Nash bargaining, $\max \sum_i \log(J_i(\bar x) - J_i)$ |
 | `MMloss` | maximin on gains, $\max\min_i (J_i(\bar x) - J_i)$ |
-| `v-GNE (batch)` | batch result on the same days (48 h horizon, 30 min, regularised costs) |
+| `v-GNE (batch)` | batch result on the same days (48 h horizon with 24 h lookahead, 30 min) |
 
 Compare points with `SW` of the same runs, not with the batch (different horizon and
 resolution, see `STATUS.md`). Trade volume and line loading are not stored by the lean runs.

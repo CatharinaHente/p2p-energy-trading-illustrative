@@ -283,7 +283,7 @@ def fgne_panel(points=('SW', 'NBS', 'MMloss'), mode='lean', res='1h', a1=1.0):
     network columns). All points share the same days, so rows compare one-to-one.
 
     'v-GNE (batch)' in `points` adds the batch result restricted to the same days (48 h
-    horizon, 30 min, regularised costs; see STATUS.md).
+    horizon with lookahead, 30 min; see STATUS.md).
     """
     rows = {p: ([], []) for p in points}
     files = sorted(STRUCTURES.glob(f"*/results/*/fair_gne/{res}/{'fgne_lean' if mode == 'lean' else 'fgne'}/result.json"))

@@ -28,21 +28,24 @@
 
 ## Problems and caveats (ordered by importance)
 
-1. **Regularisation is inside the batch costs.** `costs` (= `cost_eval`) includes
-   `p_cost = 1e-3 EUR/kW²h` on battery, EV and *trades* and `q_cost = 1e-4` on reactive power.
-   Per prosumer-day this is up to ~0.05–0.2 EUR (trade term largest at N = 32 in summer),
-   the same order as the median |gain| (0.1–0.6 EUR). Some "losers" may be regularisation
-   artefacts (the old `savings.ipynb` looked at this). The f-GNE runs use zero regularisation,
-   so they are clean. *Fix:* evaluate economic costs without the quadratic terms: SO side from
-   the saved schedules (post hoc), no-trade side needs a cheap re-solve (N small LPs per day,
-   no-trade schedules are not saved). Recommended before final numbers.
+1. **Quadratic cost term: modelled cost or regularisation?** Both the batch and the f-GNE
+   game contain `p_cost = 1e-3 EUR/kW²h` on battery, EV and trades (p2p/setup.py builds it
+   into the game and into `evaluated_costs`); only the extra 1e-9 solver regularisation is zero
+   in the f-GNE runs, and `q_cost` (reactive power) exists only in the batch (≈ 0 EUR). Per
+   prosumer-day the p_cost term is up to ~0.05–0.2 EUR, the order of the median |gain|.
+   Batch and f-GNE are therefore the same game and directly comparable. Decision needed for the
+   thesis text: present p_cost as a modelled cost (quadratic wear / trade friction, needs a
+   citation) — then nothing changes — or as regularisation, then re-evaluate economic costs
+   for both (SO side post hoc from schedules, no-trade side needs a re-solve).
 2. **Horizon mismatch batch vs GNE runs.** Batch: 48 h optimisation (24 h lookahead),
-   evaluated on the first 24 h, 30 min. GNE runs: 24 h, no lookahead, 1 h. Compare fair points
+   evaluated on the first 24 h, 30 min. GNE runs: 24 h, no lookahead, 1 h. On 139 N = 4 days
+   the loser pattern agrees (94 % same prosumer-days losing, loser share 21.0 vs 20.9 %), the
+   EUR amounts differ (batch: S −10 %, L +25 %). Compare fair points
    only with the SW of the same GNE run (05_gne does this; cell 4g quantifies the difference
    to the batch).
 3. **Negative total gain on 46 batch days** (min S = −1.41 EUR/day). The social optimum cannot
    lose against no trade on its own objective, so this comes from evaluation: 24 h evaluation of
-   a 48 h plan (terminal valuation of battery/EV energy), the regularisation of item 1, and the
+   a 48 h plan (terminal valuation of battery/EV energy), the p_cost term of item 1, and the
    no-trade fallback that relaxes the EV departure SOC when the standalone problem is
    infeasible (`metrics.no_trade_costs`). Worth isolating which one dominates.
 4. **MM certificates loose at N ≥ 16.** MMloss gaps 0.02–0.08 EUR against values of
