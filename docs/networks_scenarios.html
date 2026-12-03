@@ -10,6 +10,7 @@
   --c1:#c2410c; --c2:#7c3aed; --c3:#ca8a04; --c4:#0f766e; --c5:#64748b; --c6:#2563eb;
   --trade:#0b6e8a;
   --ok:#1d7a4f; --ok-soft:#e3f3ea;
+  --y2016:#2563eb; --y2020:#c2410c; --y2024:#7c3aed;
   --font-display:"Space Grotesk",system-ui,sans-serif;
   --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -18,12 +19,12 @@
   --bg:#0f1514; --surface:#161e1d; --fg:#e3ebe8; --muted:#9aaba6; --line:#2a3633; --wire:#5d6d69;
   --accent:#5ec3df; --accent-soft:#16313a;
   --c1:#fb923c; --c2:#b794f6; --c3:#facc15; --c4:#2dd4bf; --c5:#94a3b8; --c6:#7aa7ff;
-  --trade:#5ec3df; --ok:#5cc28f; --ok-soft:#15301f; color-scheme:dark}}
+  --trade:#5ec3df; --ok:#5cc28f; --ok-soft:#15301f; --y2016:#6b9af2; --y2020:#e0782c; --y2024:#a585ee; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1514; --surface:#161e1d; --fg:#e3ebe8; --muted:#9aaba6; --line:#2a3633; --wire:#5d6d69;
   --accent:#5ec3df; --accent-soft:#16313a;
   --c1:#fb923c; --c2:#b794f6; --c3:#facc15; --c4:#2dd4bf; --c5:#94a3b8; --c6:#7aa7ff;
-  --trade:#5ec3df; --ok:#5cc28f; --ok-soft:#15301f; color-scheme:dark}
+  --trade:#5ec3df; --ok:#5cc28f; --ok-soft:#15301f; --y2016:#6b9af2; --y2020:#e0782c; --y2024:#a585ee; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6}
 .wrap{max-width:1040px;margin:0 auto;padding-block:44px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:52px}
 h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.2;margin:0}
@@ -51,7 +52,7 @@ ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;max-wi
 .facts{padding:16px 18px;display:flex;flex-direction:column;gap:12px;font-size:.9rem;min-width:0}
 .facts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
 .facts dt{color:var(--muted)}
-.facts dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.facts dd{margin:0;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .facts .struct{font-family:var(--font-mono);font-size:.85rem;background:var(--accent-soft);color:var(--accent);padding:6px 8px;border-radius:6px;overflow-wrap:anywhere}
 .detail{border-top:1px solid var(--line);padding-top:10px;min-height:5.5em;color:var(--muted)}
 .detail b{color:var(--fg)}
@@ -79,6 +80,20 @@ pre{margin:0;font-family:var(--font-mono);font-size:.84rem;background:var(--surf
 .note{border-left:3px solid var(--accent);padding:2px 0 2px 14px;color:var(--muted);font-size:.92rem;max-width:72ch}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .two > div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column}
+.chartbox .controls{align-items:flex-end}
+.chartwrap{position:relative;padding:12px 14px 6px;overflow-x:auto}
+.chartwrap svg{display:block;width:100%;height:auto;min-width:560px}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .pline{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg .xhair{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+svg .pdot{stroke:var(--surface);stroke-width:2}
+svg text.lab{fill:var(--fg);font-family:var(--font-body);font-size:12px;font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:.8rem;box-shadow:0 4px 14px rgba(0,0,0,.12);min-width:150px;display:none}
+.tip b{display:block;margin-bottom:4px}
+.tip div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.tip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.legend i.yr{border-radius:0;height:2px;width:16px}
 footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
 @media (max-width:760px){.stage{grid-template-columns:1fr}.drawing{border-right:0;border-bottom:1px solid var(--line)}}
 @media (prefers-reduced-motion:no-preference){svg .tedge{transition:opacity .2s}}
@@ -89,7 +104,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
 <header style="display:flex;flex-direction:column;gap:14px">
   <div class="eyebrow">P2P energy trading · study design</div>
   <h1>Networks, prosumer populations and trading graphs</h1>
-  <p class="lede">The study runs one set of prosumers on four distribution feeders, at four population sizes and with three trading graphs. That makes 48 structures, each with its own results folder and its own 36 analysis days. Everything is selected in <code>config.py</code>.</p>
+  <p class="lede">The study runs one set of prosumers on four distribution feeders, at four population sizes and with three trading graphs. That makes 48 structures, each run in three price environments (2016, 2020, 2024). Every combination has its own results folder and its own 36 analysis days. Everything is selected in <code>config.py</code>.</p>
 </header>
 
 <section>
@@ -99,6 +114,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
       <div class="ctl"><span>Network</span><div class="seg" id="ctl-net"></div></div>
       <div class="ctl"><span>Prosumers</span><div class="seg" id="ctl-n"></div></div>
       <div class="ctl"><span>Trading graph</span><div class="seg" id="ctl-tr"></div></div>
+      <div class="ctl"><span>Price year</span><div class="seg" id="ctl-py"></div></div>
     </div>
     <div class="stage">
       <div class="drawing"><svg id="feeder" role="img" aria-label="Feeder tree with prosumers and trading links"></svg></div>
@@ -148,7 +164,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
     <div><h3>Cyclic</h3><p>A ring over the prosumer order: 1–2, 2–3, …, N–1. Every prosumer has exactly two trading partners, whatever the feeder.</p></div>
     <div><h3>kNN (k = 3)</h3><p>Each prosumer links to its three nearest prosumers by distance along the feeder (km of cable), and links are made mutual. Components are joined by their closest pair until the graph is connected. Degree is therefore at least 3 and can be higher for central prosumers.</p></div>
     <div><h3>Sparse heterogeneous</h3><p>A preferential-attachment tree (each new prosumer links to an existing one with probability ∝ degree), then extra links up to a mean degree of 2.5, again favouring well-connected prosumers. This gives a few trading hubs and many prosumers with one or two partners. The graph depends only on N and the seed (42), not on the feeder.</p></div>
-    <div><h3>Folder names</h3><p><code>&lt;network&gt;_&lt;N&gt;_&lt;graph&gt;</code>, with graph tags <code>cyclic</code>, <code>knn3</code> and <code>sparsehet2.5s42</code>. Existing IEEE33 cyclic folders keep their names.</p></div>
+    <div><h3>Folder names</h3><p><code>&lt;network&gt;_&lt;N&gt;_&lt;graph&gt;</code>, with graph tags <code>cyclic</code>, <code>knn3</code> and <code>sparsehet2.5s42</code>. A price year other than 2016 appends <code>_p2020</code> or <code>_p2024</code>. Existing IEEE33 cyclic folders keep their names.</p></div>
   </div>
   <div class="tablebox"><table id="t-graphs"></table></div>
 </section>
@@ -157,6 +173,25 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
   <h2>Analysis days</h2>
   <p>The base days are the 7th, 14th and 21st of every month of 2016 (36 days, each with a 24 h lookahead). Each network shifts them by its own offset, so the study covers 144 distinct days in total. IEEE33 keeps the original days, so existing results stay valid.</p>
   <div class="tablebox"><table id="t-dates"></table></div>
+</section>
+
+<section>
+  <h2>Price profiles</h2>
+  <p>Prices come from the same source in every year: EPEX SPOT day-ahead prices published by Fraunhofer ISE on <code>energy-charts.info</code>, cached as <code>prices/&lt;year&gt;_&lt;zone&gt;.csv</code>. <code>pricing.py</code> turns them into the three tariffs the prosumers see. The buy price is the spot price (negative values set to 0) plus a fixed retail markup for that year. The sell price is the EEG feed-in tariff for small PV (≤ 10 kWp, January rate). The P2P price is the midpoint of buy and sell.</p>
+  <p>Load, PV, heat-pump and EV profiles stay 2016 (SimBench). Each 2016 analysis day therefore takes its prices from the nearest day of the price year with the <em>same weekday</em> (at most 3 days away), so weekday and weekend price shapes line up with the 2016 load profiles. All three years are leap years, so every date exists. <code>PRICE_DAY_ALIGNMENT = 'calendar'</code> keeps month and day instead.</p>
+  <div class="chartbox">
+    <div class="controls" role="group" aria-label="Price chart">
+      <div class="ctl"><span>Tariff</span><div class="seg" id="ctl-pm"></div></div>
+    </div>
+    <div class="chartwrap" id="pchart-wrap">
+      <svg id="pchart" role="img" aria-label="Average hourly price over the 36 IEEE33 analysis days for 2016, 2020 and 2024"></svg>
+      <div class="tip" id="ptip"></div>
+    </div>
+    <div class="legend" id="plegend"></div>
+  </div>
+  <p class="note" id="pnote"></p>
+  <div class="tablebox"><table id="t-prices"></table></div>
+  <p class="note">2024 has the widest daily spread and the cheapest feed-in, so the gap between buying from the grid and buying from a peer is largest. 2020 is close to 2016 in level but has three times as many negative-price hours. The 2024 spot maximum (936 €/MWh) was a single scarcity hour on 12 December 2024 (17:00).</p>
 </section>
 
 <section>
@@ -174,15 +209,18 @@ TRADING_TOPOLOGY   = 'knn'            # 'cyclic' | 'knn' | 'sparse_hetero'
 K_NEIGHBOURS       = 3
 SPARSE_MEAN_DEGREE = 2.5
 TRADING_SEED       = 42
-DATE_OFFSET_DAYS   = {'ieee33': 0, 'lv3': 1, 'lv5': 2, 'lv6': 3}</pre>
+DATE_OFFSET_DAYS   = {'ieee33': 0, 'lv3': 1, 'lv5': 2, 'lv6': 3}
+PRICE_YEAR         = 2024             # 2016 | 2020 | 2024
+PRICE_DAY_ALIGNMENT = 'weekday'       # 'weekday' | 'calendar'</pre>
   <ul>
     <li><code>python batch_main.py</code> runs the no-trade, centralized and distributed (ADMM) cases for the structure's 36 days into <code>structures/&lt;structure&gt;/results/&lt;date&gt;/</code>.</li>
     <li>The fair GNE notebooks read the same switch and save into <code>structures/&lt;structure&gt;/results/&lt;date&gt;/fair_gne/1h/</code>. They refuse to run until <code>batch_main.py</code> has created that structure's results folder, so fair-GNE results always sit next to the existing simulations.</li>
+    <li>A new price year is downloaded from energy-charts.info on first use and cached in <code>prices/</code>. 2016, 2020 and 2024 are already cached.</li>
     <li>Larger populations (48, 64, 96) are not implemented yet; the table in <code>config.py</code> lists 4, 8, 16, 32.</li>
   </ul>
 </section>
 
-<footer>Generated from <code>network.py</code>, <code>populations/</code>, <code>trading.py</code> and <code>config.py</code> of <code>p2p-energy-trading-illustrative</code> on 2026-11-26. The feasibility runs are listed above.</footer>
+<footer>Generated from <code>network.py</code>, <code>populations/</code>, <code>trading.py</code>, <code>pricing.py</code> and <code>config.py</code> of <code>p2p-energy-trading-illustrative</code> on 2026-11-26. The feasibility runs are listed above.</footer>
 </div>
 
 <script>
@@ -194,6 +232,8 @@ const TRS = ['cyclic','knn','sparse_hetero'];
 const TR_LABEL = {cyclic:'Cyclic', knn:'kNN (k=3)', sparse_hetero:'Sparse heterogeneous'};
 const TR_TAG = {cyclic:'cyclic', knn:'knn3', sparse_hetero:'sparsehet2.5s42'};
 const OFFSET = {ieee33:0, lv3:1, lv5:2, lv6:3};
+const PYS = [2016, 2020, 2024];
+const PR = {"2016":{"buy":[24.09,23.96,23.85,23.79,23.79,23.94,24.55,25.23,25.45,25.26,25.06,24.97,24.77,24.65,24.61,24.68,24.78,25.25,25.53,25.55,25.22,24.84,24.7,24.36],"p2p":[18.2,18.13,18.08,18.05,18.05,18.12,18.43,18.77,18.88,18.78,18.68,18.64,18.54,18.48,18.46,18.5,18.55,18.78,18.92,18.93,18.76,18.58,18.5,18.34],"spot":[2.29,2.16,2.05,1.99,1.99,2.14,2.75,3.43,3.65,3.46,3.26,3.17,2.97,2.85,2.81,2.88,2.98,3.45,3.73,3.75,3.42,3.04,2.9,2.56],"feed_in":12.31,"markup":21.8,"zone":"DE-AT-LU","spot_mean_year":2.9,"spot_min":-13.0,"spot_max":10.5,"neg_hours":97,"buy_range":[21.8,31.0],"p2p_range":[17.1,21.6],"spread_mean":2.44},"2020":{"buy":[25.84,25.7,25.62,25.54,25.54,25.69,26.42,27.06,27.35,27.05,26.77,26.62,26.48,26.31,26.21,26.26,26.38,26.97,27.33,27.53,27.11,26.6,26.37,25.98],"p2p":[17.43,17.36,17.32,17.28,17.28,17.36,17.72,18.04,18.18,18.03,17.9,17.82,17.75,17.66,17.62,17.64,17.7,17.99,18.17,18.27,18.07,17.81,17.69,17.5],"spot":[2.7,2.57,2.5,2.4,2.41,2.57,3.29,3.94,4.24,3.94,3.63,3.49,3.31,3.06,2.98,3.05,3.23,3.84,4.22,4.42,3.99,3.48,3.26,2.87],"feed_in":9.02,"markup":23.1,"zone":"DE-LU","spot_mean_year":3.05,"spot_min":-8.4,"spot_max":20.0,"neg_hours":298,"buy_range":[23.1,34.5],"p2p_range":[16.1,21.8],"spread_mean":3.03},"2024":{"buy":[32.62,32.06,31.77,31.53,31.62,32.25,33.89,35.47,35.42,33.73,32.33,31.65,31.05,30.89,30.93,31.66,32.91,35.11,36.46,37.68,36.95,35.24,33.93,32.8],"p2p":[20.37,20.09,19.94,19.82,19.87,20.18,21.0,21.79,21.76,20.92,20.22,19.88,19.58,19.5,19.52,19.89,20.51,21.61,22.28,22.89,22.53,21.67,21.02,20.46],"spot":[8.12,7.56,7.27,7.03,7.12,7.75,9.39,10.97,10.92,9.23,7.82,7.08,6.4,6.15,6.15,6.99,8.37,10.61,11.96,13.18,12.45,10.74,9.43,8.3],"feed_in":8.11,"markup":24.5,"zone":"DE-LU","spot_mean_year":7.85,"spot_min":-13.5,"spot_max":93.6,"neg_hours":457,"buy_range":[24.5,69.0],"p2p_range":[16.3,38.6],"spread_mean":11.57}};
 const CAT = [
   ['Residential ++','--c1','PV + BESS + HP + EV'],
   ['Residential --','--c2','EV (some with small BESS)'],
@@ -202,7 +242,7 @@ const CAT = [
   ['Residential nothing','--c5','Demand only'],
   ['Commercial','--c6','Office, restaurants, day-round facilities']];
 const catOf = name => CAT.find(c => c[0] === name) || CAT[5];
-const state = {net:'lv5', n:16, tr:'knn', sel:null};
+const state = {net:'lv5', n:16, tr:'knn', py:2016, pm:'buy', sel:null};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = (v, d=0) => Number(v).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
 
@@ -211,7 +251,7 @@ function seg(id, values, label, key) {
   el.innerHTML = values.map(v => `<button type="button" id="${id}-${v}" data-v="${v}">${esc(label(v))}</button>`).join('');
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    state[key] = key === 'n' ? Number(b.dataset.v) : b.dataset.v; state.sel = null; render();
+    state[key] = (key === 'n' || key === 'py') ? Number(b.dataset.v) : b.dataset.v; state.sel = null; key === 'pm' ? priceChart() : render();
   });
 }
 function degreeStats(edges, n) {
@@ -223,6 +263,65 @@ function dates(net) {
   const out = [];
   for (let m = 1; m <= 12; m++) for (const d of [7,14,21]) out.push(`2016-${String(m).padStart(2,'0')}-${String(d+OFFSET[net]).padStart(2,'0')}`);
   return out;
+}
+
+// Same mapping as pricing.price_date(): nearest same-weekday day of the price year.
+function priceDate(d, year) {
+  const src = new Date(d + 'T00:00:00Z');
+  let day = new Date(Date.UTC(year, src.getUTCMonth(), src.getUTCDate()));
+  if (year === src.getUTCFullYear()) return d;
+  let shift = ((src.getUTCDay() - day.getUTCDay()) % 7 + 7) % 7;
+  if (shift > 3) shift -= 7;
+  let out = new Date(day.getTime() + shift * 864e5);
+  if (out.getUTCFullYear() !== year) out = new Date(day.getTime() + (shift > 0 ? shift - 7 : shift + 7) * 864e5);
+  return out.toISOString().slice(0, 10);
+}
+const PY_TAG = y => y === 2016 ? '' : `_p${y}`;
+const PM_LABEL = {buy:'Buy (retail)', p2p:'P2P (midpoint)', spot:'Day-ahead spot'};
+
+function priceChart() {
+  document.querySelectorAll('#ctl-pm button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.pm)));
+  const W = 760, H = 300, L = 46, R = 74, T = 24, B = 34;
+  const all = PYS.flatMap(y => PR[y][state.pm]), mx = Math.max(...all);
+  const step = [1, 2, 5, 10, 20].find(st => Math.ceil(mx / st) <= 6);
+  const lo = 0, hi = Math.ceil(mx / step) * step;
+  const X = h => L + h * (W - L - R) / 23, Y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  let s = '';
+  for (let v = lo; v <= hi + 1e-9; v += step) {
+    s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"></line><text x="${L - 8}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${v}</text>`;
+  }
+  for (let h = 0; h <= 23; h += 3) s += `<text x="${X(h).toFixed(1)}" y="${H - B + 18}" text-anchor="middle">${String(h).padStart(2,'0')}:00</text>`;
+  s += `<text x="${L - 8}" y="${T - 12}" text-anchor="end">ct/kWh</text>`;
+  const ends = PYS.map(y => ({y, v: PR[y][state.pm][23]})).sort((a, b) => b.v - a.v);
+  let last = -1e9; ends.forEach(e => { e.ly = Math.max(Y(e.v), last + 15); last = e.ly; });
+  PYS.forEach(y => {
+    const d = PR[y][state.pm].map((v, h) => `${h ? 'L' : 'M'}${X(h).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
+    s += `<path class="pline" d="${d}" style="stroke:var(--y${y})"></path>`;
+    const e = ends.find(e => e.y === y);
+    s += `<text class="lab" x="${W - R + 8}" y="${(e.ly + 4).toFixed(1)}">${y}</text>`;
+  });
+  s += `<g id="pxh" style="display:none"><line class="xhair" y1="${T}" y2="${H - B}"></line>${PYS.map(y => `<circle class="pdot" r="4.5" style="fill:var(--y${y})" data-y="${y}"></circle>`).join('')}</g>`;
+  s += `<rect id="phit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"></rect>`;
+  const svg = document.getElementById('pchart');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+  const tip = document.getElementById('ptip'), g = svg.querySelector('#pxh'), wrap = document.getElementById('pchart-wrap');
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+    const h = Math.max(0, Math.min(23, Math.round((sx - L) * 23 / (W - L - R))));
+    g.style.display = ''; g.querySelector('line').setAttribute('x1', X(h)); g.querySelector('line').setAttribute('x2', X(h));
+    g.querySelectorAll('circle').forEach(c => { const y = +c.dataset.y; c.setAttribute('cx', X(h)); c.setAttribute('cy', Y(PR[y][state.pm][h])); });
+    tip.innerHTML = `<b>${String(h).padStart(2,'0')}:00–${String(h + 1).padStart(2,'0')}:00 · ${esc(PM_LABEL[state.pm])}</b>` +
+      [...PYS].sort((a, b) => PR[b][state.pm][h] - PR[a][state.pm][h]).map(y => `<div><span><i style="--c:var(--y${y})"></i>${y}</span><span>${fmt(PR[y][state.pm][h], 2)} ct/kWh</span></div>`).join('');
+    tip.style.display = 'block';
+    const wr = wrap.getBoundingClientRect(), px = ev.clientX - wr.left;
+    tip.style.left = (px > wr.width / 2 ? px - tip.offsetWidth - 14 : px + 14) + 'px'; tip.style.top = '16px';
+  };
+  const hit = svg.querySelector('#phit');
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', () => { g.style.display = 'none'; tip.style.display = 'none'; });
+  document.getElementById('plegend').innerHTML = PYS.map(y => `<span><i class="yr" style="--c:var(--y${y})"></i>${y} (${PR[y].zone})</span>`).join('');
+  document.getElementById('pnote').textContent = `Average hourly ${PM_LABEL[state.pm].toLowerCase()} price over the 36 IEEE33 analysis days, each mapped to its same-weekday day of the price year. ` +
+    (state.pm === 'spot' ? 'Spot is shown unclipped; the buy price uses max(spot, 0).' : `Feed-in (sell) is flat: ${PYS.map(y => `${y} ${fmt(PR[y].feed_in, 2)}`).join(', ')} ct/kWh.`);
 }
 
 function drawFeeder() {
@@ -271,18 +370,20 @@ function select(k) {
 }
 
 function render() {
-  ['net','n','tr'].forEach(key => {
-    const id = {net:'ctl-net', n:'ctl-n', tr:'ctl-tr'}[key];
+  ['net','n','tr','py'].forEach(key => {
+    const id = {net:'ctl-net', n:'ctl-n', tr:'ctl-tr', py:'ctl-py'}[key];
     document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v == state[key])));
   });
   const net = D.networks[state.net], edges = D.graphs[`${state.net}_${state.n}_${state.tr}`];
   const st = degreeStats(edges, state.n), ds = dates(state.net);
-  document.getElementById('f-struct').textContent = `structures/${state.net}_${state.n}_${TR_TAG[state.tr]}/`;
+  document.getElementById('f-struct').textContent = `structures/${state.net}_${state.n}_${TR_TAG[state.tr]}${PY_TAG(state.py)}/`;
   document.getElementById('f-list').innerHTML = [
     ['Buses / lines', `${net.buses} / ${net.lines}`], ['Cable length', `${fmt(net.length_km,2)} km`],
     ['Line rating', `${fmt(net.line_limit_mva,3)} MVA`], ['Base load', `${fmt(net.base_load_kw)} kW`],
     ['Trading links', edges.length], ['Degree min / mean / max', `${st.min} / ${fmt(st.mean,2)} / ${st.max}`],
-    ['First / last day', `${ds[0].slice(5)} / ${ds[ds.length-1].slice(5)}`]]
+    ['First / last day', `${ds[0].slice(5)} / ${ds[ds.length-1].slice(5)}`],
+    ['Prices of first day', state.py === 2016 ? '2016 (same day)' : priceDate(ds[0], state.py)],
+    ['Feed-in / markup', `${fmt(PR[state.py].feed_in,2)} / ${fmt(PR[state.py].markup,1)} ct`]]
     .map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   document.getElementById('f-detail').textContent = 'Select a prosumer in the drawing to see its devices.';
   drawFeeder(); prosumerTable();
@@ -343,6 +444,19 @@ function staticTables() {
   document.getElementById('t-dates').innerHTML = `<tr><th class="l">Network</th><th>Offset</th><th class="l">Days of month</th><th class="l">First days</th><th class="l">Results folder pattern</th></tr>` +
     NETS.map(net => { const d = dates(net); return `<tr><td class="l">${NET_LABEL[net]}</td><td>+${OFFSET[net]}</td><td class="l">${[7,14,21].map(x => x + OFFSET[net]).join(', ')}</td><td class="l">${d.slice(0,3).join(', ')}, …</td><td class="l"><code>${net}_&lt;N&gt;_&lt;graph&gt;</code></td></tr>`; }).join('');
 
+  const prow = [['Bidding zone', y => PR[y].zone], ['Retail markup', y => `${fmt(PR[y].markup,1)} ct/kWh`],
+    ['Feed-in tariff (sell)', y => `${fmt(PR[y].feed_in,2)} ct/kWh`],
+    ['Spot mean (whole year)', y => `${fmt(PR[y].spot_mean_year,2)} ct/kWh`],
+    ['Spot min / max (whole year)', y => `${fmt(PR[y].spot_min,1)} / ${fmt(PR[y].spot_max,1)} ct/kWh`],
+    ['Negative-price hours', y => PR[y].neg_hours],
+    ['Buy price range (analysis days)', y => `${fmt(PR[y].buy_range[0],1)}–${fmt(PR[y].buy_range[1],1)} ct/kWh`],
+    ['P2P price range (analysis days)', y => `${fmt(PR[y].p2p_range[0],1)}–${fmt(PR[y].p2p_range[1],1)} ct/kWh`],
+    ['Mean daily buy spread', y => `${fmt(PR[y].spread_mean,2)} ct/kWh`],
+    ['First IEEE33 day → price day', y => `2016-01-07 → ${priceDate('2016-01-07', y)}`],
+    ['Folder suffix', y => y === 2016 ? '(none)' : `<code>_p${y}</code>`]];
+  document.getElementById('t-prices').innerHTML = `<tr><th></th>${PYS.map(y => `<th><span class="dot" style="--c:var(--y${y})"></span>${y}</th>`).join('')}</tr>` +
+    prow.map(([lab, f]) => `<tr><td>${lab}</td>${PYS.map(y => `<td>${f(y)}</td>`).join('')}</tr>`).join('');
+
   document.getElementById('t-feas').innerHTML = `<tr><th class="l">Network</th><th>N</th><th class="l">Day</th><th class="l">Status</th><th>Total cost €</th><th>Lowest voltage p.u.</th><th>Busiest line MVA</th><th>Line rating MVA</th><th>Loading</th></tr>` +
     D.feasibility.map(r => `<tr><td class="l">${NET_LABEL[r[0]]}</td><td>32</td><td class="l">${r[1]}</td><td class="l"><span class="pill">feasible</span></td><td>${fmt(r[2],2)}</td><td>${fmt(r[3],4)}</td><td>${fmt(r[4],3)}</td><td>${fmt(r[5],3)}</td><td>${Math.round(100*r[4]/r[5])} %</td></tr>`).join('');
 }
@@ -355,8 +469,10 @@ function legend() {
 seg('ctl-net', NETS, v => NET_LABEL[v], 'net');
 seg('ctl-n', NS, v => `N = ${v}`, 'n');
 seg('ctl-tr', TRS, v => TR_LABEL[v], 'tr');
+seg('ctl-py', PYS, v => String(v), 'py');
+seg('ctl-pm', ['buy','p2p','spot'], v => PM_LABEL[v], 'pm');
 const svgEl = document.getElementById('feeder');
 svgEl.addEventListener('click', e => { const c = e.target.closest('.pros'); if (c) select(Number(c.dataset.k)); });
 svgEl.addEventListener('keydown', e => { const c = e.target.closest('.pros'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(Number(c.dataset.k)); } });
-legend(); staticTables(); render();
+legend(); staticTables(); render(); priceChart();
 </script>

@@ -1,0 +1,1741 @@
+
+===== 2026-11-30 16:08:41  {'P2P_NETWORK': 'lv6', 'P2P_N': '8', 'P2P_TRADING': 'knn', 'P2P_PRICE_YEAR': '2024', 'P2P_K': '2'}  cases=['centralized']
+Structure : lv6_8_knn2_p2024
+Dates     : 2016-01-10 … 2016-12-24  (36 dates)
+Cases     : ['centralized']
+Settings  : {'resolution_h': 0.5, 'seed': 42, 'admm_rho': 10.0, 'admm_tolerance': 1e-05}
+
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=8.1 kW
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=18.1 kW
+  2016-01-10: computing no-trade baseline ...
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2806500
+Academic license 2806500 - for non-commercial use only - registered to ch___@ethz.ch
+  P1 no-trade cost: 8.8416 EUR
+  P2 no-trade cost: 48.0127 EUR
+  P3 no-trade cost: 3.8854 EUR
+  P4 no-trade cost: 14.1661 EUR
+  P5 no-trade cost: 16.0744 EUR
+  P6 no-trade cost: 11.7143 EUR
+  P7 no-trade cost: 14.1661 EUR
+  P8 no-trade cost: 55.7473 EUR
+  2016-01-10/centralized: running ...
+  2016-01-10/centralized:  total=172.549 EUR  TW=0.0003  NBS=0.0000  MM(d)=-0.0580  (0.5s)
+  2016-01-10/fairness: TW=0.0003  NBS=0.0000  MM(J)=55.7473  MM(d)=-0.0580  JI(J)=0.5909  JI(d)=0.0055
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=7.9 kW
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=16.0 kW
+  2016-01-17: computing no-trade baseline ...
+  P1 no-trade cost: 8.5083 EUR
+  P2 no-trade cost: 5.7781 EUR
+  P3 no-trade cost: 3.2003 EUR
+  P4 no-trade cost: 9.0178 EUR
+  P5 no-trade cost: 10.3833 EUR
+  P6 no-trade cost: 11.3802 EUR
+  P7 no-trade cost: 9.0178 EUR
+  P8 no-trade cost: 44.6595 EUR
+  2016-01-17/centralized: running ...
+  2016-01-17/centralized:  total=100.983 EUR  TW=0.0094  NBS=0.0000  MM(d)=-0.2660  (0.9s)
+  2016-01-17/fairness: TW=0.0094  NBS=0.0000  MM(J)=44.3470  MM(d)=-0.2660  JI(J)=0.5180  JI(d)=0.0010
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=8.1 kW
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.7 kW
+  2016-01-24: computing no-trade baseline ...
+  P1 no-trade cost: 4.7732 EUR
+  P2 no-trade cost: 13.8759 EUR
+  P3 no-trade cost: 3.5196 EUR
+  P4 no-trade cost: 12.5879 EUR
+  P5 no-trade cost: 14.7050 EUR
+  P6 no-trade cost: 8.9898 EUR
+  P7 no-trade cost: 12.5879 EUR
+  P8 no-trade cost: 49.1640 EUR
+  2016-01-24/centralized: running ...
+  2016-01-24/centralized:  total=120.064 EUR  TW=0.0012  NBS=0.0000  MM(d)=-0.1208  (0.6s)
+  2016-01-24/fairness: TW=0.0012  NBS=0.0000  MM(J)=48.9675  MM(d)=-0.1208  JI(J)=0.5566  JI(d)=0.0167
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.7 kW
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.3 kW
+  2016-02-10: computing no-trade baseline ...
+  P1 no-trade cost: 0.2911 EUR
+  P2 no-trade cost: 43.8364 EUR
+  P3 no-trade cost: 2.9772 EUR
+  P4 no-trade cost: 11.7046 EUR
+  P5 no-trade cost: 12.9184 EUR
+  P6 no-trade cost: 9.1985 EUR
+  P7 no-trade cost: 11.7046 EUR
+  P8 no-trade cost: 52.4403 EUR
+  2016-02-10/centralized: running ...
+  2016-02-10/centralized:  total=144.299 EUR  TW=0.0053  NBS=0.0000  MM(d)=-5.4037  (0.7s)
+  2016-02-10/fairness: TW=0.0053  NBS=0.0000  MM(J)=51.6780  MM(d)=-5.4037  JI(J)=0.5125  JI(d)=0.1159
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.5 kW
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.4 kW
+  2016-02-17: computing no-trade baseline ...
+  P1 no-trade cost: 6.0707 EUR
+  P2 no-trade cost: 57.2244 EUR
+  P3 no-trade cost: 4.4705 EUR
+  P4 no-trade cost: 8.9399 EUR
+  P5 no-trade cost: 10.8704 EUR
+  P6 no-trade cost: 9.1463 EUR
+  P7 no-trade cost: 8.9399 EUR
+  P8 no-trade cost: 61.4782 EUR
+  2016-02-17/centralized: running ...
+  2016-02-17/centralized:  total=167.058 EUR  TW=0.0005  NBS=0.0000  MM(d)=-0.1115  (0.5s)
+  2016-02-17/fairness: TW=0.0005  NBS=0.0000  MM(J)=61.2835  MM(d)=-0.1115  JI(J)=0.4687  JI(d)=0.0128
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=17.4 kW
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=13.9 kW
+  2016-02-24: computing no-trade baseline ...
+  P1 no-trade cost: 4.2794 EUR
+  P2 no-trade cost: 51.5371 EUR
+  P3 no-trade cost: 2.6594 EUR
+  P4 no-trade cost: 7.0104 EUR
+  P5 no-trade cost: 9.0795 EUR
+  P6 no-trade cost: 9.7208 EUR
+  P7 no-trade cost: 7.0104 EUR
+  P8 no-trade cost: 58.9782 EUR
+  2016-02-24/centralized: running ...
+  2016-02-24/centralized:  total=150.058 EUR  TW=0.0014  NBS=0.0000  MM(d)=-0.1465  (0.5s)
+  2016-02-24/fairness: TW=0.0014  NBS=0.0000  MM(J)=58.9776  MM(d)=-0.1465  JI(J)=0.4380  JI(d)=0.0088
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.5 kW
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.5 kW
+  2016-03-10: computing no-trade baseline ...
+  P1 no-trade cost: 7.3424 EUR
+  P2 no-trade cost: 46.5655 EUR
+  P3 no-trade cost: 2.8456 EUR
+  P4 no-trade cost: 6.4909 EUR
+  P5 no-trade cost: 7.4964 EUR
+  P6 no-trade cost: 8.5222 EUR
+  P7 no-trade cost: 6.4909 EUR
+  P8 no-trade cost: 59.8141 EUR
+  2016-03-10/centralized: running ...
+  2016-03-10/centralized:  total=145.381 EUR  TW=0.0013  NBS=0.0000  MM(d)=-0.1027  (0.5s)
+  2016-03-10/fairness: TW=0.0013  NBS=0.0000  MM(J)=59.5113  MM(d)=-0.1027  JI(J)=0.4418  JI(d)=0.0012
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.6 kW
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=16.1 kW
+  2016-03-17: computing no-trade baseline ...
+  P1 no-trade cost: 1.6370 EUR
+  P2 no-trade cost: 25.3267 EUR
+  P3 no-trade cost: 2.8120 EUR
+  P4 no-trade cost: 1.5722 EUR
+  P5 no-trade cost: 2.4076 EUR
+  P6 no-trade cost: 8.8119 EUR
+  P7 no-trade cost: 1.5722 EUR
+  P8 no-trade cost: 54.9297 EUR
+  2016-03-17/centralized: running ...
+  2016-03-17/centralized:  total=94.661 EUR  TW=0.0445  NBS=0.0000  MM(d)=-0.4464  (0.5s)
+  2016-03-17/fairness: TW=0.0445  NBS=0.0000  MM(J)=51.6055  MM(d)=-0.4464  JI(J)=0.3350  JI(d)=0.0213
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.0 kW
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=8.3 kW
+  2016-03-24: computing no-trade baseline ...
+  P1 no-trade cost: 0.0980 EUR
+  P2 no-trade cost: 17.9029 EUR
+  P3 no-trade cost: 2.5943 EUR
+  P4 no-trade cost: -1.2187 EUR
+  P5 no-trade cost: -0.7324 EUR
+  P6 no-trade cost: 7.3868 EUR
+  P7 no-trade cost: -1.2187 EUR
+  P8 no-trade cost: 57.7768 EUR
+  2016-03-24/centralized: running ...
+  2016-03-24/centralized:  total=71.238 EUR  TW=0.1374  NBS=0.0000  MM(d)=-0.1669  (0.5s)
+  2016-03-24/fairness: TW=0.1374  NBS=0.0000  MM(J)=49.5488  MM(d)=-0.1669  JI(J)=0.2238  JI(d)=0.1532
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=8.2 kW
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=13.6 kW
+  2016-04-10: computing no-trade baseline ...
+  P1 no-trade cost: 5.4207 EUR
+  P2 no-trade cost: 18.0643 EUR
+  P3 no-trade cost: 3.0633 EUR
+  P4 no-trade cost: 1.9186 EUR
+  P5 no-trade cost: 2.1840 EUR
+  P6 no-trade cost: 7.4444 EUR
+  P7 no-trade cost: 1.9186 EUR
+  P8 no-trade cost: 39.7099 EUR
+  2016-04-10/centralized: running ...
+  2016-04-10/centralized:  total=79.337 EUR  TW=0.0048  NBS=0.0000  MM(d)=-0.0094  (0.5s)
+  2016-04-10/fairness: TW=0.0048  NBS=0.0000  MM(J)=39.6468  MM(d)=-0.0094  JI(J)=0.3933  JI(d)=0.2021
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=8.6 kW
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.5 kW
+  2016-04-17: computing no-trade baseline ...
+  P1 no-trade cost: -2.0200 EUR
+  P2 no-trade cost: 9.2634 EUR
+  P3 no-trade cost: 2.3822 EUR
+  P4 no-trade cost: -1.2652 EUR
+  P5 no-trade cost: -1.7067 EUR
+  P6 no-trade cost: 7.0585 EUR
+  P7 no-trade cost: -1.2652 EUR
+  P8 no-trade cost: 34.5317 EUR
+  2016-04-17/centralized: running ...
+  2016-04-17/centralized:  total=35.436 EUR  TW=0.2457  NBS=0.0000  MM(d)=-0.0325  (0.5s)
+  2016-04-17/fairness: TW=0.2457  NBS=0.0000  MM(J)=29.0875  MM(d)=-0.0325  JI(J)=0.1625  JI(d)=0.4888
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=8.9 kW
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.7 kW
+  2016-04-24: computing no-trade baseline ...
+  P1 no-trade cost: 5.2884 EUR
+  P2 no-trade cost: 13.7462 EUR
+  P3 no-trade cost: 1.0912 EUR
+  P4 no-trade cost: -0.5695 EUR
+  P5 no-trade cost: -0.6323 EUR
+  P6 no-trade cost: 7.8025 EUR
+  P7 no-trade cost: -0.5695 EUR
+  P8 no-trade cost: 41.6314 EUR
+  2016-04-24/centralized: running ...
+  2016-04-24/centralized:  total=62.290 EUR  TW=0.0811  NBS=0.0044  MM(d)=+0.0267  (0.5s)
+  2016-04-24/fairness: TW=0.0811  NBS=0.0044  MM(J)=39.9255  MM(d)=+0.0267  JI(J)=0.2624  JI(d)=0.3780
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=17.8 kW
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=16.1 kW
+  2016-05-10: computing no-trade baseline ...
+  P1 no-trade cost: 1.7183 EUR
+  P2 no-trade cost: 59.4932 EUR
+  P3 no-trade cost: 2.3929 EUR
+  P4 no-trade cost: 0.4009 EUR
+  P5 no-trade cost: 1.2152 EUR
+  P6 no-trade cost: 9.5223 EUR
+  P7 no-trade cost: 0.4009 EUR
+  P8 no-trade cost: 62.8852 EUR
+  2016-05-10/centralized: running ...
+  2016-05-10/centralized:  total=137.221 EUR  TW=0.0059  NBS=0.0000  MM(d)=-2.6932  (0.6s)
+  2016-05-10/fairness: TW=0.0059  NBS=0.0000  MM(J)=60.7117  MM(d)=-2.6932  JI(J)=0.3275  JI(d)=0.3532
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.4 kW
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=16.6 kW
+  2016-05-17: computing no-trade baseline ...
+  P1 no-trade cost: -1.3679 EUR
+  P2 no-trade cost: 17.8024 EUR
+  P3 no-trade cost: 1.9940 EUR
+  P4 no-trade cost: -0.9677 EUR
+  P5 no-trade cost: -1.2087 EUR
+  P6 no-trade cost: 6.2807 EUR
+  P7 no-trade cost: -0.9677 EUR
+  P8 no-trade cost: 43.5256 EUR
+  2016-05-17/centralized: running ...
+  2016-05-17/centralized:  total=55.269 EUR  TW=0.1509  NBS=0.1912  MM(d)=+0.0164  (0.4s)
+  2016-05-17/fairness: TW=0.1509  NBS=0.1912  MM(J)=39.1628  MM(d)=+0.0164  JI(J)=0.2036  JI(d)=0.6699
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=17.1 kW
+Building spring scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.2 kW
+  2016-05-24: computing no-trade baseline ...
+  P1 no-trade cost: -2.1967 EUR
+  P2 no-trade cost: 26.8749 EUR
+  P3 no-trade cost: 1.0061 EUR
+  P4 no-trade cost: -1.4287 EUR
+  P5 no-trade cost: -2.3935 EUR
+  P6 no-trade cost: 8.5140 EUR
+  P7 no-trade cost: -1.4287 EUR
+  P8 no-trade cost: 40.7937 EUR
+  2016-05-24/centralized: running ...
+  2016-05-24/centralized:  total=54.389 EUR  TW=0.2201  NBS=5.8124  MM(d)=+0.1180  (0.4s)
+  2016-05-24/fairness: TW=0.2201  NBS=5.8124  MM(J)=35.1370  MM(d)=+0.1180  JI(J)=0.1967  JI(d)=0.5026
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=17.5 kW
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=13.0 kW
+  2016-06-10: computing no-trade baseline ...
+  P1 no-trade cost: -0.1716 EUR
+  P2 no-trade cost: 40.5478 EUR
+  P3 no-trade cost: 2.3996 EUR
+  P4 no-trade cost: -2.0901 EUR
+  P5 no-trade cost: -3.2059 EUR
+  P6 no-trade cost: 4.6395 EUR
+  P7 no-trade cost: -2.0901 EUR
+  P8 no-trade cost: 57.3309 EUR
+  2016-06-10/centralized: running ...
+  2016-06-10/centralized:  total=81.205 EUR  TW=0.1659  NBS=18.5687  MM(d)=+0.0624  (0.4s)
+  2016-06-10/fairness: TW=0.1659  NBS=18.5687  MM(J)=50.2501  MM(d)=+0.0624  JI(J)=0.2044  JI(d)=0.3529
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.9 kW
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=11.4 kW
+  2016-06-17: computing no-trade baseline ...
+  P1 no-trade cost: -0.5160 EUR
+  P2 no-trade cost: 33.3049 EUR
+  P3 no-trade cost: 0.9109 EUR
+  P4 no-trade cost: -1.8470 EUR
+  P5 no-trade cost: -2.3469 EUR
+  P6 no-trade cost: 5.4543 EUR
+  P7 no-trade cost: -1.8470 EUR
+  P8 no-trade cost: 48.2249 EUR
+  2016-06-17/centralized: running ...
+  2016-06-17/centralized:  total=66.007 EUR  TW=0.1885  NBS=0.0000  MM(d)=-2.8368  (1.4s)
+  2016-06-17/fairness: TW=0.1885  NBS=0.0000  MM(J)=37.8557  MM(d)=-2.8368  JI(J)=0.2366  JI(d)=0.0209
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=22.4 kW
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.0 kW
+  2016-06-24: computing no-trade baseline ...
+  P1 no-trade cost: 4.0866 EUR
+  P2 no-trade cost: 106.0551 EUR
+  P3 no-trade cost: 1.3272 EUR
+  P4 no-trade cost: 0.1209 EUR
+  P5 no-trade cost: 0.7902 EUR
+  P6 no-trade cost: 7.3261 EUR
+  P7 no-trade cost: 0.1209 EUR
+  P8 no-trade cost: 73.8801 EUR
+  2016-06-24/centralized: running ...
+  2016-06-24/centralized:  total=192.187 EUR  TW=0.0078  NBS=0.0000  MM(d)=-2.4780  (0.4s)
+  2016-06-24/fairness: TW=0.0078  NBS=0.0000  MM(J)=104.9213  MM(d)=-2.4780  JI(J)=0.2847  JI(d)=0.3354
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=11.1 kW
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=20.5 kW
+  2016-07-10: computing no-trade baseline ...
+  P1 no-trade cost: -0.3346 EUR
+  P2 no-trade cost: 34.0640 EUR
+  P3 no-trade cost: 0.9420 EUR
+  P4 no-trade cost: -0.6236 EUR
+  P5 no-trade cost: -0.0170 EUR
+  P6 no-trade cost: 4.7046 EUR
+  P7 no-trade cost: -0.6236 EUR
+  P8 no-trade cost: 41.0553 EUR
+  2016-07-10/centralized: running ...
+  2016-07-10/centralized:  total=71.959 EUR  TW=0.0910  NBS=0.0000  MM(d)=-0.0774  (0.4s)
+  2016-07-10/fairness: TW=0.0910  NBS=0.0000  MM(J)=38.1593  MM(d)=-0.0774  JI(J)=0.2596  JI(d)=0.1686
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=11.3 kW
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=18.7 kW
+  2016-07-17: computing no-trade baseline ...
+  P1 no-trade cost: -2.6335 EUR
+  P2 no-trade cost: 43.2669 EUR
+  P3 no-trade cost: 0.9111 EUR
+  P4 no-trade cost: -1.0228 EUR
+  P5 no-trade cost: -1.8513 EUR
+  P6 no-trade cost: 5.5537 EUR
+  P7 no-trade cost: -1.0228 EUR
+  P8 no-trade cost: 44.1868 EUR
+  2016-07-17/centralized: running ...
+  2016-07-17/centralized:  total=78.322 EUR  TW=0.1037  NBS=0.0000  MM(d)=-0.0142  (0.4s)
+  2016-07-17/fairness: TW=0.1037  NBS=0.0000  MM(J)=41.1909  MM(d)=-0.0142  JI(J)=0.2257  JI(d)=0.3648
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=10.4 kW
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=22.4 kW
+  2016-07-24: computing no-trade baseline ...
+  P1 no-trade cost: -1.7946 EUR
+  P2 no-trade cost: 32.7545 EUR
+  P3 no-trade cost: 1.0284 EUR
+  P4 no-trade cost: -1.7270 EUR
+  P5 no-trade cost: -1.7220 EUR
+  P6 no-trade cost: 7.0041 EUR
+  P7 no-trade cost: -1.7270 EUR
+  P8 no-trade cost: 46.0034 EUR
+  2016-07-24/centralized: running ...
+  2016-07-24/centralized:  total=65.714 EUR  TW=0.1767  NBS=11.2967  MM(d)=+0.0784  (0.4s)
+  2016-07-24/fairness: TW=0.1767  NBS=11.2967  MM(J)=41.3464  MM(d)=+0.0784  JI(J)=0.2007  JI(d)=0.6721
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=16.8 kW
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.5 kW
+  2016-08-10: computing no-trade baseline ...
+  P1 no-trade cost: -0.1801 EUR
+  P2 no-trade cost: 50.3269 EUR
+  P3 no-trade cost: 1.8037 EUR
+  P4 no-trade cost: -0.7309 EUR
+  P5 no-trade cost: -0.4451 EUR
+  P6 no-trade cost: 6.0873 EUR
+  P7 no-trade cost: -0.7309 EUR
+  P8 no-trade cost: 53.6211 EUR
+  2016-08-10/centralized: running ...
+  2016-08-10/centralized:  total=103.207 EUR  TW=0.0596  NBS=0.0000  MM(d)=-10.1109  (0.4s)
+  2016-08-10/fairness: TW=0.0596  NBS=0.0000  MM(J)=49.3898  MM(d)=-10.1109  JI(J)=0.2814  JI(d)=0.1243
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=16.7 kW
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=18.2 kW
+  2016-08-17: computing no-trade baseline ...
+  P1 no-trade cost: -1.7902 EUR
+  P2 no-trade cost: 59.9416 EUR
+  P3 no-trade cost: 4.3118 EUR
+  P4 no-trade cost: -1.5256 EUR
+  P5 no-trade cost: -1.1196 EUR
+  P6 no-trade cost: 7.0454 EUR
+  P7 no-trade cost: -1.5256 EUR
+  P8 no-trade cost: 57.3422 EUR
+  2016-08-17/centralized: running ...
+  2016-08-17/centralized:  total=101.367 EUR  TW=0.1737  NBS=0.0000  MM(d)=-0.0839  (0.4s)
+  2016-08-17/fairness: TW=0.1737  NBS=0.0000  MM(J)=54.5158  MM(d)=-0.0839  JI(J)=0.2356  JI(d)=0.5200
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=13.6 kW
+Building summer scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=13.4 kW
+  2016-08-24: computing no-trade baseline ...
+  P1 no-trade cost: 1.8964 EUR
+  P2 no-trade cost: 42.5089 EUR
+  P3 no-trade cost: 0.5511 EUR
+  P4 no-trade cost: -1.3576 EUR
+  P5 no-trade cost: -1.8969 EUR
+  P6 no-trade cost: 5.1657 EUR
+  P7 no-trade cost: -1.3576 EUR
+  P8 no-trade cost: 54.3968 EUR
+  2016-08-24/centralized: running ...
+  2016-08-24/centralized:  total=93.065 EUR  TW=0.0685  NBS=0.0000  MM(d)=-0.1938  (0.4s)
+  2016-08-24/fairness: TW=0.0685  NBS=0.0000  MM(J)=50.7190  MM(d)=-0.1938  JI(J)=0.2508  JI(d)=0.3268
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.4 kW
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=9.9 kW
+  2016-09-10: computing no-trade baseline ...
+  P1 no-trade cost: -0.0096 EUR
+  P2 no-trade cost: 34.1447 EUR
+  P3 no-trade cost: 1.2524 EUR
+  P4 no-trade cost: -1.2473 EUR
+  P5 no-trade cost: -0.3726 EUR
+  P6 no-trade cost: 6.5230 EUR
+  P7 no-trade cost: -1.2473 EUR
+  P8 no-trade cost: 61.7725 EUR
+  2016-09-10/centralized: running ...
+  2016-09-10/centralized:  total=95.245 EUR  TW=0.0553  NBS=0.0000  MM(d)=-79.1847  (0.4s)
+  2016-09-10/fairness: TW=0.0553  NBS=0.0000  MM(J)=55.6553  MM(d)=-79.1847  JI(J)=0.2673  JI(d)=0.1337
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=13.9 kW
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=9.7 kW
+  2016-09-17: computing no-trade baseline ...
+  P1 no-trade cost: -0.0374 EUR
+  P2 no-trade cost: 38.3104 EUR
+  P3 no-trade cost: 1.6685 EUR
+  P4 no-trade cost: -0.2237 EUR
+  P5 no-trade cost: 0.4993 EUR
+  P6 no-trade cost: 6.6832 EUR
+  P7 no-trade cost: -0.2237 EUR
+  P8 no-trade cost: 59.7998 EUR
+  2016-09-17/centralized: running ...
+  2016-09-17/centralized:  total=103.972 EUR  TW=0.0235  NBS=0.0000  MM(d)=-24.5651  (0.4s)
+  2016-09-17/fairness: TW=0.0235  NBS=0.0000  MM(J)=55.8191  MM(d)=-24.5651  JI(J)=0.2981  JI(d)=0.2416
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=12.9 kW
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=9.7 kW
+  2016-09-24: computing no-trade baseline ...
+  P1 no-trade cost: 9.0196 EUR
+  P2 no-trade cost: 34.9901 EUR
+  P3 no-trade cost: 1.3904 EUR
+  P4 no-trade cost: -0.3733 EUR
+  P5 no-trade cost: 0.7998 EUR
+  P6 no-trade cost: 7.9287 EUR
+  P7 no-trade cost: -0.3733 EUR
+  P8 no-trade cost: 56.4318 EUR
+  2016-09-24/centralized: running ...
+  2016-09-24/centralized:  total=109.024 EUR  TW=0.0072  NBS=0.0000  MM(d)=-3.5158  (0.4s)
+  2016-09-24/fairness: TW=0.0072  NBS=0.0000  MM(J)=52.8711  MM(d)=-3.5158  JI(J)=0.3586  JI(d)=0.3316
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.2 kW
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=12.7 kW
+  2016-10-10: computing no-trade baseline ...
+  P1 no-trade cost: 1.4991 EUR
+  P2 no-trade cost: 54.8338 EUR
+  P3 no-trade cost: 2.9437 EUR
+  P4 no-trade cost: 1.7230 EUR
+  P5 no-trade cost: 2.6753 EUR
+  P6 no-trade cost: 8.6160 EUR
+  P7 no-trade cost: 1.7230 EUR
+  P8 no-trade cost: 52.4087 EUR
+  2016-10-10/centralized: running ...
+  2016-10-10/centralized:  total=124.192 EUR  TW=0.0176  NBS=0.0000  MM(d)=-0.9072  (0.4s)
+  2016-10-10/fairness: TW=0.0176  NBS=0.0000  MM(J)=53.4264  MM(d)=-0.9072  JI(J)=0.3583  JI(d)=0.2821
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=12.9 kW
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=13.8 kW
+  2016-10-17: computing no-trade baseline ...
+  P1 no-trade cost: 0.1681 EUR
+  P2 no-trade cost: 47.9278 EUR
+  P3 no-trade cost: 3.5804 EUR
+  P4 no-trade cost: 2.8387 EUR
+  P5 no-trade cost: 4.0372 EUR
+  P6 no-trade cost: 6.4102 EUR
+  P7 no-trade cost: 2.8387 EUR
+  P8 no-trade cost: 54.9790 EUR
+  2016-10-17/centralized: running ...
+  2016-10-17/centralized:  total=119.486 EUR  TW=0.0268  NBS=0.0000  MM(d)=-9.9481  (0.4s)
+  2016-10-17/fairness: TW=0.0268  NBS=0.0000  MM(J)=51.2367  MM(d)=-9.9481  JI(J)=0.3732  JI(d)=0.1342
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.1 kW
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.1 kW
+  2016-10-24: computing no-trade baseline ...
+  P1 no-trade cost: 4.3198 EUR
+  P2 no-trade cost: 66.3074 EUR
+  P3 no-trade cost: 3.3143 EUR
+  P4 no-trade cost: 6.5613 EUR
+  P5 no-trade cost: 8.3023 EUR
+  P6 no-trade cost: 6.0359 EUR
+  P7 no-trade cost: 6.5613 EUR
+  P8 no-trade cost: 65.5010 EUR
+  2016-10-24/centralized: running ...
+  2016-10-24/centralized:  total=166.138 EUR  TW=0.0046  NBS=0.0000  MM(d)=-0.1104  (0.4s)
+  2016-10-24/fairness: TW=0.0046  NBS=0.0000  MM(J)=65.9111  MM(d)=-0.1104  JI(J)=0.3981  JI(d)=0.0868
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=16.1 kW
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.0 kW
+  2016-11-10: computing no-trade baseline ...
+  P1 no-trade cost: 3.6959 EUR
+  P2 no-trade cost: 77.4258 EUR
+  P3 no-trade cost: 4.2514 EUR
+  P4 no-trade cost: 5.8677 EUR
+  P5 no-trade cost: 7.8150 EUR
+  P6 no-trade cost: 9.4928 EUR
+  P7 no-trade cost: 5.8677 EUR
+  P8 no-trade cost: 77.5243 EUR
+  2016-11-10/centralized: running ...
+  2016-11-10/centralized:  total=188.306 EUR  TW=0.0189  NBS=0.0000  MM(d)=-0.3094  (0.5s)
+  2016-11-10/fairness: TW=0.0189  NBS=0.0000  MM(J)=76.5260  MM(d)=-0.3094  JI(J)=0.3901  JI(d)=0.0830
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=15.7 kW
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.3 kW
+  2016-11-17: computing no-trade baseline ...
+  P1 no-trade cost: 0.3690 EUR
+  P2 no-trade cost: 57.2767 EUR
+  P3 no-trade cost: 3.4429 EUR
+  P4 no-trade cost: 4.3352 EUR
+  P5 no-trade cost: 5.5252 EUR
+  P6 no-trade cost: 8.8894 EUR
+  P7 no-trade cost: 4.3352 EUR
+  P8 no-trade cost: 67.5683 EUR
+  2016-11-17/centralized: running ...
+  2016-11-17/centralized:  total=151.107 EUR  TW=0.0042  NBS=0.0000  MM(d)=-4.5743  (0.5s)
+  2016-11-17/fairness: TW=0.0042  NBS=0.0000  MM(J)=65.9296  MM(d)=-4.5743  JI(J)=0.3729  JI(d)=0.1319
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=13.3 kW
+Building autumn scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.1 kW
+  2016-11-24: computing no-trade baseline ...
+  P1 no-trade cost: 0.1868 EUR
+  P2 no-trade cost: 64.0826 EUR
+  P3 no-trade cost: 1.7077 EUR
+  P4 no-trade cost: 12.4088 EUR
+  P5 no-trade cost: 14.3931 EUR
+  P6 no-trade cost: 8.6974 EUR
+  P7 no-trade cost: 12.4088 EUR
+  P8 no-trade cost: 79.8397 EUR
+  2016-11-24/centralized: running ...
+  2016-11-24/centralized:  total=192.618 EUR  TW=0.0057  NBS=0.0000  MM(d)=-14.0282  (0.5s)
+  2016-11-24/fairness: TW=0.0057  NBS=0.0000  MM(J)=78.3634  MM(d)=-14.0282  JI(J)=0.4305  JI(d)=0.1198
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.6 kW
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=8.4 kW
+  2016-12-10: computing no-trade baseline ...
+  P1 no-trade cost: 5.7988 EUR
+  P2 no-trade cost: 45.2279 EUR
+  P3 no-trade cost: 4.3322 EUR
+  P4 no-trade cost: 12.9030 EUR
+  P5 no-trade cost: 14.9028 EUR
+  P6 no-trade cost: 8.6541 EUR
+  P7 no-trade cost: 12.9030 EUR
+  P8 no-trade cost: 71.8334 EUR
+  2016-12-10/centralized: running ...
+  2016-12-10/centralized:  total=176.309 EUR  TW=0.0014  NBS=0.0000  MM(d)=-0.0000  (0.4s)
+  2016-12-10/fairness: TW=0.0014  NBS=0.0000  MM(J)=71.8334  MM(d)=-0.0000  JI(J)=0.4929  JI(d)=0.3403
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=14.4 kW
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+    ⚠ No EV activity detected — using fallback schedule
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+    ⚠ No EV activity detected — using fallback schedule
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=8.8 kW
+  2016-12-17: computing no-trade baseline ...
+  P1 no-trade cost: 5.3730 EUR
+  P2 no-trade cost: 68.2734 EUR
+  P3 no-trade cost: 3.1940 EUR
+  P4 no-trade cost: 13.4916 EUR
+  P5 no-trade cost: 15.7159 EUR
+  P6 no-trade cost: 9.1196 EUR
+  P7 no-trade cost: 13.4916 EUR
+  P8 no-trade cost: 75.6136 EUR
+  2016-12-17/centralized: running ...
+  2016-12-17/centralized:  total=204.179 EUR  TW=0.0005  NBS=0.0000  MM(d)=-0.4787  (0.4s)
+  2016-12-17/fairness: TW=0.0005  NBS=0.0000  MM(J)=74.5235  MM(d)=-0.4787  JI(J)=0.4787  JI(d)=0.0391
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=13.5 kW
+Building winter scenario (T=48, dt=0.5h, resolution=30min)...
+  Downloading DWD temperature...
+  Prices 2024: loaded from cache
+  P1: Residential ++ (bus 46)
+    HP: Air_Alternative_1 (Air alternative, Hanover)
+  P2: Office building (bus 11)
+    ⚠ No EV activity detected — using fallback schedule
+  P3: Residential HP only (bus 51)
+    HP: Air_Semi-Parallel_1 (Air semi-parallel, Hanover)
+  P4: Residential PV only (bus 5)
+  P5: Residential ++ (bus 9)
+    HP: Air_Semi-Parallel_2 (Air semi-parallel, Lübeck)
+  P6: Residential -- (bus 13)
+    ⚠ No EV activity detected — using fallback schedule
+  P7: Residential PV only (bus 27)
+  P8: Restaurant large (bus 30)
+  Done. N=8, T=48, dt=0.5h, max_demand=8.6 kW
+  2016-12-24: computing no-trade baseline ...
+  P1 no-trade cost: 9.6349 EUR
+  P2 no-trade cost: 42.2576 EUR
+  P3 no-trade cost: 5.2207 EUR
+  P4 no-trade cost: 11.6509 EUR
+  P5 no-trade cost: 13.3218 EUR
+  P6 no-trade cost: 12.2828 EUR
+  P7 no-trade cost: 11.6509 EUR
+  P8 no-trade cost: 56.0712 EUR
+  2016-12-24/centralized: running ...
+  2016-12-24/centralized:  total=162.086 EUR  TW=0.0000  NBS=0.0000  MM(d)=-0.0011  (0.3s)
+  2016-12-24/fairness: TW=0.0000  NBS=0.0000  MM(J)=56.0712  MM(d)=-0.0011  JI(J)=0.5813  JI(d)=0.0010
+
+════════════════════════════════════════════════════════════════════════════════
+Summary — structure: lv6_8_knn2_p2024  (36/36 dates)
+────────────────────────────────────────────────────────────────────────────────
+                TW      NBS        MM      JI        Var     d_MM    d_JI     d_Var
+date                                                                               
+2016-01-10  0.0003   0.0000   55.7473  0.5909   322.0180  -0.0580  0.0055    0.0005
+2016-01-17  0.0094   0.0000   44.3470  0.5180   148.2588  -0.2660  0.0010    0.0110
+2016-01-24  0.0012   0.0000   48.9675  0.5566   179.4613  -0.1208  0.0167    0.0022
+2016-02-10  0.0053   0.0000   51.6780  0.5125   309.4140  -5.4037  0.1159    3.2289
+2016-02-17  0.0005   0.0000   61.2835  0.4687   494.3663  -0.1115  0.0128    0.0021
+2016-02-24  0.0014   0.0000   58.9776  0.4380   451.5317  -0.1465  0.0088    0.0033
+2016-03-10  0.0013   0.0000   59.5113  0.4418   417.1976  -0.1027  0.0012    0.0026
+2016-03-17  0.0445   0.0000   51.6055  0.3350   277.8949  -0.4464  0.0213    0.1006
+2016-03-24  0.1374   0.0000   49.5488  0.2238   274.9363  -0.1669  0.1532    8.7669
+2016-04-10  0.0048   0.0000   39.6468  0.3933   151.7199  -0.0094  0.2021    0.0002
+2016-04-17  0.2457   0.0000   29.0875  0.1625   101.1505  -0.0325  0.4888    0.1373
+2016-04-24  0.0811   0.0044   39.9255  0.2624   170.4355   0.0267  0.3780    0.3412
+2016-05-10  0.0059   0.0000   60.7117  0.3275   604.2476  -2.6932  0.3532    1.0940
+2016-05-17  0.1509   0.1912   39.1628  0.2036   186.7298   0.0164  0.6699    0.0725
+2016-05-24  0.2201   5.8124   35.1370  0.1967   188.7972   0.1180  0.5026    0.1998
+2016-06-10  0.1659  18.5687   50.2501  0.2044   401.0255   0.0624  0.3529    0.9713
+2016-06-17  0.1885   0.0000   37.8557  0.2366   219.6669  -2.8368  0.0209    1.2530
+2016-06-24  0.0078   0.0000  104.9213  0.2847  1449.6911  -2.4780  0.3354    0.9517
+2016-07-10  0.0910   0.0000   38.1593  0.2596   230.7802  -0.0774  0.1686   67.7587
+2016-07-17  0.1037   0.0000   41.1909  0.2257   328.8391  -0.0142  0.3648    0.2830
+2016-07-24  0.1767  11.2967   41.3464  0.2007   268.6439   0.0784  0.6721    0.0990
+2016-08-10  0.0596   0.0000   49.3898  0.2814   425.0588 -10.1109  0.1243   11.4158
+2016-08-17  0.1737   0.0000   54.5158  0.2356   520.9887  -0.0839  0.5200    0.1972
+2016-08-24  0.0685   0.0000   50.7190  0.2508   404.2041  -0.1938  0.3268    0.0509
+2016-09-10  0.0553   0.0000   55.6553  0.2673   388.5698 -79.1847  0.1337  679.6488
+2016-09-17  0.0235   0.0000   55.8191  0.2981   397.8022 -24.5651  0.2416   61.4602
+2016-09-24  0.0072   0.0000   52.8711  0.3586   332.2236  -3.5158  0.3316    2.0086
+2016-10-10  0.0176   0.0000   53.4264  0.3583   431.6197  -0.9072  0.2821    0.1676
+2016-10-17  0.0268   0.0000   51.2367  0.3732   374.6492  -9.9481  0.1342   10.7405
+2016-10-24  0.0046   0.0000   65.9111  0.3981   652.1363  -0.1104  0.0868    0.0032
+2016-11-10  0.0189   0.0000   76.5260  0.3901   866.0996  -0.3094  0.0830    0.0225
+2016-11-17  0.0042   0.0000   65.9296  0.3729   599.9486  -4.5743  0.1319    2.2782
+2016-11-24  0.0057   0.0000   78.3634  0.4305   767.0135 -14.0282  0.1198   21.6564
+2016-12-10  0.0014   0.0000   71.8334  0.4929   499.7359  -0.0000  0.3403    0.0000
+2016-12-17  0.0005   0.0000   74.5235  0.4787   709.4167  -0.4787  0.0391    0.0311
+2016-12-24  0.0000   0.0000   56.0712  0.5813   295.6801  -0.0011  0.0010    0.0000
+────────────────────────────────────────────────────────────────────────────────
+Means:
+TW         0.0586
+NBS        0.9965
+MM        54.2181
+JI         0.3503
+Var      412.2765
+d_MM      -4.5187
+d_JI       0.2151
+d_Var     24.3045
+════════════════════════════════════════════════════════════════════════════════
+
+Aggregate saved → structures/lv6_8_knn2_p2024/results/summary.json

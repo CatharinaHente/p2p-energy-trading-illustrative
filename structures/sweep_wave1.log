@@ -1,0 +1,81 @@
+36 scenarios, 33 to run, 4 parallel, cases=['centralized']
+[1/33] ieee33_4_cyclic_p2020            36/36 days, 0 infeasible, 12.3 min  ok   (elapsed 0.20 h)
+[2/33] lv3_4_cyclic_p2024               36/36 days, 0 infeasible, 25.2 min  ok   (elapsed 0.42 h)
+[3/33] lv3_4_cyclic_p2020               36/36 days, 0 infeasible, 25.2 min  ok   (elapsed 0.42 h)
+[4/33] ieee33_4_cyclic_p2024            36/36 days, 0 infeasible, 25.3 min  ok   (elapsed 0.42 h)
+[5/33] lv5_4_cyclic                     36/36 days, 0 infeasible, 15.2 min  ok   (elapsed 0.46 h)
+[6/33] lv5_4_cyclic_p2024               36/36 days, 0 infeasible, 2.3 min  ok   (elapsed 0.46 h)
+[7/33] lv5_4_cyclic_p2020               36/36 days, 0 infeasible, 2.3 min  ok   (elapsed 0.46 h)
+[8/33] lv6_4_cyclic                     36/36 days, 0 infeasible, 2.2 min  ok   (elapsed 0.46 h)
+[9/33] lv6_4_cyclic_p2024               11/36 days, 0 infeasible, 8.8 min  FAILED (exit 1, see sweep.log)   (elapsed 0.60 h)
+[10/33] lv6_4_cyclic_p2020               36/36 days, 0 infeasible, 11.3 min  ok   (elapsed 0.65 h)
+[11/33] ieee33_8_cyclic_p2024            3/36 days, 0 infeasible, 11.2 min  FAILED (exit 1, see sweep.log)   (elapsed 0.83 h)
+[12/33] ieee33_8_knn2_p2020              14/36 days, 0 infeasible, 13.6 min  FAILED (exit 1, see sweep.log)   (elapsed 0.83 h)
+[13/33] ieee33_8_cyclic_p2020            28/36 days, 0 infeasible, 22.4 min  FAILED (exit 1, see sweep.log)   (elapsed 0.83 h)
+[14/33] ieee33_8_knn2                    20/36 days, 0 infeasible, 22.4 min  FAILED (exit 1, see sweep.log)   (elapsed 0.83 h)
+[15/33] lv3_8_cyclic                     36/36 days, 0 infeasible, 9.4 min  ok   (elapsed 0.99 h)
+[16/33] lv3_8_cyclic_p2020               36/36 days, 0 infeasible, 9.4 min  ok   (elapsed 0.99 h)
+[17/33] lv3_8_knn2                       36/36 days, 0 infeasible, 9.5 min  ok   (elapsed 0.99 h)
+[18/33] ieee33_8_knn2_p2024              36/36 days, 0 infeasible, 11.2 min  ok   (elapsed 1.02 h)
+[19/33] lv3_8_cyclic_p2024               36/36 days, 0 infeasible, 3.1 min  ok   (elapsed 1.04 h)
+[20/33] lv3_8_knn2_p2020                 36/36 days, 0 infeasible, 3.2 min  ok   (elapsed 1.04 h)
+[21/33] lv3_8_knn2_p2024                 36/36 days, 0 infeasible, 3.2 min  ok   (elapsed 1.04 h)
+[22/33] lv5_8_cyclic                     36/36 days, 0 infeasible, 2.7 min  ok   (elapsed 1.06 h)
+[23/33] lv5_8_knn2                       36/36 days, 0 infeasible, 2.1 min  ok   (elapsed 1.07 h)
+[24/33] lv5_8_cyclic_p2020               36/36 days, 0 infeasible, 2.0 min  ok   (elapsed 1.07 h)
+[25/33] lv5_8_knn2_p2020                 36/36 days, 0 infeasible, 1.9 min  ok   (elapsed 1.07 h)
+[26/33] lv5_8_cyclic_p2024               36/36 days, 0 infeasible, 2.6 min  ok   (elapsed 1.11 h)
+[27/33] lv5_8_knn2_p2024                 36/36 days, 0 infeasible, 2.6 min  ok   (elapsed 1.12 h)
+[28/33] lv6_8_cyclic                     36/36 days, 0 infeasible, 2.6 min  ok   (elapsed 1.12 h)
+[29/33] lv6_8_knn2                       36/36 days, 0 infeasible, 2.6 min  ok   (elapsed 1.12 h)
+[30/33] lv6_8_cyclic_p2020               36/36 days, 0 infeasible, 2.6 min  ok   (elapsed 1.15 h)
+[31/33] lv6_8_cyclic_p2024               36/36 days, 0 infeasible, 2.4 min  ok   (elapsed 1.16 h)
+[32/33] lv6_8_knn2_p2020                 36/36 days, 0 infeasible, 2.4 min  ok   (elapsed 1.16 h)
+[33/33] lv6_8_knn2_p2024                 36/36 days, 0 infeasible, 2.3 min  ok   (elapsed 1.16 h)
+
+Retry 1/3 of 5 failed scenarios in 10 min ...
+  lv6_4_cyclic_p2024               36/36 days  ok
+  ieee33_8_cyclic_p2024            36/36 days  ok
+  ieee33_8_knn2_p2020              36/36 days  ok
+  ieee33_8_cyclic_p2020            36/36 days  ok
+  ieee33_8_knn2                    36/36 days  ok
+
+structure                          done  infeas
+ieee33_4_cyclic                   36/36        0  ok
+ieee33_4_cyclic_p2020             36/36        0  ok
+ieee33_4_cyclic_p2024             36/36        0  ok
+lv3_4_cyclic                      36/36        0  ok
+lv3_4_cyclic_p2020                36/36        0  ok
+lv3_4_cyclic_p2024                36/36        0  ok
+lv5_4_cyclic                      36/36        0  ok
+lv5_4_cyclic_p2020                36/36        0  ok
+lv5_4_cyclic_p2024                36/36        0  ok
+lv6_4_cyclic                      36/36        0  ok
+lv6_4_cyclic_p2020                36/36        0  ok
+lv6_4_cyclic_p2024                36/36        0  ok
+ieee33_8_cyclic                   36/36        0  ok
+ieee33_8_knn2                     36/36        0  ok
+ieee33_8_cyclic_p2020             36/36        0  ok
+ieee33_8_knn2_p2020               36/36        0  ok
+ieee33_8_cyclic_p2024             36/36        0  ok
+ieee33_8_knn2_p2024               36/36        0  ok
+lv3_8_cyclic                      36/36        0  ok
+lv3_8_knn2                        36/36        0  ok
+lv3_8_cyclic_p2020                36/36        0  ok
+lv3_8_knn2_p2020                  36/36        0  ok
+lv3_8_cyclic_p2024                36/36        0  ok
+lv3_8_knn2_p2024                  36/36        0  ok
+lv5_8_cyclic                      36/36        0  ok
+lv5_8_knn2                        36/36        0  ok
+lv5_8_cyclic_p2020                36/36        0  ok
+lv5_8_knn2_p2020                  36/36        0  ok
+lv5_8_cyclic_p2024                36/36        0  ok
+lv5_8_knn2_p2024                  36/36        0  ok
+lv6_8_cyclic                      36/36        0  ok
+lv6_8_knn2                        36/36        0  ok
+lv6_8_cyclic_p2020                36/36        0  ok
+lv6_8_knn2_p2020                  36/36        0  ok
+lv6_8_cyclic_p2024                36/36        0  ok
+lv6_8_knn2_p2024                  36/36        0  ok
+
+1296/1296 scenario-days finished (36 scenarios)

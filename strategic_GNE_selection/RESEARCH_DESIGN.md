@@ -2,7 +2,7 @@
 
 ## Objective
 
-Study whether fairness-oriented equilibrium selection improves the distribution of electricity-trading benefits, without exhaustive parametric critical-region enumeration. Focus on the cyclic four-prosumer IEEE33 active-only bilateral game, 24-hour horizon and 1-hour resolution, and subsequently test promising candidates at 30-minute resolution.
+Study whether fairness-oriented equilibrium selection improves the distribution of electricity-trading benefits, without exhaustive parametric critical-region enumeration. The game is the active-only bilateral game of the structure selected in `config.py` (network, population size, trading graph, price year), 24-hour horizon and 1-hour resolution, on one of that network's analysis days (`config.gne_date()`); promising candidates are subsequently tested at 30-minute resolution. The method was developed on the cyclic four-prosumer IEEE33 game; the first extension is to N = 4 and N = 8 on all four networks.
 
 ## Mathematical foundation
 
@@ -24,7 +24,7 @@ Exact bilateral trading reciprocity means changing a trade unilaterally may be i
 
 ## Outputs
 
-Per date, the demo writes `structures/ieee33_4_cyclic/results/<date>/fair_gne/1h/selection/` with `comparison.csv` (all candidate fairness scores and GNE status), `experiment_manifest.json` (model SHA256, settings, paths), the candidate `.npz` dispatches and `diagnostics/cost_audit.json`. Existing same-day simulation JSON files remain unchanged and are only used as context.
+Per structure and date, the demo writes `structures/<structure>/results/<date>/fair_gne/1h/selection/` with `comparison.csv` (all candidate fairness scores and GNE status), `experiment_manifest.json` (model SHA256, settings, paths), the candidate `.npz` dispatches and `diagnostics/cost_audit.json`. Existing same-day simulation JSON files remain unchanged and are only used as context.
 
 ## Key cautions
 

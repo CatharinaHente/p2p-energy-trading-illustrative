@@ -13,7 +13,7 @@ Result layout:
 Usage: python batch_main.py
 """
 from pathlib import Path
-import json, time
+import json, os, time
 import numpy as np
 
 from scenarios     import make_scenario_date, make_scenario_horizon
@@ -34,8 +34,11 @@ STRUCTURE = structure_name()   # e.g. ieee33_4_cyclic, lv5_16_knn3 (see config.p
 
 # 7th, 14th, 21st of each month (36 days), shifted per network (config.py)
 DATES = analysis_dates()
+if os.environ.get('P2P_MAX_DATES'):            # smoke test (batch_sweep.py)
+    DATES = DATES[:int(os.environ['P2P_MAX_DATES'])]
 
-CASES = ['centralized', 'distributed']
+# P2P_CASES=centralized skips the ADMM run (a check of the centralized result)
+CASES = os.environ.get('P2P_CASES', 'centralized,distributed').split(',')
 
 SETTINGS = dict(
     resolution_h   = 0.5,

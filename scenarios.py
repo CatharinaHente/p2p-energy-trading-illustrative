@@ -28,6 +28,7 @@ import random
 import urllib.request
 import zipfile
 
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from importlib import import_module
@@ -166,7 +167,23 @@ def _load_profiles():
     return lp, rp
 
 
+_WEATHER_DIR = Path(__file__).resolve().parent / 'weather'
+
+
 def _dwd_temperature(station_id, year=2016):
+    """DWD hourly temperature upsampled to 15-min (35136 steps), cached in weather/."""
+    cache = _WEATHER_DIR / f'dwd_{station_id:05d}_{year}.csv'
+    if cache.exists():
+        return pd.read_csv(cache, index_col='datetime', parse_dates=True)
+    df = _dwd_download(station_id, year)
+    _WEATHER_DIR.mkdir(exist_ok=True)
+    tmp = cache.with_suffix('.tmp')
+    df.to_csv(tmp)
+    tmp.replace(cache)                    # atomic: parallel runs never read half a file
+    return df
+
+
+def _dwd_download(station_id, year=2016):
     """Download DWD hourly temperature and upsample to 15-min (35136 steps)."""
     base = ('https://opendata.dwd.de/climate_environment/CDC/'
             'observations_germany/climate/hourly/air_temperature/historical/')

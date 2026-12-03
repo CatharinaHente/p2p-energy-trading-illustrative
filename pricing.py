@@ -45,6 +45,13 @@ Usage
 ─────
     from pricing import get_day_prices, PRICE_YEAR
     buy, sell, p2p = get_day_prices('2016-01-15', resolution_h=0.5)
+
+Price year vs. profile year
+──────────────────────────
+Load/PV profiles are 2016 (SimBench); dates are always given as 2016 days.
+price_date() maps such a day into the price year: 'weekday' alignment picks
+the nearest day with the same weekday (±3 days, staying in the year),
+'calendar' keeps month and day. 2016, 2020 and 2024 are all leap years.
 """
 
 import json
@@ -58,8 +65,9 @@ import pandas as pd
 CACHE_DIR = Path(__file__).resolve().parent / 'prices'
 
 # ── Active price year ─────────────────────────────────────────────────────────
-# Change this to switch the entire analysis to a different price environment.
-PRICE_YEAR = 2016
+# Set in config.py (PRICE_YEAR, PRICE_DAY_ALIGNMENT) together with the other
+# scenario switches; results then go to a separate structures/ folder.
+from config import PRICE_YEAR, PRICE_DAY_ALIGNMENT
 
 
 # ── Year-specific parameters ──────────────────────────────────────────────────
@@ -121,6 +129,27 @@ def download_year(year):
     return df
 
 
+# ── Profile day → price day ──────────────────────────────────────────────────
+
+def price_date(date_str, year=None, alignment=None):
+    """Map a (2016) profile day to the day whose prices are used in `year`."""
+    year = PRICE_YEAR if year is None else int(year)
+    alignment = PRICE_DAY_ALIGNMENT if alignment is None else alignment
+    src = pd.Timestamp(date_str)
+    day = pd.Timestamp(year=year, month=src.month, day=src.day)
+    if alignment == 'calendar' or year == src.year:
+        return day.strftime('%Y-%m-%d')
+    if alignment != 'weekday':
+        raise ValueError(f"Unknown alignment {alignment!r}: 'weekday' or 'calendar'")
+    shift = (src.weekday() - day.weekday()) % 7          # 0..6
+    if shift > 3:
+        shift -= 7                                        # nearest: -3..+3
+    out = day + pd.Timedelta(days=shift)
+    if out.year != year:                                  # don't leave the year
+        out = day + pd.Timedelta(days=shift - 7 if shift > 0 else shift + 7)
+    return out.strftime('%Y-%m-%d')
+
+
 # ── Per-day price arrays ──────────────────────────────────────────────────────
 
 def get_day_prices(date_str, resolution_h=0.5, year=None, p2p_mode='midpoint'):
@@ -128,7 +157,8 @@ def get_day_prices(date_str, resolution_h=0.5, year=None, p2p_mode='midpoint'):
 
     Parameters
     ----------
-    date_str     : str    'YYYY-MM-DD' — must match the SimBench profile year
+    date_str     : str    'YYYY-MM-DD' profile day (2016); mapped into `year`
+                          by price_date()
     resolution_h : float  0.25 | 0.5 | 1.0 — must match scenario resolution
     year         : int    price year; defaults to PRICE_YEAR
     p2p_mode     : str    how the P2P price is set:
@@ -150,11 +180,11 @@ def get_day_prices(date_str, resolution_h=0.5, year=None, p2p_mode='midpoint'):
 
     params = _YEAR_PARAMS[year]
     df     = download_year(year)
+    date_str = price_date(date_str, year)
 
     # Slice the target date in Berlin local time.
     # Use strftime comparison rather than .loc with a plain string — the latter
     # breaks when the index is tz-aware (as it is after tz_convert('Europe/Berlin')).
-    target = pd.Timestamp(date_str).date()
     mask   = pd.to_datetime(df.index).tz_localize(None).normalize() == pd.Timestamp(date_str)
     day  = df.loc[mask, 'spot_eur_mwh'].values   # up to 24 hourly values
 
@@ -202,7 +232,7 @@ def price_summary(date_str, resolution_h=0.5, year=None, p2p_mode='midpoint'):
     buy, sell, p2p = get_day_prices(date_str, resolution_h, year, p2p_mode)
     b = np.array(buy); s = np.array(sell); p = np.array(p2p)
     yr = year or PRICE_YEAR
-    print(f"  {date_str} (year={yr}, mode={p2p_mode}): "
+    print(f"  {date_str} → {price_date(date_str, yr)} (mode={p2p_mode}): "
           f"buy=[{b.min():.3f},{b.max():.3f}]  "
           f"p2p=[{p.min():.3f},{p.max():.3f}]  "
           f"sell={s.mean():.3f}  EUR/kWh")

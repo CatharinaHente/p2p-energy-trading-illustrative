@@ -301,8 +301,9 @@ class TestSaveLocation(unittest.TestCase):
         import tempfile
         from strategic_GNE_selection import find_simulation_root, scenario_paths, test_results_write_access
         with tempfile.TemporaryDirectory() as td:
-            repo=Path(td)
-            existing=repo/'structures'/'ieee33_4_cyclic'/'results'
+            repo=Path(td).resolve()
+            import config  # default structure follows the config.py switch
+            existing=repo/'structures'/config.structure_name()/'results'
             existing.mkdir(parents=True)
             found=find_simulation_root(repo,cwd=repo)
             self.assertEqual(found,repo)

@@ -5,3 +5,6 @@ results/
 *.pyc
 .DS_Store
 gurobi.log
+analysis/_cache/
+analysis/figures/
+strategic_GNE_selection/_logs/
