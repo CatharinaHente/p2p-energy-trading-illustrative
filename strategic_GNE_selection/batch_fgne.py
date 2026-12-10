@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 LOGS = HERE / '_logs' / 'batch_fgne'
+NETWORK_ERRORS = ('token.gurobi.com', 'Could not resolve host', 'license', 'License')
 
 NETWORKS = ['ieee33', 'lv3', 'lv5', 'lv6']
 KNN_K = {8: 2, 16: 4, 32: 8}                       # same as batch_sweep.py
@@ -127,8 +128,16 @@ def main():
         for proc in [p for p in running if p.poll() is not None]:
             j, fh, t0 = running.pop(proc)
             fh.close()
-            done += 1
             rc = proc.returncode
+            log = LOGS / f"{j['structure']}_{j['date']}_{a.res}.log"
+            if rc != 0 and any(k in log.read_text() for k in NETWORK_ERRORS):
+                # web licence (WLS) needs internet: wait and requeue instead of failing
+                print(f"  licence/network error on {j['structure']} {j['date']}; "
+                      f"requeued, waiting 120 s", flush=True)
+                queue.append(j)
+                time.sleep(120)
+                continue
+            done += 1
             print(f"[{done}/{len(todo)}] {j['structure']} {j['date']}: "
                   f"{'ok' if rc == 0 else f'FAILED rc={rc}'} {time.time() - t0:.0f} s "
                   f"(elapsed {(time.time() - t_start) / 3600:.2f} h)", flush=True)

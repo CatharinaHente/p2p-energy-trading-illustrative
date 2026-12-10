@@ -1,0 +1,2 @@
+ieee33_16_cyclic 2016-06-14: anchors 583 s (KS 0.222, u* [1.654, 6.441, 0.184, 0.337, 0.549, 0.534, 0.337, 10.345, 0.122, 2.051, 1.084, 0.726, 0.184, 0.625, 6.003, 6.345]), 2528 weight vectors
+  done {'total': 1220.6, 'anchors': 582.7, 'qp': 570.2, 'verify': 64.0}  GNE 253/253 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_cyclic/results/2016-06-14/fair_gne/1h/fgne_grid/result.json

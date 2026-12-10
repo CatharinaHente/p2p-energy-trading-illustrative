@@ -20,7 +20,9 @@ Sources
 Demand / HP / EV  : SimBench LoadProfile.csv (2016, 15-min, 96 steps/day)
 PV generation     : SimBench RESProfile.csv  (2016, 15-min, 96 steps/day)
 HP thermal demand : DWD 2016 hourly temp → upsampled 15-min
-                    station 2564 Hanover / 2928 Lübeck
+                    stations 2564 Kiel-Holtenau / 2928 Leipzig-Holzhausen, used for the
+                    SimBench Hanover / Lübeck HP profiles respectively (intended: Hannover
+                    02014 / Lübeck-Blankensee 03086; see analysis/STATUS.md item 10)
 """
 import io
 import re
@@ -268,8 +270,10 @@ def make_scenario(season='winter', seed=42, resolution_h=0.5,
     lp, rp = _load_profiles()
 
     print("  Downloading DWD temperature...")
-    temp_han = _dwd_temperature(2564)['temp_C'].values   # 35136 × 15-min
-    temp_lub = _dwd_temperature(2928)['temp_C'].values
+    # DWD 02564 = Kiel-Holtenau, DWD 02928 = Leipzig-Holzhausen (not Hanover / Lübeck as
+    # originally labelled; IDs kept so the code matches the existing results, STATUS.md item 10)
+    temp_han = _dwd_temperature(2564)['temp_C'].values   # Kiel-Holtenau → 'hannover' HP profiles
+    temp_lub = _dwd_temperature(2928)['temp_C'].values   # Leipzig-Holzhausen → 'luebeck' HP profiles
 
     # ── Electricity prices ────────────────────────────────────────────────────
     # When a specific calendar date is known, use real day-ahead prices from

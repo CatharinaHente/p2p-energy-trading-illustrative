@@ -153,7 +153,36 @@ def day_metrics(J, Jnt):
         geo_gain=float(np.exp(np.log(g).mean())) if (g > 0).all() else 0.0,
         JI_J=float(J.sum() ** 2 / (N * (J ** 2).sum())) if (J ** 2).sum() > 1e-12 else np.nan,
         Var_J=float(np.var(J)),
-        top_share=float(np.sort(pos)[::-1][:max(1, N // 4)].sum() / pos.sum()) if len(pos) else np.nan)
+        top_share=float(np.sort(pos)[::-1][:max(1, N // 4)].sum() / pos.sum()) if len(pos) else np.nan,
+        **fairness_measures(g))
+
+
+# ── evaluation framework: one efficiency measure, three fairness dimensions ──────────────
+#   utilities u_i = J_i(x_bar) - J_i(x) (saving against no trading), s = SYSTEM / N with
+#   SYSTEM = sum_i u_i(x_v) (the v-GNE). POF: Bertsimas, Farias & Trichakis (2011), Sec. 2.2.
+#   PoO: fairness given up by choosing the v-GNE instead of x_f, per dimension (own definition).
+
+def fairness_measures(u):
+    """F_IR: share with u_i >= 0 (participation); sigma_u: std of utilities, 1/N (equity);
+    Q25: mean utility of the lowest N/4 (protection). Utilities in EUR."""
+    u = np.asarray(u, float)
+    n = max(1, len(u) // 4)
+    return dict(F_IR=float((u >= -TOL).mean()), sigma_u=float(u.std()),
+                Q25=float(np.sort(u)[:n].mean()))
+
+
+def prices(u_v, u_f, s_min=0.05):
+    """POF and the three PoO of allocation u_f against the v-GNE u_v (positive = fairness the
+    v-GNE gives up). NaN when SYSTEM = sum(u_v) <= s_min EUR (ratios meaningless)."""
+    u_v, u_f = np.asarray(u_v, float), np.asarray(u_f, float)
+    system = u_v.sum()
+    if system <= s_min:
+        return dict(POF=np.nan, PoO_IR=np.nan, PoO_EQ=np.nan, PoO_25=np.nan, s=system / len(u_v))
+    s = system / len(u_v)
+    fv, ff = fairness_measures(u_v), fairness_measures(u_f)
+    return dict(POF=1 - u_f.sum() / system, PoO_IR=ff['F_IR'] - fv['F_IR'],
+                PoO_EQ=(fv['sigma_u'] - ff['sigma_u']) / s, PoO_25=(ff['Q25'] - fv['Q25']) / s,
+                s=s)
 
 
 def _finish(day, pros):
@@ -232,8 +261,14 @@ def load_fgne():
               product convention), MMloss -> min gain, MM -> reduction of the highest cost,
               PoO_MM = (max J(x_SW) - max J(x_MM)) / max J(x_SW). PoO = 1 means x_SW leaves
               someone below no trade. fair_gain = F(x_F) - F(x_SW) in EUR is the unclipped version.
+
+    Evaluation framework (prices(), fairness_measures()): POF, PoO_IR, PoO_EQ, PoO_25 against the
+    run's SW point, and the levels F_IR, sigma_u, Q25. Every run also gets a synthetic point
+    'NT' (no trading, all gains 0) as a sanity comparison: POF = 1, PoO_IR = 1 - F_IR(SW),
+    PoO_EQ = sigma(SW)/s, PoO_25 = -Q25(SW)/s.
     """
-    rows, files = [], sorted(STRUCTURES.glob('*/results/*/fair_gne/*/fgne*/result.json'))
+    rows, files = [], sorted(f for d in ('fgne', 'fgne_lean')
+                              for f in STRUCTURES.glob(f'*/results/*/fair_gne/*/{d}/result.json'))
     for f in files:
         R = json.loads(f.read_text())
         meta = parse_structure(R['structure']) or {}
@@ -269,7 +304,18 @@ def load_fgne():
                 samples_min_S=float(samp.sum(1).min()) if samp is not None else np.nan,
                 samples_max_S=float(samp.sum(1).max()) if samp is not None else np.nan,
                 samples_GNE=f"{sum(s['is_GNE'] for s in R['samples'])}/{len(R['samples'])}",
-                path=str(f)))
+                path=str(f), **prices(gsw, g), **fairness_measures(g)))
+        if 'SW' in pts:                       # no-trading comparison point
+            gsw = np.array(pts['SW']['gains'])
+            g0 = np.zeros_like(gsw)
+            rows.append(dict(
+                **meta, date=R['date'], res=R['res'], mode=R.get('mode', 'full'), point='NT',
+                a1=1.0, S=0.0, min_gain=0.0, gains=g0, J=np.array(R['Jbar']), B=0.0, L=0.0,
+                S_sw=float(gsw.sum()), L_sw=float(np.clip(-gsw, 0, None).sum()),
+                Jbar=np.array(R['Jbar']), IR=True, n_losers=0,
+                PoF=1.0 if abs(gsw.sum()) > 1e-9 else np.nan, PoO=np.nan, fair_gain=np.nan,
+                is_GNE=False, br_gap=np.nan, path=str(f), total_seconds=R['total_seconds'],
+                **prices(gsw, g0), **fairness_measures(g0)))
     F = pd.DataFrame(rows)
     if len(F):
         F['month'] = pd.to_datetime(F['date']).dt.month

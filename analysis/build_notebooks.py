@@ -138,9 +138,56 @@ display(pd.Series({
 """
 
 
+FGNE_HOW = r"""
+## What the f-GNEs are, compared with the v-GNE, and how they are computed
+
+**One game, many equilibria.** Every prosumer $i$ minimises its own cost $J_i(x_i)$ (energy bill,
+quadratic p_cost, no-trade benchmark $\bar x$ as reference). The prosumers interact only through
+**shared constraints** in the joint feasible set $\mathcal K$: a bilateral trade must match on both
+sides ($q_{ij} = -q_{ji}$ on every edge of the trading graph), plus the grid constraints of the
+game. Shared constraints make the game a *generalized* Nash game, and it has a **continuum** of
+GNEs: once a trade schedule is set, no prosumer can change it on its own, so almost any
+compatible trade schedule (with each player's best response to it) is an equilibrium. Many of
+these are worse than no trade for some prosumers (§3 of `05_gne`).
+
+**v-GNE = social optimum (`SW`, and the batch).** The variational GNE gives all players the same
+multiplier on the shared constraints. With decoupled costs it is the minimiser of
+$\sum_i J_i$ over $\mathcal K$ (Lemma 1, Hall Prop. 3), so it is efficient but ignores *who*
+gets the gain: individual prosumers can end up below $\bar x$.
+
+**f-GNE = the GNE that is best for a fairness criterion $f$** (Hall, Nax & Bolognani 2026, problem
+(10)): $x^{f} \in \arg\min_{x \in S^{GNE}} f(J(x))$. Optimising directly over the GNE set $S^{GNE}$ is
+hard. Lemma 1 avoids that: if $f$ is non-decreasing in every $J_i$, a Pareto-efficient minimiser
+of $f$ over the whole of $\mathcal K$ is already a GNE. So each f-GNE is a convex problem over $\mathcal K$:
+
+| point | problem over $\mathcal K$ | solver (`fgne.py`) | certificate |
+|---|---|---|---|
+| `SW` (v-GNE) | $\min \sum_i J_i$ | one QP (`weighted`, weights 1) | exact |
+| `MMloss` | $\min \max_i (J_i - \bar J_i)$, i.e. raise the worst-off gain | Lagrangian dual (bundle) gives a lower bound; SLP with trust region gives an exactly feasible primal (`solve_mm`) | gap = value − dual bound |
+| `NBS` | $\max \sum_i \log(\bar J_i - J_i)$ | convex dual in the weights, L-BFGS over weighted QPs, Frank-Wolfe on the optimal face if needed (`solve_nbs`) | duality gap |
+
+All three are **reweightings of the same game**: each lands at $\arg\min_{\mathcal K} \sum_i w_i J_i$
+for some weights $w$ (`SW`: $w = 1$; `MMloss`/`NBS`: the dual weights $\lambda$ found by the solver),
+i.e. at another *normalized* equilibrium on the Pareto frontier. The v-GNE weighs everyone
+equally in EUR. The fair points put more weight on the prosumers who gain little or lose.
+
+**After solving**, every point is (i) *polished* by exact best responses (Pareto improvements only,
+so $f$ cannot get worse and feasibility is restored) and (ii) *verified* against Hall Def. 1: for every
+prosumer the exact best response to the others may not improve its cost by more than 1e-5 EUR
+(`verify`, `br_gap`). The no-trade benchmark $\bar J$ is solved in the same model with all trades
+fixed to 0.
+
+**How to read the comparison.** All points come from the same run (same day, 1 h, 24 h horizon), so
+`SW` vs `NBS`/`MMloss` changes only the selection rule. By construction $S(\text{SW}) \ge S(\text{fair})$:
+PoF $= 1 - S(\text{fair})/S(\text{SW})$ is the total gain given up for fairness, and the fair points
+have min gain $\ge$ that of `SW` (MMloss) or all gains $> 0$ (NBS, when such a point exists).
+"""
+
+
 def overview_nb(kind):
     cells = [
         md(INTRO[kind] + DEFS),
+        *([md(FGNE_HOW)] if kind == 'fGNE' else []),
         code(SETUP.replace("day, pros = P.load_panel()          # P.load_panel(refresh=True) after new batch runs",
                            "import figs as F")),
         md('## Options'),
@@ -351,7 +398,22 @@ $\\mathrm{PoF}(x) = 1 - S(x)/S(x^{SW})$ (Bertsimas et al. 2011, on gains).
 $\\mathrm{PoO}_F = 1 - \\max(F(x^{SW}),0)/F(x^F)$ with $F$ the point's own criterion
 (NBS: geometric-mean gain, 0 if anyone loses; MMloss: min gain); PoO = 1 means $x^{SW}$
 leaves someone below no trade. For Hall's MM, PoO is the relative reduction of the highest cost.
-`fair_gain` $= F(x^F) - F(x^{SW})$ in EUR is the unclipped version.
+`fair_gain` $= F(x^F) - F(x^{SW})$ in EUR is the unclipped version (legacy, kept for comparison).
+
+**Evaluation framework** (`panel.prices`, `panel.fairness_measures`). Utilities
+$u_i = J_i(\bar x) - J_i(x)$, unit $s = \mathrm{SYSTEM}/N$ with $\mathrm{SYSTEM} = \sum_i u_i(x^v)$
+(the v-GNE). One efficiency measure, three fairness dimensions:
+
+| | measure | price |
+|---|---|---|
+| efficiency | $\sum_i u_i$ | $\mathrm{POF} = (\mathrm{SYSTEM} - \mathrm{FAIR})/\mathrm{SYSTEM}$ (Bertsimas et al. 2011, Sec. 2.2) |
+| participation | $F_{IR}(u) = \frac1N \sum_i \mathbf 1\{u_i \ge 0\}$ | $\mathrm{PoO}_{IR} = F_{IR}(u^f) - F_{IR}(u^v)$ |
+| equity | $\sigma(u)$ (population std) | $\mathrm{PoO}_{EQ} = (\sigma(u^v) - \sigma(u^f))/s$ |
+| protection | $Q_{25}(u)$ = mean of the lowest $N/4$ | $\mathrm{PoO}_{25} = (Q_{25}(u^f) - Q_{25}(u^v))/s$ |
+
+Positive PoO = fairness given up by choosing the v-GNE. Reported only when SYSTEM > 0.05 EUR.
+`NT` (no trading, all $u_i = 0$) is added to every run as a sanity comparison: it is perfectly
+equal and individually rational, but has POF = 1 and protects the bottom quarter only up to 0.
 
 Sources: `run_fgne.py` (full, trial day) → `fgne/`; `batch_fgne.py` (lean: SW, MMloss, NBS)
 → `fgne_lean/`. Both use a 24 h horizon without lookahead (batch: 48 h, evaluated 24 h).
@@ -454,7 +516,7 @@ if L.empty:
     raise SystemExit('no lean results yet: cd strategic_GNE_selection && '
                      'python batch_fgne.py --plan monthly_all')
 runs = L.drop_duplicates('path')
-print(f"{len(runs)} days done of 1008; all points verified GNEs: {bool(L.is_GNE.all())}; "
+print(f"{len(runs)} days done of 1008; all points verified GNEs: {bool(L[L.point != 'NT'].is_GNE.all())}; "
       f"max best-response gap {L.br_gap.max():.1e} EUR")
 display(runs.pivot_table(index=['network', 'N'], columns=['graph', 'price'], values='date',
                          aggfunc='count').fillna(0).astype(int))
@@ -523,8 +585,16 @@ axes[0].legend(fontsize=8)
 fig.tight_layout(); save(fig, 'monthly_pof_factors'); plt.show()
 '''),
     code('''
-# 4e  price of optimality: how often SW (= v-GNE) already is fair
-po = L[L.point != 'SW'].groupby(['point', 'N']).agg(
+# 4e  evaluation framework: POF and the three PoO against the v-GNE, NT = no-trading comparison
+fw = L[L.point != 'SW'].groupby(['point', 'N'])[['POF', 'PoO_IR', 'PoO_EQ', 'PoO_25']].median()
+display(fw.unstack('point').round(3))
+lv = L.groupby('point')[['F_IR', 'sigma_u', 'Q25', 's']].median()
+print('levels (median; sigma_u and Q25 in EUR, s = SYSTEM/N of the run)')
+display(lv.round(3))
+'''),
+    code('''
+# 4e'  legacy ratio PoO: how often SW (= v-GNE) already is fair
+po = L[~L.point.isin(['SW', 'NT'])].groupby(['point', 'N']).agg(
     SW_has_loser=('PoO', lambda x: (x >= 1 - 1e-9).mean()),
     median_PoO=('PoO', 'median'), median_fair_gain=('fair_gain', 'median'))
 display(po.style.format({'SW_has_loser': '{:.0%}', 'median_PoO': '{:.2f}',

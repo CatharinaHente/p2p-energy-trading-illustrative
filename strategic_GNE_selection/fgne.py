@@ -566,6 +566,99 @@ def _nbs_face_fw(G, w, zstar, a, c, iters=60, verbose=False):
     return z, float(np.log(gains).sum()) if np.all(gains > 0) else -np.inf
 
 
+def solve_sw_ir(G, Jbar, *, weights=None, tol=1e-9, iters=200, verbose=False):
+    """Most efficient GNE in which nobody loses: min sum_i J_i  s.t.  J_i <= Jbar_i  over K.
+
+    f = sum J + indicator(J <= Jbar) is non-decreasing in every J_i, and a minimiser is Pareto
+    efficient (a Pareto improvement keeps J <= Jbar and lowers the sum), so by Lemma 1 it is a
+    GNE. Always feasible (no trade meets every constraint with equality).
+
+    Same scheme as solve_nbs: Lagrangian dual over mu >= 0,
+        d(mu) = min_z sum_i (1 + mu_i) J_i - mu' Jbar      (one weighted QP per evaluation),
+    maximised by L-BFGS-B with gradient J(z_mu) - Jbar; then the exact LP on the optimal face of
+    the weights 1 + mu (J affine there, Lemma 2): min sum J s.t. J_i <= Jbar_i. The result is a
+    normalized equilibrium with weights 1 + mu (mu_i > 0: prosumer i held at its no-trade cost).
+    Certificate: gap = sum J(z) - (d(mu) ) >= 0.
+
+    `weights` c >= 0 replaces the sum by sum_i c_i J_i (default all ones). With c = e_i this
+    gives prosumer i's ideal individually rational cost (ideal_utilities).
+    """
+    from scipy.optimize import minimize
+    t0 = time.time()
+    Jbar = np.asarray(Jbar, float)
+    ones = np.ones(G.N) if weights is None else np.asarray(weights, float)
+    z_sw = G.weighted(ones)
+    if np.all(G.model_costs(z_sw) <= Jbar + tol):
+        J = G.model_costs(z_sw)
+        return dict(z=z_sw, mu=np.zeros(G.N), dual=float(ones @ J), gap=0.0, method='SW is IR',
+                    iterations=0, seconds=time.time() - t0)
+    cache = {}
+
+    def oracle(mu):
+        key = tuple(np.round(mu, 12))
+        if key not in cache:
+            z = G.weighted(ones + mu)
+            J = G.model_costs(z)
+            cache[key] = (float(((ones + mu) * J).sum() - mu @ Jbar), J - Jbar, z)
+        return cache[key]
+
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+                   method='L-BFGS-B', bounds=[(0, None)] * G.N,
+                   options=dict(maxiter=iters, ftol=1e-15, gtol=1e-12))
+    mu = np.maximum(res.x, 0)
+    d, _, zmu = oracle(mu)
+
+    def face_obj(gp, Jaff, m):
+        for i in range(G.N):
+            m.addConstr(Jaff[i] <= float(Jbar[i]) + tol)
+        return gp.quicksum(float(ones[i]) * Jaff[i] for i in range(G.N))
+    try:
+        z, _ = G.face_lp(ones + mu, zmu, face_obj)
+        method = 'dual+face-LP'
+    except RuntimeError:
+        z, method = zmu, 'dual only (face LP infeasible)'
+    J = G.model_costs(z)
+    if verbose:
+        print(f'  SW-IR: sum J {J.sum():.6f}, dual {d:.6f}, active {(mu > 1e-9).sum()}, {method}')
+    return dict(z=z, mu=mu, dual=d, gap=float(ones @ J - d), method=method,
+                iterations=int(res.nit), seconds=time.time() - t0)
+
+
+def ideal_utilities(G, Jbar, *, verbose=False):
+    """u_i* = max_{u in U+} u_i: prosumer i's best gain over the individually rational part of K
+    (everyone else at least at its no-trade cost). One solve_sw_ir with weights e_i per prosumer.
+    Returns (ustar, details)."""
+    Jbar = np.asarray(Jbar, float)
+    ustar, det = np.zeros(G.N), []
+    for i in range(G.N):
+        e = np.zeros(G.N); e[i] = 1.0
+        r = solve_sw_ir(G, Jbar, weights=e)
+        J = G.model_costs(r['z'])
+        ustar[i] = Jbar[i] - J[i]
+        det.append(dict(method=r['method'], gap=r['gap'], max_ir_violation=float((J - Jbar).max())))
+        if verbose:
+            print(f'  u*_{i} = {ustar[i]:.4f}  ({r["method"]}, gap {r["gap"]:.1e})')
+    return ustar, det
+
+
+def solve_ks(G, Jbar, ustar, *, floor=1e-3, verbose=False):
+    """Kalai-Smorodinsky-type selection: max_z min_i u_i(z) / u_i*  over K,
+    u_i = Jbar_i - J_i (disagreement point = no trade), u* from ideal_utilities.
+
+    Equals solve_mm with a_i = 1/u_i*, c = Jbar (the objective is non-decreasing in every J_i, so
+    the polished minimiser is a GNE by Lemma 1). Ideal utilities below `floor` EUR are raised to
+    `floor`, which keeps those prosumers individually rational instead of dividing by ~0.
+    ks_value = min_i u_i/u_i* of the returned point (1 = everyone at their ideal).
+    """
+    Jbar, ustar = np.asarray(Jbar, float), np.asarray(ustar, float)
+    a = 1.0 / np.maximum(ustar, floor)
+    r = solve_mm(G, a, Jbar, verbose=verbose)
+    u = Jbar - r['J']
+    r.update(ks_value=float((u * a).min()), ks_bound=-r['mm_lower_bound'], a=a,
+             floored=int((ustar < floor).sum()))
+    return r
+
+
 def frontier(G, *, n=25, wmin=1e-2, wmax=1e2):
     """Exact 2-D efficient frontier of (J_1, sum_{j>1} J_j): weights (w1, 1, ..., 1), and the
     two extreme points of each optimal face (Lemma 2)."""

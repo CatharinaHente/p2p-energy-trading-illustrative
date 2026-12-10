@@ -1,0 +1,10 @@
+ieee33_32_cyclic 2016-06-14: anchors 3758 s (KS 0.077, u* [1.654, 0.549, 0.122, 2.051, 0.734, 1.895, 0.782, 0.534, 1.084, 0.625, 0.534, 0.184, 0.337, 0.726, 1.548, 0.716, 0.246, 1.599, 0.184, 1.084, 0.625, 0.534, 0.625, 1.084, 0.534, 0.184, 12.296, 12.416, 10.345, 10.74, 5.893, 12.133]), 2528 weight vectors
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 142, in run
+    z = G.weighted(w / w.max())
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 236, in weighted
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)

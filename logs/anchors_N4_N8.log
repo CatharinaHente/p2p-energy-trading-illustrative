@@ -1,0 +1,625 @@
+ieee33_8_knn2 2016-04-14: anchors 149 s (KS 0.346, u* [1.971, 5.234, 0.515, 0.886, 1.146, 1.422, 0.886, 8.635]), 0 weight vectors
+  done {'total': 152.2, 'anchors': 148.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-03-14: anchors 167 s (KS 0.092, u* [1.577, 7.615, 0.648, 1.252, 1.726, 2.014, 1.252, 1.577]), 0 weight vectors
+  done {'total': 170.2, 'anchors': 166.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-03-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-01-14: anchors 183 s (KS 0.030, u* [0.265, 0.273, 0.876, 1.6, 2.119, 2.057, 1.6, 0.274]), 0 weight vectors
+  done {'total': 186.7, 'anchors': 183.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-01-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-02-14: anchors 192 s (KS -0.008, u* [0.005, 0.005, 0.362, 1.933, 2.17, 1.525, 1.933, 0.005]), 0 weight vectors
+  done {'total': 195.7, 'anchors': 192.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-02-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-05-14: anchors 143 s (KS 0.311, u* [1.331, 4.074, 0.661, 0.461, 0.978, 2.2, 0.461, 6.717]), 0 weight vectors
+  done {'total': 145.6, 'anchors': 142.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-05-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-06-14: anchors 130 s (KS 0.264, u* [1.7, 4.592, 0.184, 0.337, 0.549, 0.535, 0.337, 10.345]), 0 weight vectors
+  done {'total': 134.3, 'anchors': 130.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-08-14: anchors 126 s (KS 0.279, u* [1.536, 5.794, 0.504, 0.983, 1.283, 0.915, 0.983, 7.469]), 0 weight vectors
+  done {'total': 128.9, 'anchors': 126.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-08-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-07-14: anchors 139 s (KS 0.138, u* [1.055, 10.011, 0.204, 0.523, 0.729, 1.336, 0.523, 9.053]), 0 weight vectors
+  done {'total': 142.0, 'anchors': 139.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-09-14: anchors 114 s (KS 0.191, u* [0.504, 0.895, 0.65, 0.224, 0.239, 1.249, 0.224, 0.979]), 0 weight vectors
+  done {'total': 117.0, 'anchors': 113.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-09-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-01-14: anchors 27 s (KS 0.053, u* [1.829, 0.299, 1.22, 2.2]), 0 weight vectors
+  done {'total': 29.2, 'anchors': 27.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-01-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-11-14: anchors 123 s (KS 0.095, u* [0.686, 0.646, 0.617, 0.61, 1.069, 1.61, 0.61, 0.652]), 0 weight vectors
+  done {'total': 125.4, 'anchors': 122.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-11-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-10-14: anchors 145 s (KS 0.077, u* [0.615, 6.074, 0.716, 0.675, 0.961, 1.694, 0.675, 0.995]), 0 weight vectors
+  done {'total': 148.1, 'anchors': 145.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-10-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2 2016-12-14: anchors 132 s (KS 0.036, u* [0.3, 0.497, 1.042, 3.197, 3.1, 1.722, 3.197, 0.499]), 0 weight vectors
+  done {'total': 134.9, 'anchors': 132.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2/results/2016-12-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-03-14: anchors 25 s (KS 0.297, u* [2.014, 1.984, 0.922, 1.771]), 0 weight vectors
+  done {'total': 27.1, 'anchors': 24.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-03-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-04-14: anchors 25 s (KS 0.590, u* [2.445, 5.557, 0.715, 1.121]), 0 weight vectors
+  done {'total': 27.5, 'anchors': 25.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-02-14: anchors 38 s (KS 0.016, u* [0.007, 0.007, 0.448, 0.007]), 0 weight vectors
+  done {'total': 40.2, 'anchors': 37.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-02-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-05-14: anchors 35 s (KS 0.361, u* [1.498, 1.701, 0.978, 0.576]), 0 weight vectors
+  done {'total': 37.5, 'anchors': 35.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-05-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-06-14: anchors 24 s (KS 0.629, u* [2.196, 4.741, 0.258, 0.424]), 0 weight vectors
+  done {'total': 26.1, 'anchors': 23.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-07-14: anchors 29 s (KS 0.465, u* [1.546, 2.338, 0.317, 0.77]), 0 weight vectors
+  done {'total': 31.3, 'anchors': 28.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-08-14: anchors 23 s (KS 0.375, u* [1.854, 2.381, 0.735, 1.385]), 0 weight vectors
+  done {'total': 25.4, 'anchors': 23.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-08-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-09-14: anchors 31 s (KS 0.175, u* [0.683, 0.436, 1.015, 0.283]), 0 weight vectors
+  done {'total': 32.9, 'anchors': 31.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-09-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-10-14: anchors 25 s (KS 0.211, u* [0.793, 0.787, 1.088, 0.959]), 0 weight vectors
+  done {'total': 26.7, 'anchors': 24.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-10-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-11-14: anchors 29 s (KS 0.211, u* [0.47, 0.58, 0.802, 0.744]), 0 weight vectors
+  done {'total': 30.6, 'anchors': 28.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-11-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2020 2016-12-14: anchors 27 s (KS 0.181, u* [0.284, 0.438, 1.232, 0.438]), 0 weight vectors
+  done {'total': 28.5, 'anchors': 26.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2020/results/2016-12-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-04-14: anchors 85 s (KS 0.364, u* [2.445, 7.294, 0.715, 1.121, 1.463, 1.955, 1.121, 12.155]), 0 weight vectors
+  done {'total': 87.5, 'anchors': 85.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-01-14: anchors 131 s (KS 0.024, u* [1.829, 0.34, 1.22, 2.2, 2.959, 2.905, 2.2, 0.34]), 0 weight vectors
+  done {'total': 132.5, 'anchors': 130.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-01-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-03-14: anchors 119 s (KS 0.124, u* [2.014, 1.984, 0.922, 1.771, 2.464, 2.873, 1.771, 1.984]), 0 weight vectors
+  done {'total': 121.6, 'anchors': 119.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-03-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-02-14: anchors 191 s (KS 0.001, u* [2.43, 0.007, 0.448, 2.435, 0.007, 1.937, 2.435, 0.007]), 0 weight vectors
+  done {'total': 193.4, 'anchors': 191.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-02-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-05-14: anchors 107 s (KS 0.321, u* [1.735, 5.865, 0.978, 0.576, 1.322, 3.256, 0.576, 10.125]), 0 weight vectors
+  done {'total': 109.1, 'anchors': 106.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-05-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-06-14: anchors 88 s (KS 0.385, u* [2.196, 6.553, 0.258, 0.424, 0.725, 0.749, 0.424, 6.586]), 0 weight vectors
+  done {'total': 90.0, 'anchors': 87.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-07-14: anchors 94 s (KS 0.310, u* [1.546, 4.859, 0.317, 0.77, 1.11, 2.098, 0.77, 4.907]), 0 weight vectors
+  done {'total': 96.2, 'anchors': 93.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-08-14: anchors 82 s (KS 0.350, u* [2.043, 7.471, 0.735, 1.385, 1.769, 1.327, 1.385, 7.833]), 0 weight vectors
+  done {'total': 84.3, 'anchors': 82.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-08-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-09-14: anchors 100 s (KS 0.186, u* [0.683, 1.318, 1.015, 0.283, 0.295, 1.99, 0.283, 1.395]), 0 weight vectors
+  done {'total': 102.6, 'anchors': 100.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-09-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-11-14: anchors 101 s (KS 0.097, u* [0.797, 0.837, 0.802, 0.744, 1.382, 2.042, 0.744, 0.836]), 0 weight vectors
+  done {'total': 103.9, 'anchors': 100.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-11-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-10-14: anchors 112 s (KS 0.120, u* [0.793, 1.243, 1.088, 0.959, 1.493, 2.603, 0.959, 1.299]), 0 weight vectors
+  done {'total': 113.7, 'anchors': 111.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-10-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2020 2016-12-14: anchors 131 s (KS 0.026, u* [0.284, 0.438, 1.232, 3.955, 3.844, 2.099, 3.955, 0.438]), 0 weight vectors
+  done {'total': 133.6, 'anchors': 131.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2020/results/2016-12-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-04-14: anchors 114 s (KS 0.358, u* [2.494, 7.294, 0.715, 1.121, 1.463, 1.962, 1.121, 12.155]), 0 weight vectors
+  done {'total': 116.9, 'anchors': 114.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-03-14: anchors 159 s (KS 0.083, u* [2.052, 10.968, 0.922, 1.771, 2.464, 2.883, 1.771, 2.012]), 0 weight vectors
+  done {'total': 161.4, 'anchors': 158.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-03-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-02-14: anchors 175 s (KS 0.001, u* [0.007, 4.212, 0.448, 2.435, 2.81, 1.95, 2.435, 0.007]), 0 weight vectors
+  done {'total': 178.3, 'anchors': 175.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-02-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-05-14: anchors 149 s (KS 0.323, u* [1.773, 5.865, 0.978, 0.576, 1.322, 3.274, 0.576, 10.125]), 0 weight vectors
+  done {'total': 152.0, 'anchors': 148.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-05-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-06-14: anchors 159 s (KS 0.260, u* [2.242, 6.47, 0.258, 0.424, 0.725, 0.75, 0.424, 14.796]), 0 weight vectors
+  done {'total': 163.3, 'anchors': 159.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-08-14: anchors 119 s (KS 0.333, u* [2.093, 8.436, 0.735, 1.385, 1.769, 1.329, 1.385, 7.802]), 0 weight vectors
+  done {'total': 123.7, 'anchors': 119.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-08-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-07-14: anchors 199 s (KS 0.193, u* [1.594, 4.75, 0.317, 0.77, 1.11, 2.103, 0.77, 14.359]), 0 weight vectors
+  done {'total': 203.2, 'anchors': 198.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-09-14: anchors 172 s (KS 0.186, u* [0.693, 1.316, 1.015, 0.283, 0.295, 1.996, 0.283, 1.393]), 0 weight vectors
+  done {'total': 176.9, 'anchors': 172.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-09-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-01-14: anchors 34 s (KS 0.250, u* [0.203, 0.209, 0.211, 0.207]), 0 weight vectors
+  done {'total': 36.7, 'anchors': 34.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-01-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-11-14: anchors 163 s (KS 0.093, u* [0.819, 0.8, 0.802, 0.744, 1.382, 2.048, 0.744, 0.804]), 0 weight vectors
+  done {'total': 166.9, 'anchors': 163.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-11-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-10-14: anchors 192 s (KS 0.117, u* [0.836, 1.219, 1.088, 0.959, 1.493, 2.61, 0.959, 1.276]), 0 weight vectors
+  done {'total': 196.6, 'anchors': 192.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-10-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-02-14: anchors 45 s (KS 0.005, u* [0.004, 0.004, 0.742, 0.004]), 0 weight vectors
+  done {'total': 47.0, 'anchors': 44.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-02-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2020 2016-12-14: anchors 135 s (KS 0.027, u* [0.288, 0.442, 1.232, 3.955, 3.844, 2.106, 3.955, 0.442]), 0 weight vectors
+  done {'total': 141.1, 'anchors': 135.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2020/results/2016-12-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-03-14: anchors 47 s (KS 0.298, u* [2.715, 2.764, 1.274, 2.435]), 0 weight vectors
+  done {'total': 50.1, 'anchors': 47.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-03-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-04-14: anchors 26 s (KS 0.601, u* [2.911, 7.411, 1.006, 1.386]), 0 weight vectors
+  done {'total': 28.8, 'anchors': 25.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-06-14: anchors 37 s (KS 0.643, u* [2.415, 5.639, 0.349, 0.457]), 0 weight vectors
+  done {'total': 39.8, 'anchors': 37.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-05-14: anchors 58 s (KS 0.376, u* [1.992, 2.302, 1.277, 0.553]), 0 weight vectors
+  done {'total': 60.2, 'anchors': 57.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-05-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-07-14: anchors 50 s (KS 0.452, u* [1.754, 2.713, 0.432, 0.94]), 0 weight vectors
+  done {'total': 52.4, 'anchors': 49.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-08-14: anchors 48 s (KS 0.447, u* [2.178, 3.697, 0.935, 1.457]), 0 weight vectors
+  done {'total': 50.2, 'anchors': 47.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-08-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-09-14: anchors 48 s (KS 0.226, u* [0.738, 0.716, 1.336, 0.273]), 0 weight vectors
+  done {'total': 51.7, 'anchors': 48.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-09-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-10-14: anchors 51 s (KS 0.208, u* [0.886, 1.021, 1.496, 1.222]), 0 weight vectors
+  done {'total': 53.2, 'anchors': 50.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-10-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-12-14: anchors 47 s (KS 0.309, u* [2.258, 4.402, 3.197, 4.341]), 0 weight vectors
+  done {'total': 49.6, 'anchors': 46.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-12-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_4_cyclic_p2024 2016-11-14: anchors 54 s (KS 0.151, u* [1.257, 0.702, 1.334, 1.202]), 0 weight vectors
+  done {'total': 56.2, 'anchors': 53.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_4_cyclic_p2024/results/2016-11-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-04-14: anchors 131 s (KS 0.359, u* [2.911, 9.614, 1.006, 1.386, 1.804, 2.654, 1.386, 16.641]), 0 weight vectors
+  done {'total': 134.3, 'anchors': 131.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-03-14: anchors 147 s (KS 0.126, u* [2.715, 2.79, 1.274, 2.435, 3.416, 3.988, 2.435, 2.79]), 0 weight vectors
+  done {'total': 150.3, 'anchors': 146.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-03-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-01-14: anchors 202 s (KS 0.011, u* [2.578, 0.238, 1.876, 3.43, 4.552, 4.428, 3.43, 0.238]), 0 weight vectors
+  done {'total': 206.4, 'anchors': 202.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-01-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-02-14: anchors 299 s (KS 0.000, u* [4.023, 0.004, 0.742, 4.009, 0.004, 0.004, 4.009, 0.004]), 0 weight vectors
+  done {'total': 303.1, 'anchors': 299.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-02-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-06-14: anchors 141 s (KS 0.390, u* [2.415, 8.099, 0.349, 0.457, 0.811, 1.004, 0.457, 8.283]), 0 weight vectors
+  done {'total': 145.0, 'anchors': 141.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-07-14: anchors 146 s (KS 0.307, u* [1.754, 6.102, 0.432, 0.94, 1.226, 2.823, 0.94, 6.212]), 0 weight vectors
+  done {'total': 149.0, 'anchors': 146.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-05-14: anchors 208 s (KS 0.309, u* [1.992, 7.921, 1.277, 0.553, 1.443, 4.45, 0.553, 14.72]), 0 weight vectors
+  done {'total': 211.9, 'anchors': 207.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-05-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-09-14: anchors 126 s (KS 0.204, u* [0.738, 1.9, 1.336, 0.273, 0.302, 2.499, 0.273, 1.948]), 0 weight vectors
+  done {'total': 128.0, 'anchors': 125.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-09-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-08-14: anchors 132 s (KS 0.352, u* [2.178, 11.127, 0.935, 1.457, 1.782, 1.734, 1.457, 10.607]), 0 weight vectors
+  done {'total': 134.0, 'anchors': 131.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-08-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-11-14: anchors 362 s (KS 0.073, u* [1.257, 0.963, 1.334, 1.202, 2.321, 3.455, 1.202, 0.963]), 0 weight vectors
+  done {'total': 365.1, 'anchors': 361.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-11-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-10-14: anchors 381 s (KS 0.122, u* [0.886, 1.655, 1.496, 1.222, 1.838, 3.472, 1.222, 1.738]), 0 weight vectors
+  done {'total': 385.0, 'anchors': 381.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-10-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_cyclic_p2024 2016-12-14: anchors 523 s (KS 0.111, u* [2.258, 4.926, 3.197, 8.268, 7.801, 4.485, 8.268, 5.012]), 0 weight vectors
+  done {'total': 525.2, 'anchors': 522.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_cyclic_p2024/results/2016-12-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-01-14: anchors 531 s (KS 0.012, u* [2.6, 0.251, 1.876, 3.43, 4.552, 4.439, 3.43, 0.251]), 0 weight vectors
+  done {'total': 534.8, 'anchors': 531.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-01-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-03-14: anchors 88 s (KS 0.129, u* [2.755, 2.825, 1.274, 2.435, 3.416, 3.998, 2.435, 2.829]), 0 weight vectors
+  done {'total': 91.4, 'anchors': 88.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-03-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-04-14: anchors 73 s (KS 0.355, u* [2.946, 9.614, 1.006, 1.386, 1.804, 2.661, 1.386, 16.641]), 0 weight vectors
+  done {'total': 74.8, 'anchors': 72.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-02-14: anchors 324 s (KS 0.000, u* [0.004, 0.004, 0.742, 4.009, 4.657, 3.208, 4.009, 0.004]), 0 weight vectors
+  done {'total': 326.5, 'anchors': 324.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-02-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-05-14: anchors 102 s (KS 0.311, u* [2.04, 7.921, 1.277, 0.553, 1.443, 4.472, 0.553, 14.72]), 0 weight vectors
+  done {'total': 103.6, 'anchors': 101.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-05-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-06-14: anchors 93 s (KS 0.260, u* [2.453, 8.047, 0.349, 0.457, 0.811, 1.005, 0.457, 19.007]), 0 weight vectors
+  done {'total': 95.2, 'anchors': 92.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-07-14: anchors 139 s (KS 0.304, u* [1.811, 6.013, 0.432, 0.94, 1.226, 2.83, 0.94, 6.148]), 0 weight vectors
+  done {'total': 140.8, 'anchors': 138.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-08-14: anchors 146 s (KS 0.348, u* [2.243, 11.127, 0.935, 1.457, 1.782, 1.737, 1.457, 10.542]), 0 weight vectors
+  done {'total': 148.5, 'anchors': 146.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-08-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-09-14: anchors 137 s (KS 0.199, u* [0.763, 1.848, 1.336, 0.273, 0.302, 2.505, 0.273, 1.892]), 0 weight vectors
+  done {'total': 139.6, 'anchors': 137.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-09-14/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-01-15: anchors 60 s (KS 0.105, u* [1.209, 0.479, 0.607, 2.229]), 0 weight vectors
+  done {'total': 65.2, 'anchors': 60.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-02-15: anchors 50 s (KS 0.132, u* [0.433, 0.458, 0.805, 1.751]), 0 weight vectors
+  done {'total': 54.5, 'anchors': 49.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-02-15/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-10-14: anchors 236 s (KS 0.121, u* [0.934, 1.654, 1.496, 1.222, 1.838, 3.48, 1.222, 1.737]), 0 weight vectors
+  done {'total': 240.8, 'anchors': 236.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-10-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-11-14: anchors 181 s (KS 0.072, u* [1.282, 0.935, 1.334, 1.202, 2.321, 3.461, 1.202, 0.936]), 0 weight vectors
+  done {'total': 184.8, 'anchors': 180.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-11-14/fair_gne/1h/fgne_anchors/result.json
+ieee33_8_knn2_p2024 2016-12-14: anchors 167 s (KS 0.111, u* [2.294, 4.883, 3.197, 8.268, 7.801, 4.492, 8.268, 4.996]), 0 weight vectors
+  done {'total': 170.5, 'anchors': 166.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_8_knn2_p2024/results/2016-12-14/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-04-15: anchors 48 s (KS 0.516, u* [1.04, 2.483, 0.487, 0.906]), 0 weight vectors
+  done {'total': 53.0, 'anchors': 47.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-05-15: anchors 55 s (KS 0.364, u* [0.32, 0.601, 0.453, 0.316]), 0 weight vectors
+  done {'total': 60.0, 'anchors': 55.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-05-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-03-15: anchors 69 s (KS 0.219, u* [1.228, 0.774, 0.383, 1.09]), 0 weight vectors
+  done {'total': 74.7, 'anchors': 68.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-03-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-06-15: anchors 50 s (KS 0.579, u* [1.128, 2.239, 0.264, 0.237]), 0 weight vectors
+  done {'total': 55.0, 'anchors': 50.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-07-15: anchors 45 s (KS 0.587, u* [1.497, 3.766, 0.301, 1.084]), 0 weight vectors
+  done {'total': 50.3, 'anchors': 45.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-08-15: anchors 38 s (KS 0.609, u* [2.245, 5.381, 0.704, 1.04]), 0 weight vectors
+  done {'total': 43.1, 'anchors': 37.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-08-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-10-15: anchors 63 s (KS 0.196, u* [0.18, 0.268, 0.651, 0.257]), 0 weight vectors
+  done {'total': 68.1, 'anchors': 63.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-10-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-09-15: anchors 65 s (KS 0.216, u* [0.294, 0.311, 0.561, 0.234]), 0 weight vectors
+  done {'total': 69.6, 'anchors': 64.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-09-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-11-15: anchors 70 s (KS 0.230, u* [0.78, 0.6, 0.621, 0.581]), 0 weight vectors
+  done {'total': 76.5, 'anchors': 70.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-11-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic 2016-12-15: anchors 90 s (KS 0.043, u* [0.033, 0.034, 0.681, 0.034]), 0 weight vectors
+  done {'total': 95.4, 'anchors': 89.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic/results/2016-12-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-01-15: anchors 196 s (KS 0.038, u* [1.209, 0.479, 0.607, 2.229, 2.77, 1.869, 2.229, 0.479]), 0 weight vectors
+  done {'total': 207.5, 'anchors': 196.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-02-15: anchors 214 s (KS 0.048, u* [1.215, 0.508, 0.805, 1.751, 2.039, 1.474, 1.751, 0.508]), 0 weight vectors
+  done {'total': 225.1, 'anchors': 213.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-02-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-03-15: anchors 179 s (KS 0.123, u* [1.228, 1.143, 0.383, 1.09, 1.496, 1.969, 1.09, 1.205]), 0 weight vectors
+  done {'total': 189.0, 'anchors': 178.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-03-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-04-15: anchors 162 s (KS 0.326, u* [1.04, 5.786, 0.487, 0.906, 1.045, 1.572, 0.906, 4.801]), 0 weight vectors
+  done {'total': 171.1, 'anchors': 162.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-05-15: anchors 164 s (KS 0.246, u* [0.32, 2.283, 0.453, 0.316, 0.434, 1.015, 0.316, 1.667]), 0 weight vectors
+  done {'total': 172.4, 'anchors': 164.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-05-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-07-15: anchors 148 s (KS 0.382, u* [1.497, 6.582, 0.301, 1.084, 1.336, 1.447, 1.084, 6.753]), 0 weight vectors
+  done {'total': 156.4, 'anchors': 148.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-08-15: anchors 149 s (KS 0.387, u* [2.245, 8.208, 0.704, 1.04, 1.38, 1.118, 1.04, 9.264]), 0 weight vectors
+  done {'total': 157.4, 'anchors': 149.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-08-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-06-15: anchors 181 s (KS 0.331, u* [1.128, 2.884, 0.264, 0.237, 0.37, 0.988, 0.237, 2.894]), 0 weight vectors
+  done {'total': 189.5, 'anchors': 181.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-09-15: anchors 163 s (KS 0.109, u* [0.92, 0.537, 0.561, 0.234, 0.719, 1.126, 0.234, 0.541]), 0 weight vectors
+  done {'total': 171.2, 'anchors': 163.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-09-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-10-15: anchors 186 s (KS 0.060, u* [0.18, 0.278, 0.651, 0.963, 0.853, 0.262, 0.963, 0.278]), 0 weight vectors
+  done {'total': 194.9, 'anchors': 186.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-10-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-11-15: anchors 193 s (KS 0.072, u* [0.78, 0.61, 0.621, 1.102, 1.714, 1.497, 1.102, 0.61]), 0 weight vectors
+  done {'total': 201.0, 'anchors': 192.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-11-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic 2016-12-15: anchors 246 s (KS 0.003, u* [1.03, 0.034, 0.681, 3.241, 3.666, 2.085, 0.033, 0.034]), 0 weight vectors
+  done {'total': 254.0, 'anchors': 245.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic/results/2016-12-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-01-15: anchors 215 s (KS 0.018, u* [1.209, 14.201, 0.609, 2.229, 2.77, 1.869, 2.229, 0.469]), 0 weight vectors
+  done {'total': 223.3, 'anchors': 215.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-02-15: anchors 212 s (KS 0.028, u* [1.215, 8.148, 0.809, 1.751, 2.039, 1.474, 1.751, 0.509]), 0 weight vectors
+  done {'total': 220.7, 'anchors': 212.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-02-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-03-15: anchors 220 s (KS 0.089, u* [1.228, 4.914, 0.384, 1.09, 1.496, 1.969, 1.09, 1.208]), 0 weight vectors
+  done {'total': 228.2, 'anchors': 220.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-03-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-04-15: anchors 219 s (KS 0.270, u* [1.04, 5.786, 0.489, 0.906, 1.045, 1.572, 0.906, 8.214]), 0 weight vectors
+  done {'total': 227.5, 'anchors': 219.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-05-15: anchors 224 s (KS 0.254, u* [0.32, 2.283, 0.455, 0.316, 0.434, 1.015, 0.316, 1.842]), 0 weight vectors
+  done {'total': 231.9, 'anchors': 224.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-05-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-06-15: anchors 236 s (KS 0.190, u* [1.128, 9.186, 0.264, 0.237, 0.37, 0.988, 0.237, 2.958]), 0 weight vectors
+  done {'total': 243.7, 'anchors': 235.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-07-15: anchors 222 s (KS 0.303, u* [1.497, 9.141, 0.301, 1.084, 1.336, 1.447, 1.084, 8.812]), 0 weight vectors
+  done {'total': 230.2, 'anchors': 222.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-08-15: anchors 213 s (KS 0.361, u* [2.245, 9.472, 0.707, 1.04, 1.38, 1.118, 1.04, 9.668]), 0 weight vectors
+  done {'total': 221.7, 'anchors': 213.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-08-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-09-15: anchors 201 s (KS 0.032, u* [0.92, 12.704, 0.563, 0.234, 0.719, 1.126, 0.234, 0.563]), 0 weight vectors
+  done {'total': 208.6, 'anchors': 200.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-09-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-11-15: anchors 208 s (KS 0.029, u* [0.78, 12.824, 0.623, 1.102, 1.714, 1.497, 1.102, 0.607]), 0 weight vectors
+  done {'total': 217.8, 'anchors': 207.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-11-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-10-15: anchors 215 s (KS 0.023, u* [0.18, 6.19, 0.653, 0.963, 0.853, 1.678, 0.963, 0.279]), 0 weight vectors
+  done {'total': 228.1, 'anchors': 215.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-10-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-01-15: anchors 62 s (KS 0.127, u* [1.524, 0.411, 0.827, 0.411]), 0 weight vectors
+  done {'total': 67.1, 'anchors': 61.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-02-15: anchors 49 s (KS 0.103, u* [0.442, 0.462, 1.112, 2.439]), 0 weight vectors
+  done {'total': 54.8, 'anchors': 48.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-02-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2 2016-12-15: anchors 225 s (KS 0.002, u* [1.03, 0.033, 0.683, 3.241, 3.666, 2.085, 3.241, 0.034]), 0 weight vectors
+  done {'total': 233.6, 'anchors': 225.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2/results/2016-12-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-03-15: anchors 58 s (KS 0.205, u* [1.485, 0.935, 0.538, 1.512]), 0 weight vectors
+  done {'total': 63.1, 'anchors': 57.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-03-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-04-15: anchors 61 s (KS 0.544, u* [1.149, 3.585, 0.684, 1.149]), 0 weight vectors
+  done {'total': 65.2, 'anchors': 60.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-06-15: anchors 49 s (KS 0.587, u* [1.444, 3.036, 0.376, 0.294]), 0 weight vectors
+  done {'total': 53.4, 'anchors': 48.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-07-15: anchors 43 s (KS 0.590, u* [2.108, 5.63, 0.448, 1.578]), 0 weight vectors
+  done {'total': 48.3, 'anchors': 43.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-08-15: anchors 47 s (KS 0.616, u* [3.376, 8.624, 1.051, 1.506]), 0 weight vectors
+  done {'total': 52.2, 'anchors': 47.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-08-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-05-15: anchors 69 s (KS 0.385, u* [0.356, 0.851, 0.656, 0.401]), 0 weight vectors
+  done {'total': 73.9, 'anchors': 69.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-05-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-09-15: anchors 69 s (KS 0.168, u* [0.285, 0.296, 0.87, 0.29]), 0 weight vectors
+  done {'total': 75.1, 'anchors': 69.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-09-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-10-15: anchors 60 s (KS 0.193, u* [0.22, 0.356, 0.909, 0.347]), 0 weight vectors
+  done {'total': 66.6, 'anchors': 60.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-10-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-11-15: anchors 59 s (KS 0.166, u* [0.899, 0.643, 0.828, 1.466]), 0 weight vectors
+  done {'total': 64.7, 'anchors': 59.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-11-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2020 2016-12-15: anchors 109 s (KS 0.014, u* [1.343, 0.032, 0.868, 0.032]), 0 weight vectors
+  done {'total': 113.3, 'anchors': 108.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2020/results/2016-12-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-03-15: anchors 882 s (KS 0.100, u* [1.485, 1.241, 0.538, 1.512, 2.037, 2.769, 1.512, 1.276]), 0 weight vectors
+  done {'total': 895.2, 'anchors': 882.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-03-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-02-15: anchors 909 s (KS 0.037, u* [1.595, 0.516, 1.112, 2.439, 2.9, 2.051, 2.439, 0.516]), 0 weight vectors
+  done {'total': 924.6, 'anchors': 908.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-02-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-01-15: anchors 922 s (KS 0.025, u* [1.524, 0.411, 0.827, 3.03, 3.812, 2.596, 3.03, 0.411]), 0 weight vectors
+  done {'total': 937.8, 'anchors': 921.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-04-15: anchors 897 s (KS 0.269, u* [1.149, 8.421, 0.684, 1.149, 1.235, 2.212, 1.149, 11.493]), 0 weight vectors
+  done {'total': 908.2, 'anchors': 896.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-08-15: anchors 602 s (KS 0.383, u* [3.376, 14.509, 1.051, 1.506, 2.025, 1.679, 1.506, 14.085]), 0 weight vectors
+  done {'total': 650.7, 'anchors': 602.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-08-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-07-15: anchors 668 s (KS 0.311, u* [2.108, 13.867, 0.448, 1.578, 1.899, 2.188, 1.578, 12.886]), 0 weight vectors
+  done {'total': 698.9, 'anchors': 667.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-05-15: anchors 801 s (KS 0.251, u* [0.373, 3.235, 0.656, 0.401, 0.573, 1.508, 0.401, 2.419]), 0 weight vectors
+  done {'total': 832.4, 'anchors': 800.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-05-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-06-15: anchors 811 s (KS 0.324, u* [1.444, 3.837, 0.376, 0.294, 0.456, 1.431, 0.294, 3.843]), 0 weight vectors
+  done {'total': 839.2, 'anchors': 810.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-09-15: anchors 879 s (KS 0.076, u* [1.305, 0.508, 0.87, 0.29, 1.037, 1.736, 0.29, 0.508]), 0 weight vectors
+  done {'total': 928.8, 'anchors': 879.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-09-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-10-15: anchors 1045 s (KS 0.043, u* [0.22, 0.371, 0.909, 1.371, 1.216, 2.427, 1.371, 0.371]), 0 weight vectors
+  done {'total': 1094.8, 'anchors': 1045.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-10-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-11-15: anchors 1058 s (KS 0.061, u* [0.899, 0.655, 0.828, 1.466, 2.294, 2.001, 1.466, 0.655]), 0 weight vectors
+  done {'total': 1094.6, 'anchors': 1057.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-11-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2020 2016-12-15: anchors 1204 s (KS 0.002, u* [1.343, 0.032, 0.868, 4.148, 4.716, 2.72, 4.148, 0.032]), 0 weight vectors
+  done {'total': 1236.1, 'anchors': 1203.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2020/results/2016-12-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-01-15: anchors 764 s (KS 0.026, u* [1.524, 0.395, 0.829, 3.03, 3.812, 2.596, 3.03, 0.4]), 0 weight vectors
+  done {'total': 800.3, 'anchors': 763.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-02-15: anchors 707 s (KS 0.020, u* [1.595, 11.62, 1.115, 2.439, 2.9, 2.051, 2.439, 0.515]), 0 weight vectors
+  done {'total': 744.1, 'anchors': 706.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-02-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-03-15: anchors 632 s (KS 0.068, u* [1.485, 7.078, 0.539, 1.512, 2.037, 2.769, 1.512, 1.25]), 0 weight vectors
+  done {'total': 668.1, 'anchors': 631.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-03-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-04-15: anchors 526 s (KS 0.267, u* [1.149, 8.421, 0.685, 1.149, 1.235, 2.212, 1.149, 11.794]), 0 weight vectors
+  done {'total': 575.8, 'anchors': 526.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-05-15: anchors 238 s (KS 0.259, u* [0.373, 3.235, 0.658, 0.401, 0.573, 1.508, 0.401, 2.606]), 0 weight vectors
+  done {'total': 250.8, 'anchors': 238.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-05-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-06-15: anchors 245 s (KS 0.178, u* [1.444, 13.417, 0.377, 0.294, 0.456, 1.431, 0.294, 3.903]), 0 weight vectors
+  done {'total': 253.5, 'anchors': 244.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-07-15: anchors 231 s (KS 0.313, u* [2.108, 13.867, 0.448, 1.578, 1.899, 2.188, 1.578, 13.185]), 0 weight vectors
+  done {'total': 239.3, 'anchors': 230.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-08-15: anchors 236 s (KS 0.379, u* [3.376, 14.509, 1.054, 1.506, 2.025, 1.679, 1.506, 14.489]), 0 weight vectors
+  done {'total': 244.4, 'anchors': 236.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-08-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-09-15: anchors 253 s (KS 0.080, u* [1.305, 0.522, 0.871, 0.29, 1.037, 1.736, 0.29, 0.534]), 0 weight vectors
+  done {'total': 261.2, 'anchors': 252.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-09-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-01-15: anchors 55 s (KS 0.118, u* [2.164, 0.543, 1.28, 0.542]), 0 weight vectors
+  done {'total': 60.1, 'anchors': 55.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-11-15: anchors 210 s (KS 0.063, u* [0.899, 0.634, 0.829, 1.466, 2.294, 2.001, 1.466, 0.651]), 0 weight vectors
+  done {'total': 218.3, 'anchors': 210.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-11-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-10-15: anchors 234 s (KS 0.021, u* [0.22, 9.016, 0.911, 1.371, 1.216, 2.427, 1.371, 0.372]), 0 weight vectors
+  done {'total': 242.9, 'anchors': 233.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-10-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-02-15: anchors 54 s (KS 0.168, u* [0.528, 0.545, 1.61, 0.541]), 0 weight vectors
+  done {'total': 58.7, 'anchors': 53.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-02-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-04-15: anchors 54 s (KS 0.539, u* [1.324, 4.091, 0.926, 1.389]), 0 weight vectors
+  done {'total': 58.8, 'anchors': 53.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-03-15: anchors 68 s (KS 0.249, u* [2.069, 1.454, 0.82, 1.397]), 0 weight vectors
+  done {'total': 73.3, 'anchors': 68.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-03-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2020 2016-12-15: anchors 286 s (KS 0.002, u* [1.343, 0.031, 0.87, 4.148, 4.716, 2.72, 4.148, 0.032]), 0 weight vectors
+  done {'total': 295.3, 'anchors': 285.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2020/results/2016-12-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-07-15: anchors 50 s (KS 0.595, u* [2.912, 8.154, 0.634, 2.172]), 0 weight vectors
+  done {'total': 55.2, 'anchors': 50.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-05-15: anchors 76 s (KS 0.420, u* [0.289, 1.076, 0.835, 0.387]), 0 weight vectors
+  done {'total': 81.5, 'anchors': 76.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-05-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-06-15: anchors 75 s (KS 0.592, u* [1.949, 4.32, 0.583, 0.407]), 0 weight vectors
+  done {'total': 80.6, 'anchors': 75.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-08-15: anchors 47 s (KS 0.602, u* [4.434, 10.777, 1.405, 1.831]), 0 weight vectors
+  done {'total': 52.0, 'anchors': 46.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-08-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-10-15: anchors 55 s (KS 0.167, u* [0.154, 0.319, 1.094, 0.308]), 0 weight vectors
+  done {'total': 60.4, 'anchors': 55.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-10-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-09-15: anchors 66 s (KS 0.303, u* [1.537, 1.629, 1.334, 0.75]), 0 weight vectors
+  done {'total': 71.2, 'anchors': 66.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-09-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-11-15: anchors 67 s (KS 0.244, u* [2.311, 2.203, 1.526, 2.641]), 0 weight vectors
+  done {'total': 71.8, 'anchors': 67.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-11-15/fair_gne/1h/fgne_anchors/result.json
+lv3_4_cyclic_p2024 2016-12-15: anchors 55 s (KS 0.260, u* [3.375, 3.586, 3.135, 3.519]), 0 weight vectors
+  done {'total': 59.8, 'anchors': 54.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_4_cyclic_p2024/results/2016-12-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-01-15: anchors 202 s (KS 0.022, u* [2.164, 0.543, 1.28, 4.659, 5.814, 4.008, 4.659, 0.543]), 0 weight vectors
+  done {'total': 210.5, 'anchors': 202.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-02-15: anchors 211 s (KS 0.029, u* [2.146, 0.566, 1.61, 3.596, 4.192, 2.961, 3.596, 0.566]), 0 weight vectors
+  done {'total': 219.3, 'anchors': 211.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-02-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-04-15: anchors 194 s (KS 0.257, u* [1.324, 10.132, 0.926, 1.389, 1.44, 2.862, 1.389, 15.302]), 0 weight vectors
+  done {'total': 202.3, 'anchors': 194.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-03-15: anchors 234 s (KS 0.092, u* [2.069, 1.617, 0.82, 2.17, 2.892, 4.063, 2.17, 1.642]), 0 weight vectors
+  done {'total': 241.7, 'anchors': 233.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-03-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-05-15: anchors 196 s (KS 0.270, u* [0.289, 3.723, 0.835, 0.387, 0.598, 1.85, 0.387, 2.965]), 0 weight vectors
+  done {'total': 204.4, 'anchors': 196.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-05-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-08-15: anchors 141 s (KS 0.379, u* [4.434, 18.677, 1.405, 1.831, 2.477, 2.264, 1.831, 20.176]), 0 weight vectors
+  done {'total': 149.4, 'anchors': 140.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-08-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-07-15: anchors 180 s (KS 0.309, u* [2.912, 20.226, 0.634, 2.172, 2.581, 3.131, 2.172, 18.693]), 0 weight vectors
+  done {'total': 189.3, 'anchors': 180.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-06-15: anchors 217 s (KS 0.334, u* [1.949, 5.93, 0.583, 0.407, 0.698, 2.057, 0.407, 6.137]), 0 weight vectors
+  done {'total': 224.9, 'anchors': 216.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-10-15: anchors 180 s (KS 0.038, u* [0.154, 0.361, 1.094, 1.595, 1.407, 2.851, 1.595, 0.362]), 0 weight vectors
+  done {'total': 188.3, 'anchors': 179.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-10-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-09-15: anchors 186 s (KS 0.195, u* [2.597, 3.345, 1.334, 0.75, 2.209, 2.579, 0.75, 3.341]), 0 weight vectors
+  done {'total': 194.6, 'anchors': 185.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-09-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-11-15: anchors 175 s (KS 0.139, u* [2.311, 3.413, 1.526, 2.641, 4.266, 3.768, 2.641, 3.452]), 0 weight vectors
+  done {'total': 183.8, 'anchors': 175.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-11-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_cyclic_p2024 2016-12-15: anchors 202 s (KS 0.136, u* [5.206, 9.216, 3.135, 10.837, 12.476, 7.618, 10.837, 9.588]), 0 weight vectors
+  done {'total': 210.4, 'anchors': 202.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_cyclic_p2024/results/2016-12-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-02-15: anchors 205 s (KS 0.016, u* [2.146, 17.061, 1.614, 3.596, 4.192, 2.961, 3.596, 0.563]), 0 weight vectors
+  done {'total': 213.2, 'anchors': 205.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-02-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-01-15: anchors 228 s (KS 0.023, u* [2.164, 0.53, 1.282, 4.659, 5.814, 4.008, 4.659, 0.537]), 0 weight vectors
+  done {'total': 236.6, 'anchors': 228.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-03-15: anchors 270 s (KS 0.061, u* [2.069, 11.034, 0.821, 2.17, 2.892, 4.063, 2.17, 1.655]), 0 weight vectors
+  done {'total': 277.7, 'anchors': 269.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-03-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-04-15: anchors 247 s (KS 0.258, u* [1.324, 10.132, 0.928, 1.389, 1.44, 2.862, 1.389, 15.609]), 0 weight vectors
+  done {'total': 254.6, 'anchors': 246.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-05-15: anchors 216 s (KS 0.272, u* [0.289, 3.723, 0.836, 0.387, 0.598, 1.85, 0.387, 3.115]), 0 weight vectors
+  done {'total': 224.7, 'anchors': 216.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-05-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-06-15: anchors 236 s (KS 0.205, u* [1.949, 17.939, 0.583, 0.407, 0.698, 2.057, 0.407, 6.354]), 0 weight vectors
+  done {'total': 243.6, 'anchors': 235.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-07-15: anchors 186 s (KS 0.311, u* [2.912, 20.226, 0.634, 2.172, 2.581, 3.131, 2.172, 18.993]), 0 weight vectors
+  done {'total': 194.4, 'anchors': 186.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-08-15: anchors 192 s (KS 0.378, u* [4.434, 18.677, 1.408, 1.831, 2.477, 2.264, 1.831, 20.572]), 0 weight vectors
+  done {'total': 200.0, 'anchors': 191.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-08-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-09-15: anchors 213 s (KS 0.197, u* [2.597, 3.365, 1.336, 0.75, 2.209, 2.579, 0.75, 3.346]), 0 weight vectors
+  done {'total': 220.9, 'anchors': 212.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-09-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-12-15: anchors 222 s (KS 0.138, u* [5.206, 9.469, 3.137, 10.837, 12.476, 7.618, 10.837, 9.71]), 0 weight vectors
+  done {'total': 230.3, 'anchors': 222.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-12-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-10-15: anchors 254 s (KS 0.019, u* [0.154, 10.968, 1.096, 1.595, 1.407, 2.851, 1.595, 0.379]), 0 weight vectors
+  done {'total': 262.1, 'anchors': 253.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-10-15/fair_gne/1h/fgne_anchors/result.json
+lv3_8_knn2_p2024 2016-11-15: anchors 237 s (KS 0.143, u* [2.311, 3.488, 1.528, 2.641, 4.266, 3.768, 2.641, 3.53]), 0 weight vectors
+  done {'total': 245.6, 'anchors': 237.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_8_knn2_p2024/results/2016-11-15/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-01-16: anchors 79 s (KS 0.033, u* [0.018, 0.019, 0.483, 0.017]), 0 weight vectors
+  done {'total': 83.9, 'anchors': 79.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-01-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-05-16: anchors 35 s (KS 0.441, u* [1.034, 1.528, 0.234, 0.785]), 0 weight vectors
+  done {'total': 38.6, 'anchors': 34.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-05-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-03-16: anchors 52 s (KS 0.301, u* [1.453, 1.184, 0.448, 0.883]), 0 weight vectors
+  done {'total': 55.8, 'anchors': 51.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-03-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-04-16: anchors 53 s (KS 0.362, u* [1.2, 1.272, 0.351, 0.725]), 0 weight vectors
+  done {'total': 57.2, 'anchors': 53.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-04-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-02-16: anchors 60 s (KS 0.100, u* [1.025, 0.153, 0.148, 0.153]), 0 weight vectors
+  done {'total': 65.1, 'anchors': 60.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-02-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-09-16: anchors 42 s (KS 0.535, u* [1.57, 3.357, 0.845, 0.787]), 0 weight vectors
+  done {'total': 45.7, 'anchors': 41.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-09-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-07-16: anchors 49 s (KS 0.617, u* [0.979, 2.933, 0.182, 0.862]), 0 weight vectors
+  done {'total': 54.5, 'anchors': 48.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-07-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-06-16: anchors 60 s (KS 0.410, u* [1.207, 1.432, 0.132, 0.629]), 0 weight vectors
+  done {'total': 64.4, 'anchors': 60.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-06-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-08-16: anchors 52 s (KS 0.477, u* [0.767, 2.008, 0.486, 1.065]), 0 weight vectors
+  done {'total': 57.1, 'anchors': 52.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-08-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-10-16: anchors 61 s (KS 0.445, u* [1.081, 1.999, 0.841, 0.714]), 0 weight vectors
+  done {'total': 66.0, 'anchors': 61.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-10-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-12-16: anchors 70 s (KS 0.009, u* [1.107, 0.018, 0.754, 0.017]), 0 weight vectors
+  done {'total': 74.2, 'anchors': 69.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-12-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic 2016-11-16: anchors 74 s (KS 0.002, u* [0.603, 0.006, 0.681, 1.923]), 0 weight vectors
+  done {'total': 78.9, 'anchors': 74.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic/results/2016-11-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-01-16: anchors 232 s (KS 0.004, u* [1.855, 5.246, 0.483, 1.489, 0.054, 2.222, 1.489, 0.056]), 0 weight vectors
+  done {'total': 239.0, 'anchors': 232.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-01-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-04-16: anchors 179 s (KS 0.380, u* [1.653, 4.118, 0.351, 0.725, 0.88, 1.487, 0.725, 5.228]), 0 weight vectors
+  done {'total': 185.0, 'anchors': 178.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-04-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-03-16: anchors 185 s (KS 0.140, u* [1.453, 4.124, 0.448, 0.883, 1.353, 1.84, 0.883, 1.852]), 0 weight vectors
+  done {'total': 192.1, 'anchors': 184.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-03-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-02-16: anchors 214 s (KS 0.013, u* [1.025, 0.153, 0.893, 2.383, 2.664, 1.52, 2.383, 0.153]), 0 weight vectors
+  done {'total': 221.1, 'anchors': 214.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-02-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-05-16: anchors 136 s (KS 0.429, u* [1.192, 4.005, 0.234, 0.785, 1.077, 1.481, 0.785, 5.745]), 0 weight vectors
+  done {'total': 142.7, 'anchors': 136.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-05-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-07-16: anchors 164 s (KS 0.384, u* [0.979, 6.403, 0.182, 0.862, 1.154, 0.709, 0.862, 5.911]), 0 weight vectors
+  done {'total': 170.9, 'anchors': 164.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-07-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-08-16: anchors 151 s (KS 0.231, u* [0.767, 12.313, 0.486, 1.065, 1.434, 1.626, 1.065, 5.101]), 0 weight vectors
+  done {'total': 157.5, 'anchors': 150.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-08-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-06-16: anchors 182 s (KS 0.303, u* [1.207, 3.176, 0.132, 0.629, 0.907, 1.245, 0.629, 3.235]), 0 weight vectors
+  done {'total': 189.4, 'anchors': 182.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-06-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-09-16: anchors 190 s (KS 0.302, u* [1.57, 9.282, 0.845, 0.787, 1.058, 1.672, 0.787, 6.187]), 0 weight vectors
+  done {'total': 196.7, 'anchors': 190.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-09-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-10-16: anchors 175 s (KS 0.270, u* [1.081, 4.526, 0.841, 0.714, 0.627, 2.229, 0.714, 3.59]), 0 weight vectors
+  done {'total': 182.3, 'anchors': 175.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-10-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-12-16: anchors 246 s (KS 0.001, u* [1.107, 0.018, 0.754, 3.399, 3.754, 2.123, 3.399, 0.018]), 0 weight vectors
+  done {'total': 252.7, 'anchors': 246.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-12-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic 2016-11-16: anchors 283 s (KS 0.001, u* [0.603, 0.006, 0.681, 1.923, 1.915, 1.423, 1.923, 0.006]), 0 weight vectors
+  done {'total': 289.9, 'anchors': 283.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic/results/2016-11-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-01-16: anchors 247 s (KS 0.004, u* [1.855, 5.246, 0.483, 1.503, 1.776, 2.234, 1.489, 0.053]), 0 weight vectors
+  done {'total': 253.5, 'anchors': 246.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-01-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-02-16: anchors 225 s (KS 0.017, u* [1.025, 0.148, 0.893, 0.153, 2.664, 1.524, 2.383, 0.148]), 0 weight vectors
+  done {'total': 231.3, 'anchors': 224.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-02-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-03-16: anchors 218 s (KS 0.137, u* [1.453, 4.124, 0.448, 0.895, 1.353, 1.851, 0.883, 1.753]), 0 weight vectors
+  done {'total': 224.9, 'anchors': 217.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-03-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-04-16: anchors 206 s (KS 0.325, u* [1.653, 4.118, 0.351, 0.734, 0.88, 1.498, 0.725, 7.503]), 0 weight vectors
+  done {'total': 212.1, 'anchors': 205.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-04-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-05-16: anchors 153 s (KS 0.393, u* [1.192, 4.005, 0.234, 0.794, 1.077, 1.488, 0.785, 6.866]), 0 weight vectors
+  done {'total': 159.7, 'anchors': 153.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-05-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-06-16: anchors 233 s (KS 0.192, u* [1.207, 3.175, 0.132, 0.635, 0.907, 1.25, 0.629, 8.907]), 0 weight vectors
+  done {'total': 239.6, 'anchors': 233.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-06-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-07-16: anchors 204 s (KS 0.327, u* [0.979, 6.403, 0.182, 0.872, 1.154, 0.71, 0.862, 8.204]), 0 weight vectors
+  done {'total': 211.1, 'anchors': 204.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-07-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-08-16: anchors 195 s (KS 0.262, u* [0.767, 5.261, 0.486, 1.081, 1.434, 1.632, 1.065, 9.881]), 0 weight vectors
+  done {'total': 201.4, 'anchors': 195.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-08-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-09-16: anchors 209 s (KS 0.238, u* [1.57, 9.282, 0.845, 0.799, 1.058, 1.678, 0.787, 10.781]), 0 weight vectors
+  done {'total': 216.0, 'anchors': 209.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-09-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-01-16: anchors 74 s (KS 0.030, u* [0.022, 0.023, 0.678, 0.022]), 0 weight vectors
+  done {'total': 78.5, 'anchors': 74.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-01-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-10-16: anchors 221 s (KS 0.277, u* [1.081, 4.526, 0.841, 0.718, 0.627, 2.241, 0.714, 3.781]), 0 weight vectors
+  done {'total': 227.9, 'anchors': 221.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-10-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-02-16: anchors 70 s (KS 0.036, u* [1.365, 0.101, 1.144, 0.101]), 0 weight vectors
+  done {'total': 74.7, 'anchors': 70.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-02-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-03-16: anchors 49 s (KS 0.308, u* [1.877, 1.611, 0.627, 1.157]), 0 weight vectors
+  done {'total': 53.0, 'anchors': 48.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-03-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-12-16: anchors 233 s (KS 0.001, u* [1.107, 0.016, 0.754, 0.016, 3.754, 2.132, 3.399, 0.016]), 0 weight vectors
+  done {'total': 239.8, 'anchors': 233.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-12-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2 2016-11-16: anchors 288 s (KS 0.001, u* [0.603, 0.006, 0.681, 1.937, 1.915, 1.432, 1.923, 0.006]), 0 weight vectors
+  done {'total': 295.0, 'anchors': 287.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2/results/2016-11-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-05-16: anchors 48 s (KS 0.458, u* [1.434, 2.258, 0.325, 1.041]), 0 weight vectors
+  done {'total': 52.2, 'anchors': 48.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-05-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-04-16: anchors 57 s (KS 0.370, u* [1.824, 1.93, 0.496, 0.983]), 0 weight vectors
+  done {'total': 61.1, 'anchors': 57.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-04-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-06-16: anchors 65 s (KS 0.411, u* [1.58, 1.871, 0.182, 0.822]), 0 weight vectors
+  done {'total': 68.8, 'anchors': 64.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-06-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-07-16: anchors 56 s (KS 0.627, u* [1.326, 4.308, 0.258, 1.177]), 0 weight vectors
+  done {'total': 61.2, 'anchors': 55.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-07-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-09-16: anchors 54 s (KS 0.555, u* [2.145, 5.069, 1.201, 0.986]), 0 weight vectors
+  done {'total': 59.4, 'anchors': 54.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-09-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-08-16: anchors 64 s (KS 0.474, u* [1.076, 2.866, 0.721, 1.482]), 0 weight vectors
+  done {'total': 69.1, 'anchors': 63.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-08-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-10-16: anchors 55 s (KS 0.473, u* [1.313, 2.931, 1.143, 0.948]), 0 weight vectors
+  done {'total': 60.5, 'anchors': 54.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-10-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-11-16: anchors 69 s (KS 0.002, u* [0.764, 0.006, 0.887, 2.456]), 0 weight vectors
+  done {'total': 73.3, 'anchors': 68.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-11-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2020 2016-12-16: anchors 83 s (KS 0.006, u* [1.325, 0.014, 0.903, 0.014]), 0 weight vectors
+  done {'total': 87.0, 'anchors': 82.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2020/results/2016-12-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-01-16: anchors 236 s (KS 0.005, u* [2.684, 0.069, 0.678, 2.123, 2.581, 3.152, 2.123, 0.069]), 0 weight vectors
+  done {'total': 243.1, 'anchors': 235.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-01-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-02-16: anchors 239 s (KS 0.007, u* [1.365, 0.101, 1.144, 3.054, 3.506, 1.939, 3.054, 0.101]), 0 weight vectors
+  done {'total': 246.7, 'anchors': 238.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-02-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-03-16: anchors 198 s (KS 0.128, u* [1.877, 5.831, 0.627, 1.157, 1.808, 2.602, 1.157, 2.281]), 0 weight vectors
+  done {'total': 205.1, 'anchors': 198.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-03-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-04-16: anchors 197 s (KS 0.345, u* [2.202, 5.73, 0.496, 0.983, 1.127, 2.145, 0.983, 10.899]), 0 weight vectors
+  done {'total': 203.5, 'anchors': 196.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-04-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-05-16: anchors 145 s (KS 0.421, u* [1.565, 5.45, 0.325, 1.041, 1.451, 2.1, 1.041, 9.737]), 0 weight vectors
+  done {'total': 151.9, 'anchors': 145.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-05-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-07-16: anchors 167 s (KS 0.342, u* [1.326, 9.277, 0.258, 1.177, 1.593, 1.012, 1.177, 11.902]), 0 weight vectors
+  done {'total': 173.2, 'anchors': 166.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-07-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-08-16: anchors 176 s (KS 0.258, u* [1.076, 7.554, 0.721, 1.482, 1.953, 2.421, 1.482, 14.924]), 0 weight vectors
+  done {'total': 182.7, 'anchors': 175.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-08-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-06-16: anchors 203 s (KS 0.142, u* [1.58, 13.243, 0.182, 0.822, 1.153, 1.743, 0.822, 12.486]), 0 weight vectors
+  done {'total': 209.5, 'anchors': 202.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-06-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-09-16: anchors 163 s (KS 0.245, u* [2.145, 13.695, 1.201, 0.986, 1.352, 2.391, 0.986, 15.967]), 0 weight vectors
+  done {'total': 169.9, 'anchors': 162.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-09-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-10-16: anchors 237 s (KS 0.275, u* [1.313, 5.864, 1.143, 0.948, 0.799, 2.981, 0.948, 4.947]), 0 weight vectors
+  done {'total': 243.6, 'anchors': 236.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-10-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-12-16: anchors 245 s (KS -0.012, u* [1.325, 0.014, 0.903, 4.212, 4.627, 2.669, 4.212, 0.014]), 0 weight vectors
+  done {'total': 252.2, 'anchors': 245.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-12-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2020 2016-11-16: anchors 294 s (KS -0.001, u* [0.764, 0.006, 0.887, 2.456, 2.444, 1.883, 2.456, 0.006]), 0 weight vectors
+  done {'total': 301.0, 'anchors': 293.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2020/results/2016-11-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-01-16: anchors 252 s (KS 0.003, u* [2.684, 7.556, 0.678, 2.137, 2.581, 3.165, 2.123, 0.067]), 0 weight vectors
+  done {'total': 259.9, 'anchors': 252.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-01-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-03-16: anchors 216 s (KS 0.126, u* [1.877, 5.831, 0.627, 1.169, 1.808, 2.613, 1.157, 2.193]), 0 weight vectors
+  done {'total': 222.3, 'anchors': 215.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-03-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-02-16: anchors 269 s (KS 0.009, u* [1.365, 0.099, 1.144, 0.101, 3.506, 1.944, 3.054, 0.099]), 0 weight vectors
+  done {'total': 276.0, 'anchors': 269.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-02-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-05-16: anchors 159 s (KS 0.417, u* [1.565, 5.45, 0.325, 1.05, 1.451, 2.106, 1.041, 9.737]), 0 weight vectors
+  done {'total': 165.5, 'anchors': 158.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-05-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-04-16: anchors 223 s (KS 0.341, u* [2.202, 5.73, 0.496, 0.993, 1.127, 2.155, 0.983, 10.899]), 0 weight vectors
+  done {'total': 229.9, 'anchors': 223.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-04-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-07-16: anchors 153 s (KS 0.333, u* [1.326, 9.277, 0.258, 1.187, 1.593, 1.013, 1.177, 11.902]), 0 weight vectors
+  done {'total': 159.4, 'anchors': 152.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-07-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-09-16: anchors 196 s (KS 0.292, u* [2.145, 13.695, 1.201, 0.998, 1.352, 2.398, 0.986, 8.706]), 0 weight vectors
+  done {'total': 202.6, 'anchors': 196.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-09-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-08-16: anchors 203 s (KS 0.258, u* [1.076, 7.834, 0.721, 1.498, 1.953, 2.428, 1.482, 14.924]), 0 weight vectors
+  done {'total': 209.8, 'anchors': 202.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-08-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-06-16: anchors 256 s (KS 0.289, u* [1.58, 4.326, 0.182, 0.828, 1.153, 1.748, 0.822, 4.325]), 0 weight vectors
+  done {'total': 263.1, 'anchors': 256.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-06-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2024 2016-01-16: anchors 84 s (KS 0.015, u* [0.014, 0.015, 0.934, 0.014]), 0 weight vectors
+  done {'total': 88.1, 'anchors': 84.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2024/results/2016-01-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-10-16: anchors 225 s (KS 0.281, u* [1.313, 5.864, 1.143, 0.952, 0.799, 2.993, 0.948, 5.141]), 0 weight vectors
+  done {'total': 231.9, 'anchors': 225.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-10-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2024 2016-02-16: anchors 67 s (KS 0.033, u* [1.964, 0.131, 1.663, 0.131]), 0 weight vectors
+  done {'total': 71.2, 'anchors': 67.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2024/results/2016-02-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2024 2016-03-16: anchors 57 s (KS 0.321, u* [2.673, 2.418, 0.885, 1.555]), 0 weight vectors
+  done {'total': 61.2, 'anchors': 56.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2024/results/2016-03-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2024 2016-04-16: anchors 61 s (KS 0.393, u* [2.241, 2.474, 0.581, 0.986]), 0 weight vectors
+  done {'total': 65.6, 'anchors': 61.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2024/results/2016-04-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-11-16: anchors 257 s (KS 0.001, u* [0.764, 0.006, 0.887, 2.471, 2.444, 1.891, 2.456, 0.006]), 0 weight vectors
+  done {'total': 264.6, 'anchors': 256.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-11-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2024 2016-05-16: anchors 44 s (KS 0.465, u* [1.988, 3.144, 0.412, 1.342]), 0 weight vectors
+  done {'total': 48.3, 'anchors': 44.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2024/results/2016-05-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_knn2_p2020 2016-12-16: anchors 279 s (KS 0.001, u* [1.325, 0.014, 0.903, 0.014, 4.627, 2.677, 4.212, 0.014]), 0 weight vectors
+  done {'total': 285.6, 'anchors': 278.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_knn2_p2020/results/2016-12-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2024 2016-07-16: anchors 49 s (KS 0.646, u* [1.36, 4.804, 0.283, 1.181]), 0 weight vectors
+  done {'total': 53.1, 'anchors': 49.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2024/results/2016-07-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2024 2016-06-16: anchors 66 s (KS 0.399, u* [2.096, 2.407, 0.273, 1.107]), 0 weight vectors
+  done {'total': 70.3, 'anchors': 65.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2024/results/2016-06-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2024 2016-09-16: anchors 47 s (KS 0.556, u* [3.093, 7.241, 1.642, 1.338]), 0 weight vectors
+  done {'total': 51.4, 'anchors': 47.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2024/results/2016-09-16/fair_gne/1h/fgne_anchors/result.json
+lv5_4_cyclic_p2024 2016-08-16: anchors 60 s (KS 0.478, u* [1.76, 4.41, 1.051, 1.98]), 0 weight vectors
+  done {'total': 64.5, 'anchors': 60.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2024/results/2016-08-16/fair_gne/1h/fgne_anchors/result.json
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 107, in run
+    ustar, udet = fgne.ideal_utilities(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 635, in ideal_utilities
+    r = solve_sw_ir(G, Jbar, weights=e)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in solve_sw_ir
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_minimize.py", line 738, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_lbfgsb_py.py", line 441, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 344, in fun_and_grad
+    self._update_fun()
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 295, in _update_fun
+    fx = self._wrapped_fun(self.x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 21, in wrapped
+    fx = fun(np.copy(x), *args)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in <lambda>
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 600, in oracle
+    z = G.weighted(ones + mu)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 236, in weighted
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 108, in run
+    ks = fgne.solve_ks(G, Jbar, ustar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 655, in solve_ks
+    r = solve_mm(G, a, Jbar, verbose=verbose)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 463, in solve_mm
+    dual = mm_dual_bound(G, a, cvec, verbose=verbose)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 391, in mm_dual_bound
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 107, in run
+    ustar, udet = fgne.ideal_utilities(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 635, in ideal_utilities
+    r = solve_sw_ir(G, Jbar, weights=e)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in solve_sw_ir
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_minimize.py", line 738, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_lbfgsb_py.py", line 441, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 344, in fun_and_grad
+    self._update_fun()
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 295, in _update_fun
+    fx = self._wrapped_fun(self.x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 21, in wrapped
+    fx = fun(np.copy(x), *args)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in <lambda>
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 600, in oracle
+    z = G.weighted(ones + mu)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 236, in weighted
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+lv5_4_cyclic_p2024 2016-10-16: anchors 82 s (KS 0.492, u* [1.267, 3.103, 1.17, 0.931]), 0 weight vectors
+  done {'total': 87.1, 'anchors': 81.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_4_cyclic_p2024/results/2016-10-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2024 2016-03-16: anchors 182 s (KS 0.125, u* [2.673, 8.3, 0.885, 1.555, 2.511, 3.716, 1.555, 3.094]), 0 weight vectors
+  done {'total': 186.1, 'anchors': 181.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2024/results/2016-03-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2024 2016-04-16: anchors 186 s (KS 0.366, u* [2.273, 6.232, 0.581, 0.986, 1.116, 2.456, 0.986, 12.713]), 0 weight vectors
+  done {'total': 189.6, 'anchors': 185.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2024/results/2016-04-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2024 2016-05-16: anchors 189 s (KS 0.441, u* [1.988, 6.862, 0.412, 1.342, 1.865, 2.486, 1.342, 12.768]), 0 weight vectors
+  done {'total': 192.7, 'anchors': 188.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2024/results/2016-05-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2024 2016-02-16: anchors 232 s (KS 0.006, u* [1.964, 0.131, 1.663, 4.438, 5.116, 2.827, 4.438, 0.131]), 0 weight vectors
+  done {'total': 236.3, 'anchors': 232.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2024/results/2016-02-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2024 2016-07-16: anchors 139 s (KS 0.344, u* [1.36, 10.305, 0.283, 1.181, 1.617, 1.181, 1.181, 13.607]), 0 weight vectors
+  done {'total': 143.7, 'anchors': 138.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2024/results/2016-07-16/fair_gne/1h/fgne_anchors/result.json
+lv5_8_cyclic_p2024 2016-08-16: anchors 152 s (KS 0.266, u* [1.76, 11.459, 1.051, 1.98, 2.559, 3.378, 1.98, 21.67]), 0 weight vectors
+  done {'total': 156.0, 'anchors': 151.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv5_8_cyclic_p2024/results/2016-08-16/fair_gne/1h/fgne_anchors/result.json

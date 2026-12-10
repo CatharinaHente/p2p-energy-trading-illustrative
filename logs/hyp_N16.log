@@ -1,0 +1,427 @@
+START ieee33 16 cyclic 4 2016 19 13:00
+START ieee33 16 cyclic 4 2016 16 13:00
+START ieee33 16 cyclic 4 2016 10 13:00
+START ieee33 16 cyclic 4 2016 1 13:00
+ieee33_16_cyclic 2016-01-14: anchors 951 s (KS 0.030, u* [1.32, 0.568, 0.876, 1.6, 2.119, 2.047, 1.6, 0.576, 0.939, 1.252, 1.817, 0.924, 0.876, 1.957, 0.574, 0.573]), 0 weight vectors
+  done {'total': 957.9, 'anchors': 951.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_cyclic/results/2016-01-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 cyclic 4 2024 1 13:16
+ieee33_16_cyclic 2016-07-14: anchors 992 s (KS 0.136, u* [1.007, 3.61, 0.204, 0.523, 0.729, 1.332, 0.523, 3.741, 0.46, 0.989, 1.815, 0.86, 0.204, 0.426, 10.114, 3.419]), 0 weight vectors
+  done {'total': 998.9, 'anchors': 992.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_cyclic/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 cyclic 4 2024 10 13:17
+ieee33_16_cyclic 2016-04-14: anchors 1025 s (KS 0.286, u* [1.922, 5.234, 0.515, 0.886, 1.146, 1.416, 0.886, 8.635, 0.882, 2.317, 0.688, 0.688, 0.515, 0.775, 7.95, 7.66]), 0 weight vectors
+  done {'total': 1031.8, 'anchors': 1025.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_cyclic/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 cyclic 4 2024 16 13:17
+ieee33_16_cyclic 2016-06-14: anchors 1106 s (KS 0.222, u* [1.654, 6.441, 0.184, 0.337, 0.549, 0.534, 0.337, 10.345, 0.122, 2.051, 1.084, 0.726, 0.184, 0.625, 6.003, 6.345]), 0 weight vectors
+  done {'total': 1112.5, 'anchors': 1105.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_cyclic/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 cyclic 4 2024 19 13:19
+ieee33_16_cyclic_p2024 2016-06-14: anchors 760 s (KS 0.189, u* [2.415, 12.677, 0.349, 0.457, 0.811, 1.004, 0.457, 19.007, 0.217, 3.105, 2.109, 1.172, 0.349, 1.125, 12.598, 21.29]), 0 weight vectors
+  done {'total': 764.5, 'anchors': 760.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_cyclic_p2024/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 knn 4 2016 1 13:30
+ieee33_16_cyclic_p2024 2016-04-14: anchors 827 s (KS 0.281, u* [2.911, 9.614, 1.006, 1.386, 1.804, 2.654, 1.386, 16.641, 1.098, 3.566, 1.268, 0.972, 1.006, 1.374, 16.72, 13.858]), 0 weight vectors
+  done {'total': 831.4, 'anchors': 826.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_cyclic_p2024/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 knn 4 2016 10 13:31
+ieee33_16_cyclic_p2024 2016-01-14: anchors 873 s (KS -0.366, u* [2.578, 29.537, 1.876, 3.43, 4.552, 4.428, 3.43, 0.565, 1.934, 2.361, 3.969, 1.894, 1.876, 4.243, 0.561, 0.561]), 0 weight vectors
+  done {'total': 878.4, 'anchors': 872.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_cyclic_p2024/results/2016-01-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 knn 4 2016 16 13:31
+ieee33_16_cyclic_p2024 2016-07-14: anchors 937 s (KS 0.078, u* [1.754, 21.332, 0.432, 0.94, 1.226, 2.823, 0.94, 19.807, 0.894, 1.676, 3.735, 1.622, 0.432, 0.936, 21.738, 23.475]), 0 weight vectors
+  done {'total': 941.5, 'anchors': 937.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_cyclic_p2024/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 knn 4 2016 19 13:35
+ieee33_16_knn4 2016-06-14: anchors 954 s (KS 0.158, u* [1.715, 12.23, 0.184, 0.34, 0.554, 0.535, 0.34, 10.686, 0.123, 2.102, 1.089, 0.731, 0.184, 0.626, 13.013, 12.859]), 0 weight vectors
+  done {'total': 958.6, 'anchors': 953.8, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_knn4/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 knn 4 2024 1 13:47
+ieee33_16_knn4 2016-01-14: anchors 1291 s (KS 0.012, u* [1.348, 13.876, 0.88, 1.611, 2.138, 2.065, 1.611, 0.696, 0.943, 1.271, 1.83, 0.931, 0.88, 1.973, 11.721, 15.004]), 0 weight vectors
+  done {'total': 1296.2, 'anchors': 1291.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_knn4/results/2016-01-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 knn 4 2024 10 13:52
+ieee33_16_knn4 2016-04-14: anchors 1861 s (KS 0.306, u* [1.987, 5.405, 0.516, 0.896, 1.163, 1.427, 0.896, 8.906, 0.899, 2.373, 0.69, 0.698, 0.516, 0.778, 9.533, 7.944]), 0 weight vectors
+  done {'total': 1866.1, 'anchors': 1861.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_knn4/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+START ieee33 16 knn 4 2024 16 14:02
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 108, in run
+    ks = fgne.solve_ks(G, Jbar, ustar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 655, in solve_ks
+    r = solve_mm(G, a, Jbar, verbose=verbose)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 463, in solve_mm
+    dual = mm_dual_bound(G, a, cvec, verbose=verbose)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 391, in mm_dual_bound
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START ieee33 16 knn 4 2024 19 14:04
+ieee33_16_knn4 2016-07-14: anchors 1764 s (KS 0.122, u* [1.071, 4.205, 0.204, 0.528, 0.764, 1.34, 0.528, 9.341, 0.472, 1.032, 1.831, 0.869, 0.204, 0.426, 4.573, 11.469]), 0 weight vectors
+  done {'total': 1769.1, 'anchors': 1764.3, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_knn4/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 cyclic 4 2016 1 14:04
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 107, in run
+    ustar, udet = fgne.ideal_utilities(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 635, in ideal_utilities
+    r = solve_sw_ir(G, Jbar, weights=e)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in solve_sw_ir
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_minimize.py", line 738, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_lbfgsb_py.py", line 441, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 344, in fun_and_grad
+    self._update_fun()
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 295, in _update_fun
+    fx = self._wrapped_fun(self.x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 21, in wrapped
+    fx = fun(np.copy(x), *args)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in <lambda>
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 600, in oracle
+    z = G.weighted(ones + mu)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 236, in weighted
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 cyclic 4 2016 10 14:04
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 107, in run
+    ustar, udet = fgne.ideal_utilities(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 635, in ideal_utilities
+    r = solve_sw_ir(G, Jbar, weights=e)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in solve_sw_ir
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_minimize.py", line 738, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_lbfgsb_py.py", line 441, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 344, in fun_and_grad
+    self._update_fun()
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 295, in _update_fun
+    fx = self._wrapped_fun(self.x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 21, in wrapped
+    fx = fun(np.copy(x), *args)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in <lambda>
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 600, in oracle
+    z = G.weighted(ones + mu)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 236, in weighted
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 cyclic 4 2016 16 14:04
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 104, in run
+    ir = fgne.solve_sw_ir(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 590, in solve_sw_ir
+    z_sw = G.weighted(ones)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 229, in weighted
+    m, z = self._model('weighted')
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 205, in _model
+    m = gp.Model(name, env=_env())
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 40, in _env
+    _ENV = gp.Env(params=params)
+  File "src/gurobipy/env.pxi", line 112, in gurobipy._core.Env.__init__
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 cyclic 4 2016 19 14:04
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 104, in run
+    ir = fgne.solve_sw_ir(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 590, in solve_sw_ir
+    z_sw = G.weighted(ones)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 229, in weighted
+    m, z = self._model('weighted')
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 205, in _model
+    m = gp.Model(name, env=_env())
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 40, in _env
+    _ENV = gp.Env(params=params)
+  File "src/gurobipy/env.pxi", line 112, in gurobipy._core.Env.__init__
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 104, in run
+    ir = fgne.solve_sw_ir(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 590, in solve_sw_ir
+    z_sw = G.weighted(ones)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 229, in weighted
+    m, z = self._model('weighted')
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 205, in _model
+    m = gp.Model(name, env=_env())
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 40, in _env
+    _ENV = gp.Env(params=params)
+  File "src/gurobipy/env.pxi", line 112, in gurobipy._core.Env.__init__
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 cyclic 4 2024 1 14:05
+START lv3 16 cyclic 4 2024 10 14:05
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 104, in run
+    ir = fgne.solve_sw_ir(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 590, in solve_sw_ir
+    z_sw = G.weighted(ones)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 229, in weighted
+    m, z = self._model('weighted')
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 205, in _model
+    m = gp.Model(name, env=_env())
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 40, in _env
+    _ENV = gp.Env(params=params)
+  File "src/gurobipy/env.pxi", line 112, in gurobipy._core.Env.__init__
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 cyclic 4 2024 16 14:05
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 104, in run
+    ir = fgne.solve_sw_ir(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 590, in solve_sw_ir
+    z_sw = G.weighted(ones)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 229, in weighted
+    m, z = self._model('weighted')
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 205, in _model
+    m = gp.Model(name, env=_env())
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 40, in _env
+    _ENV = gp.Env(params=params)
+  File "src/gurobipy/env.pxi", line 112, in gurobipy._core.Env.__init__
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 cyclic 4 2024 19 14:05
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 104, in run
+    ir = fgne.solve_sw_ir(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 590, in solve_sw_ir
+    z_sw = G.weighted(ones)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 229, in weighted
+    m, z = self._model('weighted')
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 205, in _model
+    m = gp.Model(name, env=_env())
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 40, in _env
+    _ENV = gp.Env(params=params)
+  File "src/gurobipy/env.pxi", line 112, in gurobipy._core.Env.__init__
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 knn 4 2016 1 14:05
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 104, in run
+    ir = fgne.solve_sw_ir(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 590, in solve_sw_ir
+    z_sw = G.weighted(ones)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 229, in weighted
+    m, z = self._model('weighted')
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 205, in _model
+    m = gp.Model(name, env=_env())
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 40, in _env
+    _ENV = gp.Env(params=params)
+  File "src/gurobipy/env.pxi", line 112, in gurobipy._core.Env.__init__
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 knn 4 2016 10 14:05
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 104, in run
+    ir = fgne.solve_sw_ir(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 590, in solve_sw_ir
+    z_sw = G.weighted(ones)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 229, in weighted
+    m, z = self._model('weighted')
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 205, in _model
+    m = gp.Model(name, env=_env())
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 40, in _env
+    _ENV = gp.Env(params=params)
+  File "src/gurobipy/env.pxi", line 112, in gurobipy._core.Env.__init__
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 knn 4 2016 16 14:05
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 104, in run
+    ir = fgne.solve_sw_ir(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 590, in solve_sw_ir
+    z_sw = G.weighted(ones)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 229, in weighted
+    m, z = self._model('weighted')
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 205, in _model
+    m = gp.Model(name, env=_env())
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 40, in _env
+    _ENV = gp.Env(params=params)
+  File "src/gurobipy/env.pxi", line 112, in gurobipy._core.Env.__init__
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 knn 4 2016 19 14:05
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 107, in run
+    ustar, udet = fgne.ideal_utilities(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 635, in ideal_utilities
+    r = solve_sw_ir(G, Jbar, weights=e)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in solve_sw_ir
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_minimize.py", line 738, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_lbfgsb_py.py", line 441, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 344, in fun_and_grad
+    self._update_fun()
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 295, in _update_fun
+    fx = self._wrapped_fun(self.x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 21, in wrapped
+    fx = fun(np.copy(x), *args)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in <lambda>
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 600, in oracle
+    z = G.weighted(ones + mu)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 236, in weighted
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 107, in run
+    ustar, udet = fgne.ideal_utilities(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 635, in ideal_utilities
+    r = solve_sw_ir(G, Jbar, weights=e)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in solve_sw_ir
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_minimize.py", line 738, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_lbfgsb_py.py", line 441, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 344, in fun_and_grad
+    self._update_fun()
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 295, in _update_fun
+    fx = self._wrapped_fun(self.x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 21, in wrapped
+    fx = fun(np.copy(x), *args)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in <lambda>
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 600, in oracle
+    z = G.weighted(ones + mu)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 236, in weighted
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 107, in run
+    ustar, udet = fgne.ideal_utilities(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 635, in ideal_utilities
+    r = solve_sw_ir(G, Jbar, weights=e)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in solve_sw_ir
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_minimize.py", line 738, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_lbfgsb_py.py", line 441, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 344, in fun_and_grad
+    self._update_fun()
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 295, in _update_fun
+    fx = self._wrapped_fun(self.x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 21, in wrapped
+    fx = fun(np.copy(x), *args)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in <lambda>
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 600, in oracle
+    z = G.weighted(ones + mu)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 236, in weighted
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+Traceback (most recent call last):
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 192, in <module>
+    run(res=a.res, verify_every=a.verify_every, n_curve=a.n_curve, anchors_only=a.anchors_only,
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/grid_search.py", line 107, in run
+    ustar, udet = fgne.ideal_utilities(G, Jbar)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 635, in ideal_utilities
+    r = solve_sw_ir(G, Jbar, weights=e)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in solve_sw_ir
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_minimize.py", line 738, in minimize
+    res = _minimize_lbfgsb(fun, x0, args, jac, bounds,
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_lbfgsb_py.py", line 441, in _minimize_lbfgsb
+    f, g = func_and_grad(x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 344, in fun_and_grad
+    self._update_fun()
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 295, in _update_fun
+    fx = self._wrapped_fun(self.x)
+  File "/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/scipy/optimize/_differentiable_functions.py", line 21, in wrapped
+    fx = fun(np.copy(x), *args)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 605, in <lambda>
+    res = minimize(lambda m: -oracle(m)[0], np.zeros(G.N), jac=lambda m: -oracle(m)[1],
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 600, in oracle
+    z = G.weighted(ones + mu)
+  File "/Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/strategic_GNE_selection/fgne.py", line 236, in weighted
+    m.optimize()
+  File "src/gurobipy/_model.pyx", line 926, in gurobipy._model.Model.optimize
+gurobipy._exception.GurobiError: Could not resolve host: token.gurobi.com (code 6, command POST https://token.gurobi.com/api/v1/tokens)
+START lv3 16 knn 4 2024 1 14:11
+START lv3 16 knn 4 2024 16 14:11
+START lv3 16 knn 4 2024 19 14:11
+START lv3 16 knn 4 2024 10 14:11
+=== restart Sun Dec  6 14:13:17 CET 2026 ===
+START ieee33 16 knn 4 2024 10 14:13 attempt 1
+START ieee33 16 knn 4 2024 16 14:13 attempt 1
+START ieee33 16 knn 4 2024 1 14:13 attempt 1
+START ieee33 16 knn 4 2024 19 14:13 attempt 1
+ieee33_16_knn4_p2024 2016-01-14: anchors 962 s (KS 0.005, u* [2.607, 30.223, 1.88, 3.441, 4.571, 4.448, 3.441, 24.853, 1.939, 2.381, 3.983, 1.901, 1.88, 4.259, 25.551, 32.625]), 0 weight vectors
+  done {'total': 968.5, 'anchors': 961.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_knn4_p2024/results/2016-01-14/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 cyclic 4 2016 1 14:29 attempt 1
+ieee33_16_knn4_p2024 2016-04-14: anchors 1026 s (KS 0.291, u* [2.958, 9.804, 1.007, 1.393, 1.814, 2.666, 1.393, 16.91, 1.118, 3.608, 1.269, 0.979, 1.007, 1.378, 17.141, 14.162]), 0 weight vectors
+  done {'total': 1032.4, 'anchors': 1025.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_knn4_p2024/results/2016-04-14/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 cyclic 4 2016 10 14:30 attempt 1
+ieee33_16_knn4_p2024 2016-06-14: anchors 1155 s (KS 0.175, u* [2.466, 20.151, 0.349, 0.462, 0.818, 1.005, 0.462, 19.357, 0.233, 3.147, 2.114, 1.179, 0.349, 1.126, 22.389, 14.804]), 0 weight vectors
+  done {'total': 1161.9, 'anchors': 1155.0, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_knn4_p2024/results/2016-06-14/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 cyclic 4 2016 16 14:32 attempt 1
+ieee33_16_knn4_p2024 2016-07-14: anchors 1199 s (KS 0.083, u* [1.83, 21.821, 0.432, 0.948, 1.264, 2.835, 0.948, 20.103, 0.918, 1.728, 3.756, 1.634, 0.432, 0.937, 22.308, 24.086]), 0 weight vectors
+  done {'total': 1205.8, 'anchors': 1198.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/ieee33_16_knn4_p2024/results/2016-07-14/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 cyclic 4 2016 19 14:33 attempt 1
+lv3_16_cyclic 2016-01-15: anchors 561 s (KS 0.043, u* [1.209, 0.956, 0.607, 2.229, 2.77, 1.869, 2.229, 0.951, 1.698, 1.161, 1.692, 0.925, 0.607, 2.483, 0.961, 0.965]), 0 weight vectors
+  done {'total': 572.4, 'anchors': 561.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_cyclic/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 cyclic 4 2024 1 14:39 attempt 1
+lv3_16_cyclic 2016-04-15: anchors 619 s (KS 0.177, u* [1.04, 5.786, 0.487, 0.906, 1.045, 1.572, 0.906, 7.912, 0.992, 1.171, 1.44, 0.766, 0.487, 0.53, 9.613, 7.962]), 0 weight vectors
+  done {'total': 629.2, 'anchors': 619.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_cyclic/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 cyclic 4 2024 10 14:41 attempt 1
+lv3_16_cyclic 2016-06-15: anchors 640 s (KS 0.146, u* [1.128, 9.186, 0.264, 0.237, 0.37, 0.988, 0.237, 4.601, 0.464, 1.404, 1.201, 0.23, 0.264, 0.626, 12.017, 4.746]), 0 weight vectors
+  done {'total': 649.8, 'anchors': 640.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_cyclic/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 cyclic 4 2024 16 14:43 attempt 1
+lv3_16_cyclic 2016-07-15: anchors 633 s (KS 0.208, u* [1.497, 9.141, 0.301, 1.084, 1.336, 1.447, 1.084, 8.513, 0.674, 1.666, 1.295, 0.524, 0.301, 0.466, 10.5, 6.422]), 0 weight vectors
+  done {'total': 643.5, 'anchors': 633.2, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_cyclic/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 cyclic 4 2024 19 14:44 attempt 1
+lv3_16_cyclic_p2024 2016-01-15: anchors 685 s (KS 0.017, u* [2.164, 1.167, 1.28, 4.659, 5.814, 4.008, 4.659, 1.166, 3.573, 1.967, 3.585, 1.931, 1.28, 5.187, 25.785, 1.171]), 0 weight vectors
+  done {'total': 694.9, 'anchors': 685.1, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_cyclic_p2024/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 knn 4 2016 1 14:50 attempt 1
+lv3_16_cyclic_p2024 2016-04-15: anchors 718 s (KS 0.172, u* [1.324, 10.132, 0.926, 1.389, 1.44, 2.862, 1.389, 15.302, 1.629, 1.503, 2.801, 1.126, 0.926, 1.003, 17.512, 14.712]), 0 weight vectors
+  done {'total': 728.0, 'anchors': 718.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_cyclic_p2024/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 knn 4 2016 10 14:53 attempt 1
+lv3_16_cyclic_p2024 2016-06-15: anchors 694 s (KS 0.121, u* [1.949, 17.939, 0.583, 0.407, 0.698, 2.057, 0.407, 20.054, 0.647, 2.47, 2.456, 0.278, 0.583, 1.265, 24.373, 21.402]), 0 weight vectors
+  done {'total': 707.9, 'anchors': 694.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_cyclic_p2024/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 knn 4 2016 16 14:55 attempt 1
+lv3_16_cyclic_p2024 2016-07-15: anchors 670 s (KS 0.194, u* [2.912, 20.226, 0.634, 2.172, 2.581, 3.131, 2.172, 18.693, 1.2, 3.184, 2.734, 1.053, 0.634, 0.984, 22.838, 22.775]), 0 weight vectors
+  done {'total': 685.6, 'anchors': 669.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_cyclic_p2024/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 knn 4 2016 19 14:55 attempt 1
+lv3_16_knn4 2016-01-15: anchors 1452 s (KS 0.015, u* [1.228, 14.948, 0.609, 2.25, 2.799, 1.886, 2.247, 12.739, 1.709, 1.193, 1.703, 0.928, 0.608, 2.504, 12.396, 15.087]), 0 weight vectors
+  done {'total': 1462.4, 'anchors': 1451.5, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_knn4/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 knn 4 2024 1 15:15 attempt 1
+lv3_16_knn4 2016-07-15: anchors 1184 s (KS 0.222, u* [1.529, 9.467, 0.301, 1.1, 1.366, 1.455, 1.098, 8.928, 0.684, 1.734, 1.302, 0.527, 0.301, 0.467, 10.951, 10.694]), 0 weight vectors
+  done {'total': 1193.2, 'anchors': 1183.7, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_knn4/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 knn 4 2024 10 15:15 attempt 1
+lv3_16_knn4 2016-04-15: anchors 1713 s (KS 0.212, u* [1.072, 5.93, 0.489, 0.918, 1.071, 1.581, 0.916, 8.331, 1.004, 1.234, 1.449, 0.775, 0.488, 0.531, 10.004, 8.199]), 0 weight vectors
+  done {'total': 1724.6, 'anchors': 1712.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_knn4/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 knn 4 2024 16 15:22 attempt 1
+lv3_16_knn4 2016-06-15: anchors 1892 s (KS 0.128, u* [1.161, 9.502, 0.264, 0.239, 0.39, 0.992, 0.238, 10.071, 0.479, 1.464, 1.207, 0.232, 0.264, 0.627, 12.53, 11.037]), 0 weight vectors
+  done {'total': 1901.9, 'anchors': 1891.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_knn4/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
+START lv3 16 knn 4 2024 19 15:27 attempt 1
+lv3_16_knn4_p2024 2016-01-15: anchors 1438 s (KS 0.008, u* [2.184, 31.841, 1.282, 4.68, 5.844, 4.025, 4.676, 26.722, 3.585, 2.001, 3.598, 1.934, 1.281, 5.208, 26.278, 32.073]), 0 weight vectors
+  done {'total': 1450.1, 'anchors': 1437.9, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_knn4_p2024/results/2016-01-15/fair_gne/1h/fgne_anchors/result.json
+lv3_16_knn4_p2024 2016-04-15: anchors 1557 s (KS 0.189, u* [1.361, 10.316, 0.928, 1.398, 1.466, 2.872, 1.396, 15.73, 1.655, 1.575, 2.813, 1.134, 0.928, 1.004, 17.944, 14.96]), 0 weight vectors
+  done {'total': 1567.8, 'anchors': 1556.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_knn4_p2024/results/2016-04-15/fair_gne/1h/fgne_anchors/result.json
+lv3_16_knn4_p2024 2016-07-15: anchors 955 s (KS 0.209, u* [2.947, 20.551, 0.634, 2.188, 2.612, 3.141, 2.186, 19.109, 1.212, 3.256, 2.742, 1.056, 0.634, 0.985, 23.288, 23.183]), 0 weight vectors
+  done {'total': 963.8, 'anchors': 954.6, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_knn4_p2024/results/2016-07-15/fair_gne/1h/fgne_anchors/result.json
+lv3_16_knn4_p2024 2016-06-15: anchors 1296 s (KS 0.129, u* [1.989, 18.323, 0.584, 0.419, 0.737, 2.064, 0.417, 20.57, 0.675, 2.544, 2.464, 0.287, 0.583, 1.266, 24.921, 21.843]), 0 weight vectors
+  done {'total': 1306.6, 'anchors': 1296.4, 'qp': 0.0, 'verify': 0.0}  GNE 0/0 verified, 0 failed -> /Users/catharinahente/Documents/Github/p2p-energy-trading-illustrative/structures/lv3_16_knn4_p2024/results/2016-06-15/fair_gne/1h/fgne_anchors/result.json
