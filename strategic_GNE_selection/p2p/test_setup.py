@@ -1,8 +1,4 @@
-"""Fast offline checks for the P2P -> DynLQGameTV matrix assembly.
-
-Run `pytest p2p/test_setup.py -q` from the project root. Neither Julia,
-Gurobi, pandapower nor DyNECT are required for these assembly tests.
-"""
+"""Fast offline checks of the matrix assembly (synthetic data)."""
 import numpy as np
 from .setup import assemble_game, _feeder_maps
 
@@ -25,7 +21,8 @@ def _fixture():
         ev_terminal_price=.25,cyclic_soc=True,ev_cyclic_soc=False,ev_v2g=True,
         agent_bus=[1,2],line_limit_mva=5.)
     feeder=dict(name='synthetic',root=0,bus_count=3,branches=[(0,1),(1,2)],
-                r_ohm=np.array([.1,.1]),p_load_mw=np.array([0,.001,.001]),
+                r_ohm=np.array([.1,.1]),x_ohm=np.array([.05,.05]),
+                p_load_mw=np.array([0,.001,.001]),q_load_mvar=np.zeros(3),
                 voltage_kv=np.array([12.66]*3),voltage_min=np.array([.9]*3),
                 voltage_max=np.array([1.1]*3),root_voltage=1.)
     return d,feeder
@@ -39,7 +36,7 @@ def test_assembly_dimensions_and_positive_definiteness():
     assert kw['A'][0].shape==(4,4)
     assert len(a['x0'])==4
     assert len(kw['b_x'][-1])==len(kw['b_x'][0])+2
-    assert len(kw['b_u'][0])==2+2*2+2*(3-1)
+    assert len(kw['b_u'][0])==2+8*2+2*(3-1)      # clearing, 8 sides per line, voltage
     for t in range(4):
         for i in range(2):
             assert np.linalg.eigvalsh(kw['R'][t][i][i]).min()>0
@@ -67,7 +64,7 @@ def test_zero_trading_baseline_physical_feasibility():
 
 def test_feeder_injection_sign_and_clearing_epsilon():
     data,feeder=_fixture()
-    f0,L,drop=_feeder_maps(feeder,data['agent_bus'])
+    f0,_,L,drop,_=_feeder_maps(feeder,data['agent_bus'])
     np.testing.assert_allclose(f0,[.002,.001])
     net_inj=np.array([-1.,-2.])
     np.testing.assert_allclose(f0+L@net_inj,[.005,.003])

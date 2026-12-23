@@ -176,9 +176,9 @@ class SparseGame:
         J = np.array([0.5 * z @ (self.P[i] @ z) + self.c[i] @ z for i in range(self.N)])
         return J + self.k if offset else J
 
-    def physical_costs(self, z):
+    def physical_costs(self, z):          # whole horizon = the cost the players minimise
         from p2p.setup import evaluated_costs
-        return np.asarray(evaluated_costs(self.case, np.asarray(z)[:self.n_u], first_day=True), float)
+        return np.asarray(evaluated_costs(self.case, np.asarray(z)[:self.n_u], first_day=False), float)
 
     def feasibility(self, z):
         z = np.asarray(z, float)

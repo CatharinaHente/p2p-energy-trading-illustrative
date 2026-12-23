@@ -172,26 +172,11 @@ def day_status(d):
     return st
 
 
-def own_check():
-    """{(structure, date, run key): reason} from own_criterion_check.csv (if present)."""
-    f = HERE / 'own_criterion_check.csv'
-    if not f.exists():
-        return {}
-    import pandas as pd
-    D = pd.read_csv(f)
-    D = D[D.loses & ~D.rule.str.startswith('TW_')]      # TW: threshold misses handled per day
-    key = {'SW': 'lean_SW', 'NBS': 'lean_NBS', 'MM': 'lean_MM', 'KS': 'KS', 'SW_IR': 'SW_IR'}
-    return {(r.structure, r.date, key[r.rule]):
-            f'beaten on its own criterion by {r.best_other_name} (margin {r.margin:.3g})'
-            for r in D.itertuples()}
-
-
 def build():
     now = datetime.now()
     rows = structures()
     dates = sorted(x.name for x in (S / rows[0] / 'results').iterdir() if x.name.startswith('20'))
     R, (Q, PQ) = running(), queued()
-    OWN = own_check()
     wb = Workbook()
     ws = wb.active
     ws.title = 'Map'
@@ -231,11 +216,6 @@ def build():
         net, n, gr, py = parse(s)
         ds = sorted(x for x in (S / s / 'results').iterdir() if x.name.startswith('20'))
         day = [day_status(d) for d in ds]
-        for j, d in enumerate(ds):
-            for (ss, dd, kk), why in OWN.items():
-                if ss == s and dd == d.name and day[j][kk][0] in '✓!':
-                    old = day[j][kk][1]
-                    day[j][kk] = ('!', (old + '; ' if old else '') + why)
         for k, (key, label, col, target, *_rest) in enumerate(RUNS):
             vals = [net, n, gr, py, label, target]
             for j, v in enumerate([s] + vals, 1):
@@ -381,10 +361,7 @@ def build():
         'logs/hyp_N16_jobs.txt, hyp_N32_jobs.txt, anchors_rest_jobs.txt and the two pool runs at the '
         'end of logs/hyp_run.sh. N=32 knn jobs that ended without result are not retried by the chain '
         'but still appear as Q.',
-        'Own-criterion check (own_criterion_check.py): every rule is scored on its own criterion '
-        'against all computed GNEs of the day (other rules, curve points, pool); a selection beaten '
-        'by > 1e-6 is flagged. TW points are flagged when they miss their own threshold by > 1e-4 EUR.',
-        'Rebuild: python analysis/own_criterion_check.py && python analysis/progress_workbook.py '
+        'Rebuild: python analysis/progress_workbook.py '
         '(reads the files on disk, no computation).',
     ]
     lg.cell(r1, 1, 'notes').font = f(bold=True)

@@ -34,7 +34,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-for _p in (ROOT, HERE, Path.home() / 'Documents/Github/dynect_py_p2p'):
+for _p in (ROOT, HERE):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
@@ -74,12 +74,12 @@ def run(res='1h', verify_every=10, verbose=True, n_curve=8, anchors_only=False, 
     import numpy as np
     import config
     import fgne
-    import strategic_GNE_selection as S
+    import p2p.setup as S
     from p2p.setup import build_game, load_grid
     from scenarios import make_scenario_horizon
 
     DATE, STRUCT = config.gne_date(), config.structure_name()
-    base = ROOT / 'structures' / STRUCT / 'results' / DATE / 'fair_gne' / res
+    base = ROOT / config.RESULTS / STRUCT / 'results' / DATE / 'fair_gne' / res
     lean = json.loads((base / 'fgne_lean' / 'result.json').read_text())
     pts = {p['name']: p for p in lean['points']}
     out_file = base / ('fgne_anchors' if anchors_only else 'fgne_grid') / 'result.json'

@@ -20,10 +20,9 @@ Sources
 Demand / HP / EV  : SimBench LoadProfile.csv (2016, 15-min, 96 steps/day)
 PV generation     : SimBench RESProfile.csv  (2016, 15-min, 96 steps/day)
 HP thermal demand : DWD 2016 hourly temp → upsampled 15-min
-                    stations 2564 Kiel-Holtenau / 2928 Leipzig-Holzhausen, used for the
-                    SimBench Hanover / Lübeck HP profiles respectively (intended: Hannover
-                    02014 / Lübeck-Blankensee 03086; see analysis/STATUS.md item 10)
+                    stations 02014 Hannover / 03086 Lübeck-Blankensee
 """
+import functools
 import io
 import re
 import random
@@ -34,6 +33,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from importlib import import_module
+from importlib.util import find_spec
 from trading import make_trading_edges
 from network import load_network
 
@@ -45,20 +45,13 @@ from config import (
 )
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-_SB_BASE = ('/opt/anaconda3/envs/p2p/lib/python3.10/site-packages/'
-            'simbench/networks/1-complete_data-mixed-all-0-sw/')
-_LP_PATH  = _SB_BASE + 'LoadProfile.csv'
-_RP_PATH  = _SB_BASE + 'RESProfile.csv'
+_SB_BASE = (Path(find_spec('simbench').origin).parent / 'networks'
+            / '1-complete_data-mixed-all-0-sw')
+_LP_PATH  = _SB_BASE / 'LoadProfile.csv'
+_RP_PATH  = _SB_BASE / 'RESProfile.csv'
 
-# ── Season slices (index into 35136-step 2016 year at 15-min) ─────────────────
-_SEASONS = {
-    'winter': slice(9*96,  10*96),                                  # Jan 10
-    'spring': slice((31+29+31+9)*96,   (31+29+31+10)*96),          # Apr 10
-    'summer': slice((31+29+31+30+31+30+9)*96,
-                    (31+29+31+30+31+30+10)*96),                     # Jul 10
-    'autumn': slice((31+29+31+30+31+30+31+31+30+9)*96,
-                    (31+29+31+30+31+30+31+31+30+10)*96),            # Oct 10
-}
+# ── Default day per season (make_scenario without a date) ──────────────────────
+_SEASON_DAY = {'winter': '2016-01-10', 'spring': '2016-04-10', 'summer': '2016-07-10', 'autumn': '2016-10-10'}
 
 # ── Profile pool ───────────────────────────────────────────────────────────────
 DEMAND_PROFILES = {
@@ -163,10 +156,38 @@ _LINE_LIMIT_MVA = float(load_network()['line_limit_mva'])
 
 # ── Data loading helpers ───────────────────────────────────────────────────────
 
+@functools.lru_cache(maxsize=1)
 def _load_profiles():
     lp = pd.read_csv(_LP_PATH, sep=';', index_col=0)
     rp = pd.read_csv(_RP_PATH, sep=';', index_col=0)
     return lp, rp
+
+
+def _clock(day):
+    return pd.date_range(day, periods=96, freq='15min')
+
+
+@functools.lru_cache(maxsize=1)
+def _profile_clock():
+    lp, _ = _load_profiles()
+    t = pd.to_datetime(pd.Series(lp.index), format='%d.%m.%Y %H:%M')
+    first = ~t.duplicated().values                      # 30 Oct: 02:00-02:45 appears twice
+    return pd.Series(np.flatnonzero(first), index=pd.DatetimeIndex(t[first]))
+
+
+def _day_rows(day):
+    """96 row numbers of the SimBench profiles for 00:00-23:45 local time of `day`.
+
+    The SimBench time stamps are local time with daylight saving (27 March 02:00-02:45 missing,
+    30 October 02:00-02:45 twice), so rows are found by time stamp, not by day number * 96."""
+    return _profile_clock().reindex(_clock(day), method='ffill').to_numpy(int)
+
+
+def _utc_rows(day):
+    """Rows of the DWD series (UTC, from 2016-01-01 00:00) for the same local times."""
+    utc = _clock(day).tz_localize('Europe/Berlin', nonexistent='shift_forward', ambiguous=False).tz_convert('UTC')
+    k = (utc - pd.Timestamp('2016-01-01', tz='UTC')) // pd.Timedelta('15min')
+    return np.clip(np.asarray(k, int), 0, 366 * 96 - 1)
 
 
 _WEATHER_DIR = Path(__file__).resolve().parent / 'weather'
@@ -206,30 +227,27 @@ def _dwd_download(station_id, year=2016):
         df['TT_TU'].astype(str).str.strip(), errors='coerce')
     df = (df[df['datetime'].dt.year == year][['datetime', 'temp_C']]
           .dropna().set_index('datetime'))
-    return df.resample('15min').interpolate('linear')
+    full = pd.date_range(f'{year}-01-01', f'{year}-12-31 23:45', freq='15min', name='datetime')
+    return df.reindex(full).interpolate('linear').ffill().bfill()
 
 
 # ── Main scenario builder ──────────────────────────────────────────────────────
 
 def make_scenario(season='winter', seed=42, resolution_h=0.5,
-                  _date_slice=None, _date_slice_date=None):
+                  _date=None):
     """Build a data dict from SimBench + DWD for case33bw.
 
     Parameters
     ----------
     season       : 'winter' | 'spring' | 'summer' | 'autumn'
                    Controls prices and season-dependent EV/HP parameters.
-                   When _date_slice is provided, season is still used for
-                   these parameters but the actual profile day comes from
-                   _date_slice rather than _SEASONS[season].
     seed         : random seed for HP profile selection
     resolution_h : timestep size in hours
                    0.25 → 15-min T=96  (centralized only, distributed too slow)
                    0.5  → 30-min T=48  (recommended — distributed terminates)
                    1.0  → 1-hour T=24  (fastest, coarser EV/BESS dynamics)
-    _date_slice  : slice, optional
-                   If provided, overrides the SimBench day slice from _SEASONS.
-                   Used by make_scenario_date() to run arbitrary calendar days.
+    _date        : 'YYYY-MM-DD', optional. Calendar day of all profiles and prices
+                   (make_scenario_date); default: _SEASON_DAY[season], hardcoded prices.
 
     Returns
     -------
@@ -237,9 +255,6 @@ def make_scenario(season='winter', seed=42, resolution_h=0.5,
     """
     assert season in ('winter', 'spring', 'summer', 'autumn'), \
         f"season must be one of ('winter','spring','summer','autumn')"
-    if _date_slice is None:
-        assert season in _SEASONS, \
-            f"season '{season}' has no default slice; pass _date_slice explicitly"
     assert resolution_h in (0.25, 0.5, 1.0), \
         "resolution_h must be 0.25, 0.5 or 1.0"
 
@@ -249,7 +264,9 @@ def make_scenario(season='winter', seed=42, resolution_h=0.5,
     factor = int(round(resolution_h / 0.25))   # 1, 2, or 4
     T      = 96 // factor
     dt     = resolution_h
-    slc    = _date_slice if _date_slice is not None else _SEASONS[season]
+    day    = _date or _SEASON_DAY[season]
+    slc    = _day_rows(day)
+    tslc   = _utc_rows(day)
 
     # ── Resampling helpers (operate on 96-step 15-min day slices) ─────────────
     def _mean(arr):
@@ -270,16 +287,14 @@ def make_scenario(season='winter', seed=42, resolution_h=0.5,
     lp, rp = _load_profiles()
 
     print("  Downloading DWD temperature...")
-    # DWD 02564 = Kiel-Holtenau, DWD 02928 = Leipzig-Holzhausen (not Hanover / Lübeck as
-    # originally labelled; IDs kept so the code matches the existing results, STATUS.md item 10)
-    temp_han = _dwd_temperature(2564)['temp_C'].values   # Kiel-Holtenau → 'hannover' HP profiles
-    temp_lub = _dwd_temperature(2928)['temp_C'].values   # Leipzig-Holzhausen → 'luebeck' HP profiles
+    temp_han = _dwd_temperature(2014)['temp_C'].values   # Hannover
+    temp_lub = _dwd_temperature(3086)['temp_C'].values   # Lübeck-Blankensee
 
     # ── Electricity prices ────────────────────────────────────────────────────
     # When a specific calendar date is known, use real day-ahead prices from
     # energy-charts.info (via pricing.py).  Fall back to hardcoded seasonal
     # profiles only when make_scenario() is called without a date slice.
-    _date_str = _date_slice_date   # set below by make_scenario_date; else None
+    _date_str = _date
 
     if _date_str is not None:
         from pricing import get_day_prices
@@ -343,7 +358,7 @@ def make_scenario(season='winter', seed=42, resolution_h=0.5,
             hp_name = random.choice(list(HP_PROFILES.keys()))
             hp_loc  = HP_PROFILES[hp_name][0]
             hp_96   = lp[hp_name + '_pload'].values[slc] * p['hp_rated_kw']
-            temp_96 = temp_han[slc] if hp_loc == 'hannover' else temp_lub[slc]
+            temp_96 = temp_han[tslc] if hp_loc == 'hannover' else temp_lub[tslc]
             q_96    = np.maximum(0.0, 20.0 - temp_96) / (8.0 * 50.0)
             hp_base.append(_mean(hp_96))
             hp_q.append(_mean(q_96))
@@ -408,6 +423,7 @@ def make_scenario(season='winter', seed=42, resolution_h=0.5,
         demand        = demand,
         generation    = generation,
         edges         = make_trading_edges([p['bus'] for p in _PROSUMERS]),
+        market        = 'pool' if TRADING_TOPOLOGY == 'pool' else 'bilateral',
         agent_bus     = [p['bus'] for p in _PROSUMERS],
         buy_price     = buy_price,
         sell_price    = sell_price,
@@ -458,7 +474,7 @@ def make_scenario(season='winter', seed=42, resolution_h=0.5,
         pf_load               = 0.95,
         # Regularisation
         q_cost                = 1e-4,   # EUR/kVAR²·h — breaks Q degeneracy
-        p_cost                = 1e-3,   # EUR/kW²·h  — breaks P degeneracy (tuned by ADMM sweep)
+        p_cost                = 1e-3,   # EUR/kW²·h  — regularisation: strictly convex in P
         # Metadata
         season                = season,
         resolution_h          = resolution_h,
@@ -504,12 +520,10 @@ def make_scenario_date(date_str, seed=42, resolution_h=0.5):
     assert 1 <= month <= 12 and 1 <= day <= _DAYS_2016[month-1], \
         f"Invalid date: {date_str}"
 
-    doy = sum(_DAYS_2016[:month-1]) + (day - 1)   # 0-indexed day of year
-    slc = slice(doy * 96, (doy + 1) * 96)
     season = _MONTH_SEASON[month]
 
     data = make_scenario(season=season, seed=seed, resolution_h=resolution_h,
-                         _date_slice=slc, _date_slice_date=date_str)
+                         _date=date_str)
     data['date'] = date_str
     return data
 

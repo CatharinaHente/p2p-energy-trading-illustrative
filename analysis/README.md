@@ -1,29 +1,70 @@
-# analysis/
+# analysis
 
-| file | content |
+Current state and open points: `STATUS.md`.
+
+| script | reads |
 |---|---|
-| `00_overview.ipynb` | all structures: economic gap (by N, season, price year, trade graph), efficiency / IR vs N, seasonality, paired factor effects, who loses, compact fairness, heatmap, trade volume and line loading |
-| `01–04_network_<net>.ipynb` | one per network, same template: headline table, gap grid (N × graph × price), seasons, individual prosumers, grid use, f-GNE results |
-| `05_gne.ipynb` | f-GNE selection: trial day (all points, certificates, Hall MM, a₁ scaling, Fig. 3, GNE-set breadth) and the monthly panel (PoF, PoO, gap by selected GNE, factors) |
-| `panel.py` | data layer: `load_panel()` (batch results, cached in `_cache/`), `load_fgne()`, metric definitions, plot helpers |
-| `build_notebooks.py` | writes all notebooks; edit cells here so the network notebooks stay identical |
-| `STATUS.md` | what works, what is partial, open problems |
+| **`market_results.py`** | current campaign `structures_v2/` → `market_results.csv` (48 h), `--horizon 24` → `market_results_24h.csv` |
+| everything below | first campaign `structures/` (results on the Mac) |
+
+## Notebooks (generated: edit `build_notebooks.py`, not the .ipynb)
+
+| file | content | saved output |
+|---|---|---|
+| `00_overview_vGNE` | batch, 84 structures × 36 days | 3024 days; cell 30 is a stray cell from the reduction notebook |
+| `00_overview_fGNE` | same figures at SW, NBS, MMloss | **stale: 147 of 892 days** |
+| `01`-`04_network_<net>` | one per network | not checked in detail |
+| `05_gne` | trial day + monthly panel | 892 days |
 
 ```bash
-python analysis/build_notebooks.py                       # rewrite notebooks (no outputs)
-python analysis/build_notebooks.py --execute             # rewrite + run
-python -c "import sys; sys.path.insert(0,'analysis'); import panel; panel.load_panel(refresh=True)"   # after new batch runs
+python analysis/build_notebooks.py --execute                  # rewrite + run all
+python analysis/build_notebooks.py --execute --only <names>   # subset
 ```
 
-Figures live in the notebooks. `SAVE = True` in a notebook's options cell exports PNGs to
-`analysis/figures/` (git-ignored).
+## Scripts
 
-Monthly f-GNE batch (all 84 structures × middle day of each month, 1 h, lean):
+| script | does | output |
+|---|---|---|
+| `panel.py` | data layer, metric definitions, cache `_cache/panel.pkl` | |
+| `figs.py` | figures of both overviews | |
+| `fair_metrics.py` | POF + 3 PoO for all rules | `fair_metrics.pkl` |
+| `result_figures.py` | thesis/slide figures from the pkl | `figures/res_*.png` |
+| `prosumer_gains.py` | gain per prosumer, v-GNE | `figures/res_prosumer_gains_*.png` |
+| `spectrum_select.py` | sampled pool vs exact points | `spectrum_select.csv` |
+| `progress_workbook.py` | what ran, 84 × 36 | `progress_<date>.xlsx` |
+| `progress_table.py` | same as a picture | `figures/progress.png` |
+| `grid_plot.py`, `gne_bars.py` | one day, sampled GNEs / slide build | `figures/` |
+| `setting_picture.py`, `feeder_gif.py` | slide pictures | `figures/` |
+| `explore_plot.py`, `explore_select.py` | weight-sweep pilot | `figures/explore_*` |
+
+- `figures/` and `_cache/` are git-ignored
+- `feeder_gif.py` needs `figures/feeder_data.json`: not in git, so it fails on a fresh clone
+- `progress_table.py`, `progress_workbook.py` call `ps`: macOS/Linux only
+
+## Rebuild order after new runs
 
 ```bash
-cd strategic_GNE_selection
-python batch_fgne.py --plan monthly_all --dry-run | head -1      # progress
-tail -3 _logs/batch_fgne_monthly_all.log; grep FAILED _logs/batch_fgne_monthly_all.log
-nohup python batch_fgne.py --plan monthly_all --res 1h --workers 3 --threads 2 \
-      > _logs/batch_fgne_monthly_all.log 2>&1 &                  # (re)start; skips finished days
+cd analysis
+python -c "import panel; panel.load_panel(refresh=True)"   # only after new batch days
+python fair_metrics.py
+python progress_workbook.py
+python result_figures.py
+python build_notebooks.py --execute
 ```
+
+
+## Definitions (`panel.py`)
+
+| symbol | formula |
+|---|---|
+| u_i (gain) | J_i(no trade) − J_i |
+| S | Σ u_i |
+| B, L | gains of winners, losses of losers; S = B − L |
+| s | S(v-GNE)/N |
+| POF | 1 − S(fair)/S(v-GNE) |
+| PoO_IR | share with u_i ≥ 0: fair − v-GNE |
+| PoO_EQ | (std u v-GNE − std u fair)/s |
+| PoO_25 | (mean u of lowest N/4: fair − v-GNE)/s |
+
+- Days with S(v-GNE) ≤ 0.05 EUR: dropped from POF/PoO
+- `05_gne` also has an older `PoO` (1 − F(SW)/F(fair)): median 1.00 for all N, not informative

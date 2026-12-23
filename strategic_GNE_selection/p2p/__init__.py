@@ -1,5 +1,4 @@
-"""Time-varying P2P electricity game formulation (DyNECT bridge)."""
-from .setup import (GameBundle, load_ieee33, assemble_game, build_game,
-                    build_for_day, unpack_controls, rollout_states,
-                    evaluated_costs, feeder_results, to_static_gnep)
-from .fairness import metrics, symbolic_costs, selection_objective
+"""Scenario data -> game matrices."""
+from .setup import (GameBundle, aggregate_to_hour, assemble_game, build_game, cost_components,
+                    evaluated_costs, feeder_results, injections, load_grid, rollout_states,
+                    unpack_controls)

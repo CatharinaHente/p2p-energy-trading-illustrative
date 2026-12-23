@@ -86,7 +86,7 @@ def grid(sizes, networks, prices, tradings):
 def progress(structure, network, cases):
     """(dates done, infeasible, total) — a date is done when all cases + fairness exist."""
     dates = config.analysis_dates(network)
-    res = ROOT / 'structures' / structure / 'results'
+    res = ROOT / config.RESULTS / structure / 'results'
     done = infeasible = 0
     for d in dates:
         if (res / d / 'infeasible.json').exists():
@@ -114,7 +114,7 @@ def print_status(scenarios, cases):
 # ══════════════════════════════════════════════════════════════════════════════
 
 def run_one(name, env, cases, max_dates):
-    log = ROOT / 'structures' / name / 'sweep.log'
+    log = ROOT / config.RESULTS / name / 'sweep.log'
     log.parent.mkdir(parents=True, exist_ok=True)
     full_env = {**os.environ, **env, 'P2P_CASES': ','.join(cases),
                 'PYTHONUNBUFFERED': '1'}

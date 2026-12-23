@@ -1,7 +1,7 @@
-# config.py — the scenario switch. Change these values, then run batch_main.py
-# (or the strategic_GNE_selection notebooks). Switches: network, population,
-# trading graph, price year. Results go to
-# structures/<structure_name()>/results/<date>/.
+# config.py — the scenario switch: network, population, market, price year.
+# Results: <RESULTS>/<structure_name()>/results/<date>/.
+#   structures_v2  current campaign (new weather + prices, same days in all networks)
+#   structures     first campaign, Nov/Dec 2026: read only, do not write new runs into it
 
 # ── Physical network ─────────────────────────────────────────────────────────
 #   'ieee33' — IEEE 33-bus (pandapower case33bw), original reference
@@ -9,7 +9,7 @@
 #   'lv5'    — SimBench LV semi-urban5
 #   'lv6'    — SimBench LV urban6
 
-NETWORK_TOPOLOGY = 'lv3'
+NETWORK_TOPOLOGY = 'ieee33'
 
 SIMBENCH_CODES = {
     'lv1': '1-LV-rural1--0-no_sw',
@@ -31,12 +31,13 @@ PROSUMER_SCENARIO = 4
 POPULATION_SIZES = (4, 8, 16, 32)
 
 # ── Trading graph ────────────────────────────────────────────────────────────
+#   'pool'          — baseline: one net position per prosumer, sum over all = 0
 #   'cyclic'        — ring over prosumer index order
 #   'knn'           — k nearest neighbours by feeder distance (K_NEIGHBOURS)
 #   'sparse_hetero' — sparse random graph with heterogeneous degrees
 #                     (preferential attachment, mean degree SPARSE_MEAN_DEGREE)
 
-TRADING_TOPOLOGY = 'cyclic'
+TRADING_TOPOLOGY = 'pool'
 K_NEIGHBOURS = 3
 SPARSE_MEAN_DEGREE = 2.5
 TRADING_SEED = 42
@@ -59,12 +60,14 @@ PRICE_YEARS = (2016, 2020, 2024)
 PRICE_DAY_ALIGNMENT = 'weekday'
 
 # ── Analysis days ────────────────────────────────────────────────────────────
-#   Base days: 7th, 14th, 21st of every month of 2016 (36 days). Each network
-#   shifts them by its own offset so the study covers more distinct days;
-#   IEEE33 keeps the original days (+0).
+#   Base days: 7th, 14th, 21st of every month of 2016 (36 days). structures_v2 uses the
+#   same days in every network (paired comparison); the first campaign shifted them.
 
 BASE_DAYS_OF_MONTH = (7, 14, 21)
-DATE_OFFSET_DAYS = {'ieee33': 0, 'lv3': 1, 'lv5': 2, 'lv6': 3}
+import os as _os
+RESULTS = _os.environ.get('P2P_RESULTS', 'structures_v2')
+DATE_OFFSET_DAYS = ({'ieee33': 0, 'lv3': 1, 'lv5': 2, 'lv6': 3} if RESULTS == 'structures'
+                    else {'ieee33': 0, 'lv3': 0, 'lv5': 0, 'lv6': 0})
 
 # ── GNE analysis day (strategic_GNE_selection notebooks) ─────────────────────
 #   GNE_DATE_INDEX picks one of the network's 36 analysis days:
@@ -81,7 +84,6 @@ GNE_DATE = None
 #   above for one process, so a sweep can run many scenarios without editing
 #   this file. Unset → the values above apply.
 
-import os as _os
 NETWORK_TOPOLOGY  = _os.environ.get('P2P_NETWORK', NETWORK_TOPOLOGY)
 PROSUMER_SCENARIO = int(_os.environ.get('P2P_N', PROSUMER_SCENARIO))
 TRADING_TOPOLOGY  = _os.environ.get('P2P_TRADING', TRADING_TOPOLOGY)
@@ -99,8 +101,8 @@ EVALUATION_H = 24
 def trading_label(topology=None):
     """Short tag for the trading graph used in folder names."""
     topology = TRADING_TOPOLOGY if topology is None else topology
-    if topology == 'cyclic':
-        return 'cyclic'                                   # keeps existing folders
+    if topology in ('pool', 'cyclic'):
+        return topology
     if topology == 'knn':
         return f'knn{K_NEIGHBOURS}'
     if topology == 'sparse_hetero':

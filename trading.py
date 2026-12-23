@@ -3,6 +3,7 @@
 Trading edges connect prosumer indices, not physical bus indices.
 
 Supported topologies (config.TRADING_TOPOLOGY):
+    pool          — no bilateral edges; pooled clearing in p2p/setup.py
     cyclic        — ring graph over prosumer index order
     knn           — k-nearest neighbours by radial feeder distance
     sparse_hetero — sparse connected random graph with heterogeneous degrees
@@ -143,6 +144,9 @@ def sparse_hetero_edges(n, mean_degree=2.5, seed=42):
 
 def make_trading_edges(agent_bus):
     """Select the configured trading topology."""
+
+    if TRADING_TOPOLOGY == 'pool':
+        return []
 
     if TRADING_TOPOLOGY == 'cyclic':
         return cyclic_edges(len(agent_bus))

@@ -9,37 +9,37 @@ Covers 2015 onwards.
 Pricing model
 ─────────────
   spot       EPEX day-ahead wholesale [EUR/MWh → EUR/kWh]
-  buy        spot + retail_markup     [EUR/kWh]  household tariff
+  buy        (1 + VAT) * max(spot, 0) + fixed   [EUR/kWh]  household tariff
   sell       feed_in_tariff           [EUR/kWh]  fixed per year (EEG)
   p2p        configurable; default = midpoint(buy, sell)
 
-Retail markup (above spot, year-specific)
-─────────────────────────────────────────
-The fixed component approximates German household costs:
-  Grid fees (Netzentgelte)   ~7.0 ct/kWh
-  EEG levy                    year-specific (6.35 → 0.0 from 2023)
-  Other levies (KWK, §19…)   ~1.5 ct/kWh
-  Stromsteuer                 2.05 ct/kWh
-  Konzessionsabgabe           ~1.7 ct/kWh
-  Supplier margin             ~2.5 ct/kWh
-  VAT (19%) on full bill
-Source: Bundesnetzagentur / BDEW Strompreisanalyse (annual editions).
+Household tariff (BDEW Strompreisanalyse Oct 2026, pp. 12-13, 3500 kWh/a, ct/kWh)
+────────────────────────────────────────────────────────────────────────────────
+                              2016    2020    2024
+  procurement + supplier      7.47    8.28   16.98
+  grid fees                   6.62    7.71   11.42
+  taxes, levies (incl. VAT)  15.66   16.27   11.69
+    of which VAT              4.75    4.80    6.40
+  total                      29.75   32.26   40.09
+`fixed` is set per year so that the mean of buy over the year equals the total:
+  fixed = total - (1 + VAT) * mean(max(spot, 0)),  VAT = VAT part / net price (19.0/17.5/19.0 %).
+The base price of the supply contract is included in the total (as in the BDEW figure).
 
-Feed-in tariffs (EEG, ≤ 10 kWp solar, January rate)
-──────────────────────────────────────────────────────
-  2016: 12.31 ct/kWh   Source: EEG 2014, degression schedule
-  2020:  9.02 ct/kWh   Source: EEG 2017 / BNetzA announcement Dec 2019
-  2024:  8.11 ct/kWh   Source: EEG 2023 / BNetzA announcement Jan 2024
+Feed-in tariff (EEG, rooftop, <= 10 kWp, surplus feed-in, fixed tariff, 1 January, ct/kWh)
+──────────────────────────────────────────────────────────────────────────────────────────
+  2016: 12.31   BNetzA DegressionsVergSaetze Jan-Mar 2016
+  2020:  9.87   energieatlas.bayern.de, Tabelle PV-Foerderung (Aug 2022)
+  2024:  8.20   BNetzA VergSaetze Feb-Jul 2024 (rate valid until 31 Jan 2024)
 
 P2P price modes
 ───────────────
-  'midpoint'    (buy + sell) / 2   — literature standard (Behrunani et al. 2021)
+  'midpoint'    (buy + sell) / 2   — mid-market rate, e.g. arXiv:1903.03922 (check before citing)
   'spot'        raw day-ahead price — energy-market consistent
   'fixed_ratio' buy × 0.60         — simple proportional rule
 
 Cache
 ─────
-  prices/{year}_DE-LU.csv   — one file per year, downloaded once.
+  prices/{year}_<zone>.csv   — one file per year (DE-AT-LU until 2018, then DE-LU).
 
 Usage
 ─────
@@ -70,15 +70,21 @@ CACHE_DIR = Path(__file__).resolve().parent / 'prices'
 from config import PRICE_YEAR, PRICE_DAY_ALIGNMENT
 
 
-# ── Year-specific parameters ──────────────────────────────────────────────────
-# retail_markup : fixed component added to spot price [EUR/kWh]
-# feed_in       : solar feed-in tariff ≤ 10 kWp, January rate [EUR/kWh]
+# ── Year-specific parameters (sources in the module docstring) ───────────────
+# total: mean household price, vat: share of VAT on the net price, feed_in: EEG tariff [EUR/kWh]
 
 _YEAR_PARAMS = {
-    2016: dict(retail_markup=0.218, feed_in=0.1231),
-    2020: dict(retail_markup=0.231, feed_in=0.0902),
-    2024: dict(retail_markup=0.245, feed_in=0.0811),
+    2016: dict(total=0.2975, vat=4.75 / 25.00, feed_in=0.1231),
+    2020: dict(total=0.3226, vat=4.80 / 27.46, feed_in=0.0987),
+    2024: dict(total=0.4009, vat=6.40 / 33.69, feed_in=0.0820),
 }
+
+
+def fixed_part(year):
+    """Spot-independent part of the household price [EUR/kWh]."""
+    p = _YEAR_PARAMS[year]
+    spot = download_year(year)['spot_eur_mwh'].clip(lower=0).mean() / 1000
+    return p['total'] - (1 + p['vat']) * spot
 
 
 # ── Download and cache ────────────────────────────────────────────────────────
@@ -97,7 +103,6 @@ def download_year(year):
     if path.exists():
         df = pd.read_csv(path, index_col=0)
         df.index = pd.to_datetime(df.index, utc=True).tz_convert('Europe/Berlin')
-        print(f"  Prices {year}: loaded from cache")
         return df
 
     print(f"  Downloading day-ahead prices {year} from energy-charts.info ...")
@@ -197,7 +202,7 @@ def get_day_prices(date_str, resolution_h=0.5, year=None, p2p_mode='midpoint'):
 
     # Retail buy price:  spot (clipped at 0 for household tariff) + fixed markup
     # Negative spot prices do not reduce the household bill under standard tariffs.
-    buy_h = np.maximum(spot_h, 0.0) / 1000.0 + params['retail_markup']
+    buy_h = (1 + params['vat']) * np.maximum(spot_h, 0.0) / 1000.0 + fixed_part(year)
 
     # Sell price: fixed feed-in tariff (same every hour)
     sell_h = np.full(24, params['feed_in'])

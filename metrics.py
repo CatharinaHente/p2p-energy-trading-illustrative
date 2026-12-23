@@ -15,7 +15,6 @@ Additional metrics on proportional savings d_i = (J_i^nt - J_i) / J_i^nt:
 d_i is a modelling choice encoding proportional fairness across heterogeneous
 prosumers, not a comparability claim. Stated as a design choice in thesis.
 
-POO and POF live in fairness_optima.py and operate on J_i metrics only.
 """
 
 import numpy as np
@@ -111,7 +110,7 @@ def nbs(J, J_nt):
 
     CNC-invariant. Disagreement point x^nt gives NBS = 0 by definition.
     Higher = fairer. Returns 0 if any prosumer is worse off than x^nt.
-    Ref: Hall et al. (2025) Table II; Facchinei & Kanzow (2010).
+    Ref: Hall, Nax & Bolognani (2026), arXiv:2611.09060, Table 1; Facchinei & Kanzow (2010).
     """
     gains = np.array(J_nt) - np.array(J)
     return float(np.prod(gains)) if np.all(gains > 0) else 0.0

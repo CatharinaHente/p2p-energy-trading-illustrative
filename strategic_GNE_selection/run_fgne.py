@@ -18,14 +18,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-for _p in (ROOT, HERE, Path.home() / 'Documents/Github/dynect_py_p2p'):
+for _p in (ROOT, HERE):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
 
 def result_path(res, lean=False):
     import config
-    return (ROOT / 'structures' / config.structure_name() / 'results' / config.gne_date()
+    return (ROOT / config.RESULTS / config.structure_name() / 'results' / config.gne_date()
             / 'fair_gne' / res / ('fgne_lean' if lean else 'fgne') / 'result.json')
 
 
@@ -41,12 +41,12 @@ def run_case(res='1h', scale=3.0, frontier=15, samples=15, verbose=True, lean=Fa
     import numpy as np
     import config
     import fgne
-    import strategic_GNE_selection as S
+    import p2p.setup as S
     from p2p.setup import build_game, load_grid
     from scenarios import make_scenario_horizon
 
     DATE, STRUCT = config.gne_date(), config.structure_name()
-    if not (ROOT / 'structures' / STRUCT / 'results').is_dir():
+    if not (ROOT / config.RESULTS / STRUCT / 'results').is_dir():
         raise FileNotFoundError(f'No batch results for {STRUCT}; run batch_main.py first')
     out_file = result_path(res, lean)
     out_file.parent.mkdir(parents=True, exist_ok=True)
@@ -64,6 +64,8 @@ def run_case(res='1h', scale=3.0, frontier=15, samples=15, verbose=True, lean=Fa
     t0 = time.time()
     with contextlib.redirect_stdout(io.StringIO()):
         data = make_scenario_horizon(DATE, seed=42, resolution_h=0.5, lookahead_h=0)
+    if data.get('market') == 'pool':
+        raise ValueError('run_fgne.py is bilateral only; pool: run_day.py')
     if res == '1h':
         data, _ = S.aggregate_to_hour(data, 1.0)
     case = build_game(data, grid=load_grid(), clearing_epsilon_kw=0.0,

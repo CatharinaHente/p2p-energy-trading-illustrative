@@ -31,7 +31,8 @@ for _p in (ROOT, ROOT / 'strategic_GNE_selection'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-STRUCTURES = ROOT / 'structures'
+os.environ.setdefault('P2P_RESULTS', 'structures')      # first campaign (dates, folder)
+STRUCTURES = ROOT / os.environ['P2P_RESULTS']
 CACHE = HERE / '_cache' / 'panel.pkl'
 FIGS = HERE / 'figures'
 
@@ -256,7 +257,7 @@ def load_fgne():
     """One row per selected point of every run_fgne result.json found.
 
     PoF(x)  = 1 - S(x) / S(x_SW)                      Bertsimas et al. (2011), on gains
-    PoO_F   = 1 - max(F(x_SW), 0) / F(x_F)           fairness_optima.poo with F >= 0 so the
+    PoO_F   = 1 - max(F(x_SW), 0) / F(x_F)           earlier definition with F >= 0 so the
               ratio keeps its meaning: NBS -> geometric-mean gain (0 if anyone loses, Nash
               product convention), MMloss -> min gain, MM -> reduction of the highest cost,
               PoO_MM = (max J(x_SW) - max J(x_MM)) / max J(x_SW). PoO = 1 means x_SW leaves

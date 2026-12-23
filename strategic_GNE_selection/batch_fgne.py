@@ -68,7 +68,7 @@ def jobs(plan, res):
                     for d in plan['days']:
                         s = config.structure_name(net, n, tr, py) if tr == 'cyclic' else \
                             f"{net}_{n}_knn{k}{config.price_label(py)}"
-                        path = (ROOT / 'structures' / s / 'results' / dates[d] / 'fair_gne'
+                        path = (ROOT / config.RESULTS / s / 'results' / dates[d] / 'fair_gne'
                                 / res / 'fgne_lean' / 'result.json')
                         out.append(dict(network=net, n=n, trading=tr, k=k, price=py, didx=d,
                                         date=dates[d], structure=s, path=path,

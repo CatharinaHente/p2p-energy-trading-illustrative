@@ -21,7 +21,7 @@ from algo_central  import centralized
 from algo_ADMM     import distributed
 from metrics       import no_trade_costs, compute_metrics
 from network       import evaluate_feeder
-from config import structure_name, analysis_dates
+from config import RESULTS, TRADING_TOPOLOGY, structure_name, analysis_dates
 
 ROOT = Path(__file__).resolve().parent
 
@@ -29,6 +29,9 @@ ROOT = Path(__file__).resolve().parent
 # ══════════════════════════════════════════════════════════════════════════════
 # CONFIGURATION
 # ══════════════════════════════════════════════════════════════════════════════
+
+if TRADING_TOPOLOGY == 'pool':
+    raise SystemExit('batch_main.py has no pool market: use strategic_GNE_selection/run_day.py')
 
 STRUCTURE = structure_name()   # e.g. ieee33_4_cyclic, lv5_16_knn3 (see config.py)
 
@@ -53,7 +56,7 @@ SETTINGS = dict(
 # ══════════════════════════════════════════════════════════════════════════════
 
 def _dir(date):
-    return ROOT / 'structures' / STRUCTURE / 'results' / date
+    return ROOT / RESULTS / STRUCTURE / 'results' / date
 
 def _path(date, name):
     return _dir(date) / f'{name}.json'
@@ -234,7 +237,7 @@ def summarise():
     print(df[['TW','NBS','MM','JI','Var','d_MM','d_JI','d_Var']].mean().round(4).to_string())
     print(f"{'═'*80}\n")
 
-    agg_path = ROOT / 'structures' / STRUCTURE / 'results' / 'summary.json'
+    agg_path = ROOT / RESULTS / STRUCTURE / 'results' / 'summary.json'
     _write(agg_path, {'structure': STRUCTURE,
                       'dates': list(df.index),
                       'rows':  rows})

@@ -1,19 +1,21 @@
-"""Build a time-varying DyNECT game from the existing P2P study data.
+"""Scenario data -> game matrices (active and reactive power, same device model as prosumer.py).
 
-This module does not edit the legacy Gurobi formulation. It retains its
-active-power decision variables, device states, settlement, and network
-constraints; all Q/kVAR/MVAR variables are deliberately omitted.
+Reactive power: q_pv (|q| <= P_pv tan phi), q_batt and q_ev (8-sided P-Q polygon), heat pump and
+load at fixed power factor; cost q_cost * q^2; feeder limits on P, Q (8-sided) and voltage.
+Trade regularisation: data['trade_cost_on'] = 'net' puts p_cost on the squared net position of a
+prosumer (pool and all-to-all trading then cost the same); 'trade' = original, p_cost * sum_j p_ij^2.
 
-Use build_for_day('2016-01-07') from the original repository root, after
-config.py selects the desired population and IEEE33 network.
+data['reactive'] = False gives the active-only model of the first fair-GNE campaign.
 
-IMPORTANT: the game objective is the legacy full-horizon cost (with tiny,
-explicit optional regularisation); fairness uses the first-day valued costs.
+Market: data['market'] = 'pool' (one net position per prosumer, sum = 0) or bilateral trades on
+data['edges']. The feeder is optional: grid=None leaves it out (see feeder_results for the check).
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 import math
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -31,6 +33,7 @@ class GameBundle:
     peers: list[list[int]]
     shared_labels: list[str]
     choices: dict
+    trade_names: list = None        # per agent: [(net trade control, |trade| control), ...]
 
     @property
     def N(self):
@@ -41,53 +44,16 @@ class GameBundle:
         return self.game.T_hor
 
 
-def load_ieee33():
-    """Extract the original radial IEEE33 feeder (not an AC power flow)."""
-    from pandapower.networks import case33bw
-    net = case33bw()
-    lines = net.line.loc[net.line.in_service.astype(bool)]
-    branches = [tuple(map(int, r)) for r in lines[['from_bus', 'to_bus']].to_numpy()]
-    nb = len(net.bus)
-    root = int(net.ext_grid.iloc[0].bus)
-    assert len(branches) == nb - 1, 'Expected n_bus - 1 energized lines'
-    assert len(set(net.bus.index)) == nb and set(map(int, net.bus.index)) == set(range(nb)), \
-        'IEEE33 buses must be numbered 0..nb-1'
-    parent = {v: u for u, v in branches}
-    assert root not in parent and len(parent) == nb - 1, 'Unexpected feeder directions'
-    for v in range(nb):
-        seen = set()
-        while v != root:
-            if v in seen or v not in parent:
-                raise ValueError('Network is not a directed radial feeder from the root')
-            seen.add(v)
-            v = parent[v]
-    p_load_mw = np.zeros(nb)
-    for ld in net.load.itertuples():
-        if ld.in_service:
-            p_load_mw[int(ld.bus)] += float(ld.p_mw * ld.scaling)
-    return dict(
-        name='IEEE33 (active-only LinDistFlow)', root=root, bus_count=nb,
-        branches=branches,
-        r_ohm=(lines.r_ohm_per_km * lines.length_km).to_numpy(float),
-        p_load_mw=p_load_mw,
-        voltage_kv=net.bus.vn_kv.to_numpy(float),
-        voltage_min=net.bus.min_vm_pu.to_numpy(float),
-        voltage_max=net.bus.max_vm_pu.to_numpy(float),
-        root_voltage=float(net.ext_grid.iloc[0].vm_pu),
-    )
 
 
 def load_grid(topology: str | None = None):
-    """Active-only feeder of config.NETWORK_TOPOLOGY (IEEE33 or SimBench LV).
-
-    Uses the study's own network.load_network(), so bus numbering matches the
-    prosumer populations. For 'ieee33' it is identical to load_ieee33().
-    """
+    """Feeder of network.load_network() (IEEE33 or SimBench LV) for the shared constraints."""
     import network
     g = network.load_network(topology)
-    return dict(name=f"{g['name']} (active-only LinDistFlow)", root=int(g['root']),
+    return dict(name=f"{g['name']} (LinDistFlow)", root=int(g['root']),
                 bus_count=int(g['bus_count']), branches=[tuple(map(int, e)) for e in g['branches']],
-                r_ohm=np.asarray(g['r_ohm'], float), p_load_mw=np.asarray(g['p_load_mw'], float),
+                r_ohm=np.asarray(g['r_ohm'], float), x_ohm=np.asarray(g['x_ohm'], float),
+                p_load_mw=np.asarray(g['p_load_mw'], float), q_load_mvar=np.asarray(g['q_load_mvar'], float),
                 voltage_kv=np.asarray(g['voltage_kv'], float),
                 voltage_min=np.asarray(g['voltage_min'], float),
                 voltage_max=np.asarray(g['voltage_max'], float),
@@ -95,7 +61,7 @@ def load_grid(topology: str | None = None):
 
 
 def _feeder_maps(grid: dict, agent_bus: list[int]):
-    """Sparse linear maps: flow = f0 + L @ injection[kW]."""
+    """Linear maps: P = p0 + L @ p_inj[kW], Q = q0 + L @ q_inj[kvar], v^2 = v0^2 - Dp @ P - Dq @ Q."""
     branches = grid['branches']
     root = grid['root']
     children = {v: [] for v in range(grid['bus_count'])}
@@ -113,12 +79,13 @@ def _feeder_maps(grid: dict, agent_bus: list[int]):
         for child in children[v]:
             subtree[v] |= subtree[child]
     E, N = len(branches), len(agent_bus)
-    flow0 = np.array([sum(grid['p_load_mw'][k] for k in subtree[v]) for u, v in branches])
+    flow0, qflow0 = (np.array([sum(grid[key][k] for k in subtree[v]) for u, v in branches])
+                     for key in ('p_load_mw', 'q_load_mvar'))
     # Positive injection reduces upstream flow, original units are kW.
     L = np.array([[-.001 if agent_bus[i] in subtree[v] else 0. for i in range(N)]
                   for u, v in branches])
     # v_squared = vroot_squared - Drop @ flow[M W].
-    drop = np.zeros((grid['bus_count'], E))
+    drop, qdrop = np.zeros((grid['bus_count'], E)), np.zeros((grid['bus_count'], E))
     path = {root: []}
     for v in order:
         for child in children[v]:
@@ -127,13 +94,47 @@ def _feeder_maps(grid: dict, agent_bus: list[int]):
             for k2 in path[child]:
                 u2, _ = branches[k2]
                 drop[child, k2] = 2 * float(grid['r_ohm'][k2]) / float(grid['voltage_kv'][u2])**2
-    return flow0, L, drop
+                qdrop[child, k2] = 2 * float(grid['x_ohm'][k2]) / float(grid['voltage_kv'][u2])**2
+    return flow0, qflow0, L, drop, qdrop
 
 
-def _layout_for_agent(i, peers):
+def _trade_names(peers, pool):
+    return [('pool', 'pool_abs')] if pool else [(f'trade_{j}', f'trade_abs_{j}') for j in peers]
+
+
+def _tan(pf):
+    return math.tan(math.acos(min(1.0, max(1e-6, float(pf)))))
+
+
+def _q_names(data, i):
+    """Reactive decisions of prosumer i: only for devices it owns."""
+    if not data.get('reactive', True):
+        return []
+    own = (('q_pv', np.max(data['generation'][i])), ('q_batt', data['battery_power'][i]), ('q_ev', data['ev_power'][i]))
+    return [k for k, size in own if float(size) > 0]
+
+
+def _q_fixed(data, i):
+    """Fixed-power-factor load [kvar] and kvar per kW of heat-pump power."""
+    if not data.get('reactive', True):
+        return np.zeros(len(data['buy_price'])), 0.0
+    return (np.asarray(data['demand'][i], float) * _tan(data.get('pf_load', 0.95)),
+            _tan(data.get('pf_hp', 0.97)))
+
+
+def _net_cost(data):
+    """Bilateral market with p_cost on the net position (extra variable net = sum of trades)."""
+    kind = data.get('trade_cost_on', 'trade')
+    if kind not in ('trade', 'net'):
+        raise ValueError("trade_cost_on must be 'trade' or 'net'")
+    return kind == 'net' and data.get('market', 'bilateral') != 'pool'
+
+
+def _layout_for_agent(trade_names, q_names=()):
     names = ['buy', 'sell', 'charge', 'discharge', 'ev_charge', 'ev_discharge', 'hp_power']
-    for j in peers:
-        names.extend([f'trade_{j}', f'trade_abs_{j}'])
+    for pair in trade_names:
+        names.extend(pair)
+    names.extend(q_names)
     return {name: k for k, name in enumerate(names)}
 
 
@@ -143,8 +144,7 @@ def assemble_game(data: dict, *, grid: dict | None = None,
                   input_regularization: float = 1e-9) -> dict:
     """Assemble keyword arguments matching DynLQGameTV without constructing it.
 
-    Passing grid=None leaves out feeder limits. The normal study case should
-    pass load_ieee33(), so all active-only IEEE33 feeder constraints are included.
+    Passing grid=None leaves out feeder limits; grid=load_grid(name) includes them.
     An epsilon > 0 changes the game and is for partial GNE-set exploration.
     """
     if clearing_epsilon_kw < 0 or state_regularization < 0 or input_regularization < 0:
@@ -170,7 +170,14 @@ def assemble_game(data: dict, *, grid: dict | None = None,
     edges = [tuple(sorted(e)) for e in edges]
     peers = [sorted(j if i == a else a for a,b in edges for j in [b] if i in (a,b))
              for i in range(N)]
-    controls = [_layout_for_agent(i, peers[i]) for i in range(N)]
+    pool = data.get('market', 'bilateral') == 'pool'
+    if pool and edges:
+        raise ValueError('Pool market takes no bilateral edges')
+    trade_names = [_trade_names(peers[i], pool) for i in range(N)]
+    q_names = [_q_names(data, i) for i in range(N)]
+    q_fixed = [_q_fixed(data, i) for i in range(N)]
+    net_cost = _net_cost(data)
+    controls = [_layout_for_agent(trade_names[i], (['net'] if net_cost else []) + q_names[i]) for i in range(N)]
     nu = [len(c) for c in controls]
     T_eval = int(data.get('T_eval', T))
     if not 1 <= T_eval <= T:
@@ -241,11 +248,16 @@ def assemble_game(data: dict, *, grid: dict | None = None,
             pcost = float(data.get('p_cost', 0.))
             for name in ['charge','discharge','ev_charge','ev_discharge']:
                 R_t[i][i][ix[name], ix[name]] += 2 * dt * pcost
-            for j in peers[i]:
-                a, aa = ix[f'trade_{j}'], ix[f'trade_abs_{j}']
+            for tn, tan in trade_names[i]:
+                a, aa = ix[tn], ix[tan]
                 r_t[i][a] = -dt * float(data['p2p_price'][t])
                 r_t[i][aa] = dt * float(data['trade_fee'])
-                R_t[i][i][a, a] += 2 * dt * pcost
+                if not net_cost:
+                    R_t[i][i][a, a] += 2 * dt * pcost
+            if net_cost:
+                R_t[i][i][ix['net'], ix['net']] += 2 * dt * pcost
+            for name in q_names[i]:
+                R_t[i][i][ix[name], ix[name]] += 2 * dt * float(data.get('q_cost', 0.))
             # Local constraints: own input bounds + own power balance + |trade| epigraph.
             bounds = {
                 'buy':(0., grid_limit), 'sell':(0., grid_limit),
@@ -256,9 +268,12 @@ def assemble_game(data: dict, *, grid: dict | None = None,
                                 * float(bool(data.get('ev_v2g', True)))),
                 'hp_power':(0., float(data['hp_max_power'][i])),
             }
-            for j in peers[i]:
-                bounds[f'trade_{j}'] = (-trade_limit, trade_limit)
-                bounds[f'trade_abs_{j}'] = (0., trade_limit)
+            for tn, tan in trade_names[i]:
+                bounds[tn] = (-trade_limit, trade_limit)
+                bounds[tan] = (0., trade_limit)
+            if 'q_pv' in ix:
+                q_max = float(data['generation'][i][t]) * _tan(data.get('pf_pv_min', 0.90))
+                bounds['q_pv'] = (-q_max, q_max)
             lr, lb = [], []
             def row_constraint(coefs, rhs):
                 rr = np.zeros(nu[i])
@@ -271,10 +286,14 @@ def assemble_game(data: dict, *, grid: dict | None = None,
                 row_constraint({name:-1.}, -lo)
             balance = {'buy':1.,'sell':-1., 'charge':-1.,'discharge':1.,
                        'ev_charge':-1.,'ev_discharge':1.,'hp_power':-1.}
-            for j in peers[i]:
-                balance[f'trade_{j}'] = -1.
-                row_constraint({f'trade_{j}':1., f'trade_abs_{j}':-1.}, 0.)
-                row_constraint({f'trade_{j}':-1., f'trade_abs_{j}':-1.}, 0.)
+            for tn, tan in trade_names[i]:
+                balance[tn] = -1.
+                row_constraint({tn:1., tan:-1.}, 0.)
+                row_constraint({tn:-1., tan:-1.}, 0.)
+            if net_cost:                     # net = sum of own trades
+                own = {tn: 1. for tn, _ in trade_names[i]}
+                row_constraint({**own, 'net': -1.}, 0.)
+                row_constraint({**{k: -1. for k in own}, 'net': 1.}, 0.)
             # Preserve the Q=0 cross-section of the original 8-sided
             # BESS/EV active-reactive FOR polygons. At Q=0 the polygon
             # limits |P_net| to S_max*cos(pi/n), NOT to S_max.
@@ -288,6 +307,20 @@ def assemble_game(data: dict, *, grid: dict | None = None,
             e_active = e_s * math.cos(math.pi/e_n)
             row_constraint({'ev_discharge':1.,'ev_charge':-1.}, e_active)
             row_constraint({'ev_discharge':-1.,'ev_charge':1.}, e_active)
+            # The other sides of the same polygons, with reactive power.
+            for qn, dis, ch, sides, s_act, on in (
+                    ('q_batt', 'discharge', 'charge', b_n, b_active, 1.),
+                    ('q_ev', 'ev_discharge', 'ev_charge', e_n, e_active, float(data['ev_availability'][i][t]))):
+                if qn not in ix:
+                    continue
+                for k in range(sides):
+                    a = 2 * math.pi * k / sides
+                    ca, sa = round(math.cos(a), 15), round(math.sin(a), 15)
+                    if sa:
+                        row_constraint({dis: ca, ch: -ca, qn: sa}, s_act)
+                if on == 0:                  # not plugged in: no reactive power either
+                    row_constraint({qn: 1.}, 0.)
+                    row_constraint({qn: -1.}, 0.)
             bal_rhs = float(data['demand'][i][t] - data['generation'][i][t])
             row_constraint(balance, bal_rhs)
             row_constraint({key:-v for key,v in balance.items()}, -bal_rhs)
@@ -344,30 +377,51 @@ def assemble_game(data: dict, *, grid: dict | None = None,
             shr.append([-x for x in rr])
             shb.append(float(clearing_epsilon_kw))
             labels.append(f'edge_{a}_{b}_neg')
+        if pool:                      # clearing: sum of net positions = 0
+            rr = [np.zeros(nu[i]) for i in range(N)]
+            for i in range(N):
+                rr[i][controls[i]['pool']] = 1.
+            for sign, tag in ((1., 'pos'), (-1., 'neg')):
+                shr.append([sign * x for x in rr])
+                shb.append(float(clearing_epsilon_kw))
+                labels.append(f'pool_{tag}')
         if grid is not None:
             if any(int(b) not in range(grid['bus_count']) for b in data['agent_bus']):
                 raise ValueError('Agent bus index is not a bus in the feeder')
-            f0, L, drop = _feeder_maps(grid, list(map(int, data['agent_bus'])))
+            reactive = bool(data.get('reactive', True))
+            f0, g0, L, drop, qdrop = _feeder_maps(grid, list(map(int, data['agent_bus'])))
             injection_constant = np.asarray(data['generation'],float)[:,t] - np.asarray(data['demand'],float)[:,t]
             const_flow = f0 + L @ injection_constant
+            const_q = (g0 - L @ np.array([q_fixed[i][0][t] for i in range(N)])) if reactive else np.zeros(len(f0))
             # Injection_i = generation-demand -charge+discharge-ev_charge+ev_discharge-hp.
-            inj_coef = []
+            inj_coef, qinj_coef = [], []
             for i in range(N):
                 ci = np.zeros(nu[i])
                 for name, sign in [('charge',-1),('discharge',1),('ev_charge',-1),
                                    ('ev_discharge',1),('hp_power',-1)]:
                     ci[controls[i][name]] = sign
                 inj_coef.append(ci)
+                qi = np.zeros(nu[i])
+                for name in q_names[i]:
+                    qi[controls[i][name]] = 1.
+                qi[controls[i]['hp_power']] = -q_fixed[i][1]
+                qinj_coef.append(qi)
             flow_coeff = [[L[k,i]*inj_coef[i] for i in range(N)] for k in range(len(f0))]
-            line_limit = float(data['line_limit_mva']) * math.cos(math.pi/8) # original 8-sided polygon at Q=0
+            q_coeff = [[L[k,i]*qinj_coef[i] for i in range(N)] for k in range(len(f0))]
+            line_limit = float(data['line_limit_mva']) * math.cos(math.pi/8)   # 8-sided polygon as in network.py
             for k, edge in enumerate(grid['branches']):
                 shr.append(flow_coeff[k]); shb.append(line_limit - const_flow[k]); labels.append(f'flow_{edge}_upper')
                 shr.append([-v for v in flow_coeff[k]]); shb.append(line_limit + const_flow[k]); labels.append(f'flow_{edge}_lower')
+                for side in (1, 2, 3, 5, 6, 7) if reactive else ():
+                    ca, sa = math.cos(side * math.pi / 4), math.sin(side * math.pi / 4)
+                    shr.append([ca * p_ + sa * q_ for p_, q_ in zip(flow_coeff[k], q_coeff[k])])
+                    shb.append(line_limit - ca * const_flow[k] - sa * const_q[k]); labels.append(f'flow_{edge}_side{side}')
             for bus in range(grid['bus_count']):
                 if bus == grid['root']:
                     continue
-                voltage_const = float(grid['root_voltage'])**2 - drop[bus] @ const_flow
-                voltage_coef = [-sum(drop[bus,k] * flow_coeff[k][i] for k in range(len(f0)))
+                voltage_const = float(grid['root_voltage'])**2 - drop[bus] @ const_flow - qdrop[bus] @ const_q
+                voltage_coef = [-sum(drop[bus,k] * flow_coeff[k][i] + qdrop[bus,k] * q_coeff[k][i]
+                                     for k in np.flatnonzero(drop[bus] + qdrop[bus]))
                                 for i in range(N)]
                 v_hi = float(grid['voltage_max'][bus]) ** 2
                 v_lo = float(grid['voltage_min'][bus]) ** 2
@@ -382,7 +436,7 @@ def assemble_game(data: dict, *, grid: dict | None = None,
     kwargs = dict(A=A,B=B,Q=Q,R=R,P=P,c=c,q=q,r=r,p=p,
                   C_x=C_x,b_x=b_x,C_loc=C_loc,b_loc=b_loc,C_u=C_u,b_u=b_u)
     return dict(kwargs=kwargs, x0=x0, state_index=state_index, state_names=state_names,
-                controls=controls, peers=peers, shared_labels=shared_labels,
+                controls=controls, peers=peers, trade_names=trade_names, shared_labels=shared_labels,
                 choices=dict(clearing_epsilon_kw=clearing_epsilon_kw,
                              state_regularization=state_regularization,
                              input_regularization=input_regularization), grid=grid)
@@ -392,27 +446,16 @@ def build_game(data: dict, *, grid: dict | None = None,
                clearing_epsilon_kw: float = 0.,
                state_regularization: float = 1e-9,
                input_regularization: float = 1e-9) -> GameBundle:
-    """Construct a *genuine* DynLQGameTV from existing scenario data."""
-    from dynect import DynLQGameTV
+    """Game matrices as a plain container (field names follow DyNECT's DynLQGameTV)."""
     a = assemble_game(data, grid=grid, clearing_epsilon_kw=clearing_epsilon_kw,
                       state_regularization=state_regularization,
                       input_regularization=input_regularization)
-    game = DynLQGameTV(**a['kwargs'])
+    game = SimpleNamespace(N=len(a['controls']), T_hor=len(a['kwargs']['A']), nx=len(a['x0']),
+                           nu=[len(c) for c in a['controls']], **a['kwargs'])
     return GameBundle(game, a['x0'], data, grid, a['state_names'], a['state_index'],
-                      a['controls'], a['peers'], a['shared_labels'], a['choices'])
+                      a['controls'], a['peers'], a['shared_labels'], a['choices'], a['trade_names'])
 
 
-def build_for_day(date_str: str, *, seed: int = 42, resolution_h: float = 0.5,
-                  lookahead_h: int = 24, clearing_epsilon_kw: float = 0.) -> GameBundle:
-    """The real scenario: config.py controls population and trading topology.
-
-    The first use may download SimBench/DWD/price data, as in the original code.
-    The feeder follows config.NETWORK_TOPOLOGY (see load_grid).
-    """
-    from scenarios import make_scenario_horizon
-    data = make_scenario_horizon(date_str, seed=seed, resolution_h=resolution_h,
-                                 lookahead_h=lookahead_h)
-    return build_game(data, grid=load_grid(), clearing_epsilon_kw=clearing_epsilon_kw)
 
 
 def unpack_controls(bundle: GameBundle, u) -> list[dict[str, np.ndarray]]:
@@ -443,98 +486,106 @@ def rollout_states(bundle: GameBundle, u) -> np.ndarray:
     return x
 
 
-def evaluated_costs(bundle: GameBundle, u, *, first_day: bool = True) -> np.ndarray:
-    """Legacy operating cost and terminal valuation, per prosumer [EUR].
+Q_NAMES = ('q_pv', 'q_batt', 'q_ev')
+COST_PARTS = ('grid', 'market', 'wear', 'fee', 'regularisation', 'reactive', 'storage_value')
 
-    This is NOT reconstructed from the VI pseudo-gradient, which lacks the
-    cross-player-only terms in individual state costs. It uses physical flows.
-    Tiny DyNECT regularisation (if used) is intentionally excluded here.
+
+def cost_components(bundle: GameBundle, u, *, first_day: bool = True) -> dict[str, np.ndarray]:
+    """Cost per prosumer [EUR], split. The sum is the cost J_i used everywhere.
+
+    grid            buy - sell            market  settlement at the P2P price (sale = negative)
+    wear            battery + EV          fee     trade fee on |trade|
+    regularisation  p_cost * (P^2 terms)  reactive  q_cost * (Q^2 terms)
+    storage_value  - value of stored BESS/EV energy
     """
     dt, data = float(bundle.data['dt']), bundle.data
-    T_end = int(data.get('T_eval',bundle.T)) if first_day else bundle.T
-    control = unpack_controls(bundle, u)
-    states = rollout_states(bundle, u)
-    costs = np.zeros(bundle.N)
+    Te = int(data.get('T_eval', bundle.T)) if first_day else bundle.T
+    control, states = unpack_controls(bundle, u), rollout_states(bundle, u)
+    buy_p, sell_p, p2p = (np.asarray(data[k], float)[:Te] for k in ('buy_price', 'sell_price', 'p2p_price'))
+    out = {k: np.zeros(bundle.N) for k in COST_PARTS}
     for i in range(bundle.N):
-        z = control[i]
-        for t in range(T_end):
-            trade = sum(z[f'trade_{j}'][t] for j in bundle.peers[i])
-            trade_abs = sum(z[f'trade_abs_{j}'][t] for j in bundle.peers[i])
-            costs[i] += dt * (
-                data['buy_price'][t] * z['buy'][t]
-                - data['sell_price'][t] * z['sell'][t]
-                - data['p2p_price'][t] * trade
-                + data['battery_cost'] * (z['charge'][t] + z['discharge'][t])
-                + data.get('ev_cost',0.) * (z['ev_charge'][t] + z['ev_discharge'][t])
-                + data.get('hp_cost',0.) * z['hp_power'][t]
-                + data.get('p_cost',0.) * (z['charge'][t]**2 + z['discharge'][t]**2
-                    + z['ev_charge'][t]**2 + z['ev_discharge'][t]**2
-                    + sum(z[f'trade_{j}'][t]**2 for j in bundle.peers[i]))
-                + data['trade_fee'] * trade_abs)
-        if (i,'ev') in bundle.state_index:
-            k = bundle.state_index[i,'ev']
-            if first_day or not data.get('ev_cyclic_soc',False):
-                costs[i] -= data['ev_terminal_price'] * (states[T_end,k] - states[0,k])
-        if first_day and (i,'bess') in bundle.state_index:
-            k = bundle.state_index[i,'bess']
-            battery_value = (data['ev_terminal_price'] * data['ev_eta_charge']
-                             / data['eta_charge'])
-            costs[i] -= battery_value * (states[T_end,k] - states[0,k])
-    return costs
+        z = {k: v[:Te] for k, v in control[i].items()}
+        net = [z[a] for a, _ in bundle.trade_names[i]]
+        out['grid'][i] = dt * (buy_p @ z['buy'] - sell_p @ z['sell'])
+        out['market'][i] = -dt * sum(p2p @ q for q in net)
+        out['wear'][i] = dt * (data['battery_cost'] * (z['charge'] + z['discharge']).sum()
+                               + data.get('ev_cost', 0.) * (z['ev_charge'] + z['ev_discharge']).sum()
+                               + data.get('hp_cost', 0.) * z['hp_power'].sum())
+        out['fee'][i] = dt * data['trade_fee'] * sum(z[b].sum() for _, b in bundle.trade_names[i])
+        out['regularisation'][i] = dt * data.get('p_cost', 0.) * sum(
+            float(v @ v) for v in (z['charge'], z['discharge'], z['ev_charge'], z['ev_discharge'],
+                                   *([z['net']] if 'net' in z else net)))
+        out['reactive'][i] = dt * data.get('q_cost', 0.) * sum(float(z[q] @ z[q]) for q in Q_NAMES if q in z)
+        if (i, 'ev') in bundle.state_index and (first_day or not data.get('ev_cyclic_soc', False)):
+            k = bundle.state_index[i, 'ev']
+            out['storage_value'][i] -= data['ev_terminal_price'] * (states[Te, k] - states[0, k])
+        if first_day and (i, 'bess') in bundle.state_index:
+            k = bundle.state_index[i, 'bess']
+            value = data['ev_terminal_price'] * data['ev_eta_charge'] / data['eta_charge']
+            out['storage_value'][i] -= value * (states[Te, k] - states[0, k])
+    return out
 
 
-def feeder_results(bundle: GameBundle, u) -> dict:
-    """Recompute the active-only feeder for an allocation (no reactive power)."""
-    if bundle.grid is None:
-        raise ValueError('No feeder configured')
+def evaluated_costs(bundle: GameBundle, u, *, first_day: bool = True) -> np.ndarray:
+    """J_i [EUR]: sum of cost_components."""
+    return sum(cost_components(bundle, u, first_day=first_day).values())
+
+
+def injections(bundle: GameBundle, u) -> tuple[np.ndarray, np.ndarray]:
+    """(P [kW], Q [kvar]) injection per prosumer and step, positive = export / capacitive."""
     z = unpack_controls(bundle, u)
-    T, N = bundle.T, bundle.N
-    inj = np.zeros((N,T))
-    for i in range(N):
-        inj[i] = (np.asarray(bundle.data['generation'][i]) - np.asarray(bundle.data['demand'][i])
-                  - z[i]['charge'] + z[i]['discharge'] - z[i]['ev_charge']
-                  + z[i]['ev_discharge'] - z[i]['hp_power'])
-    f0, L, drop = _feeder_maps(bundle.grid, bundle.data['agent_bus'])
-    pf = f0[:,None] + L @ inj
-    vsq = float(bundle.grid['root_voltage'])**2 - drop @ pf
-    vp = np.sqrt(np.maximum(vsq,0))
-    return dict(injection_kw=inj, line_p_mw=pf, voltage_pu=vp,
-                max_abs_line_mw=float(np.abs(pf).max()),
-                min_voltage_pu=float(vp.min()), max_voltage_pu=float(vp.max()),
-                max_congestion_mw=float(np.maximum(np.abs(pf)-bundle.data['line_limit_mva']*math.cos(math.pi/8),0).max()),
-                max_voltage_violation_pu=float(max(np.max(bundle.grid['voltage_min'][:,None]-vp),
-                                                  np.max(vp-bundle.grid['voltage_max'][:,None]),0)))
+    d = bundle.data
+    P = np.array([np.asarray(d['generation'][i], float) - np.asarray(d['demand'][i], float)
+                  - z[i]['charge'] + z[i]['discharge'] - z[i]['ev_charge'] + z[i]['ev_discharge']
+                  - z[i]['hp_power'] for i in range(bundle.N)])
+    Q = []
+    for i in range(bundle.N):
+        load, tan_hp = _q_fixed(d, i)
+        Q.append(sum((z[i][q] for q in Q_NAMES if q in z[i]), np.zeros(bundle.T)) - load - tan_hp * z[i]['hp_power'])
+    return P, np.array(Q)
 
 
-def to_static_gnep(bundle: GameBundle):
-    """Condense the *TV* game to a static GNEP at the actual initial state.
+def feeder_results(inj, grid: dict, agent_bus, line_limit_mva: float, *, reactive: bool = True) -> dict:
+    """Feeder check for given (P, Q) injections, same limits as the shared constraints.
 
-    The condensed state and local input constraints must each depend on just
-    one player's controls. This holds here (device states are independent).
-    Feeder and P2P coupling remains SHARED; do not assign it to local rows.
-    """
-    from dynect import MpAVI, StaticGNEP
-    mp = MpAVI.from_game(bundle.game)
-    avi = mp.at(bundle.x0)
-    T, N = bundle.T, bundle.N
-    n = [T*k for k in bundle.game.nu]
-    off = np.cumsum([0,*n]); sl = [slice(off[i],off[i+1]) for i in range(N)]
-    m = T * bundle.game.m_u
-    ash, bsh = avi.A[:m], avi.b[:m]
-    remaining, rem_b = avi.A[m:], avi.b[m:]
-    rows = [[] for _ in range(N)]
-    for k, r in enumerate(remaining):
-        owners = [i for i in range(N) if np.any(np.abs(r[sl[i]])>1e-10)]
-        if len(owners) != 1:
-            if not owners and rem_b[k] >= -1e-9:
-                continue  # trivially satisfied constant constraint
-            raise ValueError(f'Condensed non-shared constraint {k} has owners {owners}.')
-        rows[owners[0]].append(k)
-    gne = StaticGNEP(
-        Q=[[avi.H[sl[i],sl[j]].copy() for j in range(N)] for i in range(N)],
-        q=[avi.f[sl[i]].copy() for i in range(N)],
-        A_loc=[remaining[rows[i],sl[i]] for i in range(N)],
-        b_loc=[rem_b[rows[i]] for i in range(N)],
-        A_sh=[ash[:,sl[i]] for i in range(N)], b_sh=bsh,
-    )
-    return mp, avi, gne
+    max_loading: largest side of the 8-sided polygon / its limit (1 = limit reached)."""
+    p0, q0, L, Dp, Dq = _feeder_maps(grid, list(map(int, agent_bus)))
+    P = p0[:, None] + L @ np.asarray(inj[0], float)
+    Q = (q0[:, None] + L @ np.asarray(inj[1], float)) if reactive else np.zeros_like(P)
+    a = np.arange(8) * math.pi / 4
+    load = (np.cos(a)[:, None, None] * P + np.sin(a)[:, None, None] * Q).max(axis=0) / (
+        line_limit_mva * math.cos(math.pi / 8))
+    vsq = float(grid['root_voltage'])**2 - Dp @ P - Dq @ Q
+    keep = np.arange(grid['bus_count']) != grid['root']
+    hi = (grid['voltage_max'][:, None]**2 - vsq)[keep]
+    lo = (vsq - grid['voltage_min'][:, None]**2)[keep]
+    k, t = np.unravel_index(int(load.argmax()), load.shape)
+    return dict(max_loading=float(load.max()), worst_line=str(grid['branches'][k]), worst_t=int(t),
+                max_mva=float(np.hypot(P, Q).max()),
+                v_min=float(np.sqrt(vsq[keep].min())), v_max=float(np.sqrt(vsq[keep].max())),
+                voltage_margin=float(min(hi.min(), lo.min())),
+                within_limits=bool(load.max() <= 1 + 1e-7 and min(hi.min(), lo.min()) >= -1e-7))
+
+
+def aggregate_to_hour(data: dict, target_dt: float = 1.0):
+    """Aggregate 24h source data. This changes temporal resolution (not exact)."""
+    d = copy.deepcopy(data)
+    old_dt = float(d['dt'])
+    factor = int(round(target_dt / old_dt))
+    if factor < 1 or not np.isclose(factor * old_dt, target_dt, atol=1e-12):
+        raise ValueError('Target timestep must be an integer multiple of source timestep')
+    T0 = len(d['buy_price'])
+    Te = int(d.get('T_eval', T0))
+    if T0 % factor or Te % factor:
+        raise ValueError('Horizon and evaluation horizon must divide target timestep')
+    n = len(d['demand']); T = T0 // factor
+    for key in ('demand', 'generation', 'hp_base_power', 'hp_q_heat'):
+        d[key] = np.asarray(d[key],float).reshape(n,T,factor).mean(axis=2)
+    d['ev_driving_load'] = np.asarray(d['ev_driving_load'],float).reshape(n,T,factor).sum(axis=2)
+    av = np.asarray(d['ev_availability'],int).reshape(n,T,factor)
+    mixed = (av.min(axis=2) != av.max(axis=2))
+    d['ev_availability'] = av.min(axis=2).astype(int)  # conservative if mixed
+    for key in ('buy_price', 'sell_price', 'p2p_price'):
+        d[key] = np.asarray(d[key],float).reshape(T,factor).mean(axis=1)
+    d.update(dt=float(target_dt),resolution_h=float(target_dt),T=T,T_eval=Te//factor)
+    return d, mixed

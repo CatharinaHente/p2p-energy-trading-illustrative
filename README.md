@@ -1,357 +1,125 @@
-# P2P electricity trading with storage
+# P2P electricity trading: v-GNE vs fair GNEs
 
-Four prosumers, four hourly periods, solar generation, batteries and a
-prosumer trading graph.
+- Status, decisions, open points: `analysis/STATUS.md`
+- Question: who gains from local trading at the social optimum (= v-GNE), and what does a fairer GNE cost?
 
-| File | Contents |
-| --- | --- |
-| `main.py` | Explicit inputs, four examples and checks in `# %%` cells |
-| `prosumer.py` | One `add_prosumer()` function: energy balance, trades, batteries and cost |
-| `network.py` | Imports pandapower `case33bw()` and builds multi-period LinDistFlow constraints |
-| `algo_central.py` / `algo_ADMM.py` | Centralized optimization and distributed consensus ADMM |
-| `batch_main.py` | Batch simulations over dates for a `structures/<network>` setup |
-| `scenarios.py`, `pricing.py`, `trading.py`, `config.py` | Scenario data, prices, trading graph, global settings |
-| `strategic_GNE_selection/` | Fair GNE selection on the bilateral game (see its README); includes the `p2p/` LQ game adapter |
-| `docs/` | Summaries: `dynect_reductions.html` (DyNECT reductions), `gne_selection.html` (fair GNE selection), `networks_scenarios.html` (networks, populations, trading graphs) |
-| `populations/` | Prosumer populations per network (IEEE33 + SimBench lv3/lv5/lv6, N = 4, 8, 16, 32) |
+## Two campaigns (do not mix)
+
+| | current | first (Nov/Dec 2026) |
+|---|---|---|
+| folder | `structures_v2/` | `structures/` (read only, results on the Mac) |
+| markets | **pool** (baseline), cyclic, knn | cyclic, knn |
+| rules | SW, SW_IR, NBS, MM, LMM, KS, MM_cost, SW_a3, MM_a3 | SW, NBS, MM; part SW_IR, KS, TW |
+| solver | Clarabel, no licence | Gurobi |
+| weather | Hannover 02014, Luebeck 03086 | Kiel, Leipzig (mislabelled) |
+| prices | BDEW totals, EEG January tariffs | markup 0.218/0.231/0.245 |
+| days | same dates in all networks | shifted +0/+1/+2/+3 days |
+| code | `run_day.py`, `batch_runs.py` | commit `c8bc964` |
+
+## Study grid (current)
+
+| factor | values |
+|---|---|
+| network | ieee33, lv3, lv5, lv6 |
+| N | 4, 8, 16 (32 possible, later) |
+| market | pool: one net position q_i, sum q_i = 0; cyclic; knn with k = N/4 (N >= 8) |
+| price year | 2016, 2020, 2024 |
+| days | 7th, 14th, 21st of each month 2016 |
+| **structure-days** | 96 structures x 36 = **3456** |
+
+- Model: 48 h horizon (day + 24 h lookahead), 30 min steps, active + reactive power, one model for all rules
+- `structures_v2_24h_1h/`: same grid with 24 h, 1 h steps and per-trade `p_cost` (sensitivity)
+- Name: `<network>_<N>_<pool|cyclic|knnK>[_p2020|_p2024]`
 
 ## Run
 
-Python 3.10+ and an available Gurobi license:
-
 ```bash
-python -m pip install -r requirements.txt
-python main.py
+python strategic_GNE_selection/batch_runs.py --plan all36 --dry-run  # what is missing
+python strategic_GNE_selection/batch_runs.py --plan all36 --workers 3 # resumes; safe to stop
+python analysis/market_results.py                                    # tables + CSV
+python -m pytest strategic_GNE_selection -q                          # 23 tests, ~25 s
 ```
 
-For interactive use, open this folder in VS Code with the Python and Jupyter
-extensions, select the Python environment, and run the `# %%` cells in order.
-After setup, each of the four example cells can run separately.
+## Files
 
-Each of the four example cells produces image output. Every case exports a
-heatmap of bilateral P2P trades: each row is one stored edge orientation,
-positive values follow the displayed arrow and negative values flow in the
-reverse direction. It is displayed inline in an interactive session and
-exported to `results/<case>/<case>_p2p.{pdf,svg,tiff,png}`, with the plotted
-values written to `<case>_p2p_source_data.csv` in the same folder.
+| file | role | state |
+|---|---|---|
+| `config.py` | scenario switch; env vars `P2P_*` override | used |
+| `scenarios.py` | SimBench + DWD profiles → data dict | used |
+| `pricing.py`, `trading.py`, `network.py` | tariffs, trading graph, LinDistFlow | used |
+| `prosumer.py` | one prosumer, 48 h model with reactive power | first campaign |
+| `algo_central.py`, `algo_ADMM.py` | social optimum, consensus ADMM; no pool | first campaign |
+| `metrics.py` | no-trade baseline, TW/NBS/MM/JI/Var | first campaign |
+| `batch_main.py`, `batch_sweep.py` | one structure, full grid; no pool | first campaign |
+| `requirements.txt` | packages of the current env | |
 
-Every case also exports a feeder voltage profile — one line per period across
-all 33 `case33bw` buses, with the `[0.90, 1.10]` p.u. bounds and the prosumer
-buses marked — to `results/<case>/<case>_voltage_profile.{pdf,svg,tiff,png}`,
-with source data in `<case>_voltage_profile_source_data.csv`. For the
-`centralized_network`/`distributed_network` cases the feeder is a hard
-constraint of the optimization, so the profile is exactly what the solver
-enforced. For the plain `centralized`/`distributed` cases (no network
-constraints), `network.evaluate_feeder()` runs a deterministic LinDistFlow
-forward/backward sweep *after* the fact, from the buy/sell/battery schedule's
-implied bus injections, purely to check whether the unconstrained trades would
-have violated the feeder — it never changes the schedule. Both paths also flag
-line thermal congestion (`|S| > line_limit_mva`) alongside the voltage check;
-`main.py`'s final cell prints the voltage range and both flags for every case
-and asserts no violation/congestion only for the two cases where the network
-was actually enforced. `scale` (currently 80) is deliberately picked past the
-point where the plain `centralized`/`distributed` cases start sagging below
-the `0.90` p.u. floor, so that check is illustrative rather than always
-`False`: `centralized_network`/`distributed_network` stay feasible across
-this range by actively holding voltage at exactly `0.90` p.u. (the
-constraint binds) instead of sagging further — the point of running the
-network-aware cases at all.
+| folder | content |
+|---|---|
+| `strategic_GNE_selection/` | fair GNE computation |
+| `analysis/` | metrics, notebooks, figures, status |
+| `populations/` | prosumers per network |
+| `prices/`, `weather/` | cached inputs |
+| `structures_v2/` | current results (git-ignored) |
+| `structures/` | first campaign: sweep logs, results only on the Mac |
+| `logs/` | fair-GNE run logs and job lists |
+| `docs/` | 3 HTML pages, partly outdated; DyNECT page = material for the thesis section |
 
-Every case also exports a per-prosumer net-flow chart: one panel per
-prosumer, each with two net bars per period — grid (buy minus sell) and P2P
-(import minus export), positive above zero for a net purchase, negative below
-for a net sale — plus battery state of charge, as a line on a second axis, to
-`results/<case>/<case>_energy_balance.{pdf,svg,tiff,png}`, with source data
-(one row per prosumer per period, including `soc_start_pct`/`soc_end_pct`) in
-`<case>_energy_balance_source_data.csv`. SOC is plotted as a percentage of
-that prosumer's own `battery_capacity` rather than kWh, so the right axis is
-the same `0-100%` scale on every panel even though the four prosumers have
-different capacities; the left (power) axis is still scaled independently per
-panel, since net grid/P2P flows aren't naturally comparable across prosumers
-the way SOC is.
+## Setup
 
-This went through several revisions. It started as a stacked area against
-only a system-wide demand line, adapted from the "P2P impact" chart in
-[d-vf/P2PEnergyTrading](https://github.com/d-vf/P2PEnergyTrading) — whose P2P
-trades bypass the external grid and so are additive there, unlike the
-reciprocal, net-zero trades here — but that hid the battery-charging term and
-implied a continuous ramp between four discrete hours. An aggregate diverging
-bar chart (generation/discharge/buy vs. demand/charge/sell) fixed both, but
-summed away the one thing that matters for a P2P market — which prosumer is a
-net buyer or seller. A per-prosumer version of that same 8-category chart
-fixed that, but was too busy to read at a glance. The current version keeps
-only what a P2P reader needs per prosumer — grid vs. peer reliance, and the
-battery level that reliance is buying — with generation/demand/charge/sell
-still fully recoverable from `summary.json` and the CSV.
+```bash
+uv venv --python 3.10 .venv
+uv pip install --python .venv/Scripts/python.exe -r requirements.txt   # Mac: .venv/bin/python
+```
 
-## Mathematical model
+- Current campaign: no Gurobi licence, no DyNECT, no internet needed
+- `gurobipy` is only imported; a licence is needed only for the first-campaign scripts
+- Results to the Mac: copy `structures_v2/`
 
-The example has four prosumers and four one-hour periods. Demand and solar
-generation are fixed inputs; grid exchanges, peer trades and battery schedules
-are decisions. Edit the inputs in `main.py`. Demand/generation rows represent
-prosumers and columns represent periods.
+## Model
 
-### Variables and notation
-
-Let $i$ index prosumers, $j\in\mathcal N_i$ their trading neighbours, and
-$t=0,\ldots,T-1$ the periods. The interval length is $\Delta t$ hours.
-
-| Symbol | Code in `prosumer.py` | Meaning |
-| --- | --- | --- |
-| $b_{i,t}\ge0$ | `buy[t]` | Grid purchase, kW |
-| $s_{i,t}\ge0$ | `sell[t]` | Grid sale, kW |
-| $q_{ij,t}$ | `trade[j,t]` | Signed peer trade: positive means $i$ sells to $j$, kW |
-| $c_{i,t},d_{i,t}\ge0$ | `charge[t]`, `discharge[t]` | Battery charging/discharging power, kW |
-| $e_{i,t}\ge0$ | `soc[t]` | Stored energy, kWh (not a percentage) |
-| $G_{i,t},D_{i,t}$ | `generation[i][t]`, `demand[i][t]` | Fixed generation and demand, kW |
-
-### Cost function
-
-Each prosumer's total cost over the horizon is
+Cost of prosumer i over the horizon, EUR:
 
 $$
-J_i=\Delta t\sum_{t=0}^{T-1}\left[
-\lambda_t^{\mathrm{buy}}b_{i,t}
--\lambda_t^{\mathrm{sell}}s_{i,t}
--\pi_t\sum_{j\in\mathcal N_i}q_{ij,t}
-+\kappa(c_{i,t}+d_{i,t})
-+\mu\sum_{j\in\mathcal N_i}|q_{ij,t}|\right].
+J_i=\Delta t\sum_t\Big[\lambda^{buy}_t b_t-\lambda^{sell}_t s_t-\pi_t\sum_j q_{ij,t}
++c_{bat}(c_t+d_t)+c_{ev}(c^{ev}_t+d^{ev}_t)+\mu\sum_j|q_{ij,t}|
++p\,(c_t^2+d_t^2+(c^{ev}_t)^2+(d^{ev}_t)^2+\sum_j q_{ij,t}^2)+q_c\,(\text{Q terms})\Big]
+-\lambda^{term}(e^{ev}_T-e^{ev}_0)
 $$
 
-The code uses `buy_price`, `sell_price`, `p2p_price` and `battery_cost` for
-$\lambda^{\mathrm{buy}}$, $\lambda^{\mathrm{sell}}$, $\pi$ and $\kappa$.
-The parameter `trade_fee` is $\mu$. All are in EUR/kWh. The last two terms
-include a linear battery throughput cost and a small absolute-volume trade fee.
-A positive peer sale reduces the seller's cost; the buyer pays the same amount.
-Prices are specified inputs, not optimized market-clearing prices.
+- q_ij > 0: i sells to j; reciprocity q_ij + q_ji = 0
+- Balance: PV + buy + discharge + EV discharge = demand + sell + charge + EV charge + HP + Σ_j q_ij
+- `cost`: full horizon, optimised. `cost_eval`: first 24 h + value of stored BESS/EV energy, reported
 
-The centralized problem minimizes $\sum_i J_i$ subject to the constraints
-below. Since each pair uses the same price and reciprocal trades, peer payments
-cancel in the aggregate objective; they still affect individual costs.
+| parameter | value |
+|---|---|
+| battery and EV wear cost | 0.005 EUR/kWh |
+| trade fee μ | 0.001 EUR/kWh |
+| `p_cost` | 1e-3 EUR/kW²h, regularisation on storage power and on the **net** traded power, same in pool and bilateral; stored separately per result |
+| `q_cost` | 1e-4 EUR/kvar²h, regularisation of q_pv, q_batt, q_ev |
+| BESS SOC | 10-95 %, start = end = 30 % |
+| EV SOC floor | 30 % winter, 20 % otherwise; start 90 %; V2G on |
+| EV capacity factor | 0.8 winter, 1.0 otherwise |
+| EV driving | 35 km/day, 0.17 (winter) / 0.15 kWh/km |
+| efficiencies BESS, EV | 0.95 each way |
+| indoor temperature | 19-23 °C, start 20 °C |
+| λ^term | median buy price / 0.95 |
+| grid limit, trade limit | 10×, 5× max demand |
+| voltage limits | 0.90-1.10 p.u. (some buses lower max) |
+| line, BESS, EV rating | 8-sided polygon, inner (cos π/8 = 0.924) |
 
-### Prosumer constraints — `add_prosumer()`
+- `ev_dod_max` in `scenarios.py`: not used
+- ADMM: first campaign only
 
-Energy balance, for each prosumer and period:
+| tariff, ct/kWh | 2016 | 2020 | 2024 | source |
+|---|---|---|---|---|
+| mean household price | 29.75 | 32.26 | 40.09 | BDEW Strompreisanalyse 10/2026, p. 12-13 |
+| fixed part | 26.28 | 28.62 | 30.68 | total - (1 + VAT) x mean spot |
+| feed-in (<= 10 kWp, January) | 12.31 | 9.87 | 8.20 | BNetzA; 2020: energieatlas.bayern.de |
 
-$$
-G_{i,t}+b_{i,t}+d_{i,t}
-=D_{i,t}+s_{i,t}+c_{i,t}+\sum_{j\in\mathcal N_i}q_{ij,t}.
-$$
+- buy = (1 + VAT) x max(spot, 0) + fixed; market price = (buy + sell) / 2
 
-Battery dynamics and boundary conditions:
+ADMM: ρ = 10 (adaptive ×2 / ÷2 every 10 iterations), tolerance 1e-5, batch without feeder.
 
-$$
-e_{i,t+1}=e_{i,t}+\Delta t\left(\eta_c c_{i,t}-\frac{d_{i,t}}{\eta_d}\right),
-\qquad e_{i,0}=e_i^{\mathrm{init}},\qquad e_{i,T}=e_i^{\mathrm{init}}.
-$$
+## Results
 
-The terminal condition prevents using initial battery energy for free without
-restoring it. In the supplied example, batteries start and end at 30% of
-`battery_capacity` (`initial_soc_fraction` in `main.py`) rather than empty —
-`initial_soc=0` was an earlier, unrealistic choice of input (real batteries
-keep a depth-of-discharge margin and are not dispatched to a literal 0%
-state of charge); the cyclic terminal condition itself is unchanged and is a
-standard, deliberate assumption (the schedule must be repeatable day to
-day), not something specific to the empty-battery choice.
-
-Variable bounds:
-
-$$
-\begin{aligned}
-0\le b_{i,t},s_{i,t}&\le\overline P^{\mathrm{grid}},\\
--\overline Q\le q_{ij,t}&\le\overline Q,\\
-0\le c_{i,t},d_{i,t}&\le\overline P_i^{\mathrm{bat}},\\
-\underline\alpha\,\overline E_i\le e_{i,t}&\le\overline\alpha\,\overline E_i.
-\end{aligned}
-$$
-
-The corresponding inputs are `grid_limit`, `trade_limit`, `battery_power`,
-`battery_capacity`, `initial_soc`, `soc_min_fraction` ($\underline\alpha$),
-`soc_max_fraction` ($\overline\alpha$), `eta_charge`, `eta_discharge` and
-`dt`. The supplied example keeps `soc` within `[10%, 95%]` of capacity
-(`soc_min_fraction=.1`, `soc_max_fraction=.95` in `main.py`) rather than the
-full `[0%, 100%]` range — real batteries are not run down to a literal 0% or
-charged to a literal 100% state of charge (depth-of-discharge/overcharge
-margin for cycle life), and `initial_soc` (30% of capacity) must lie inside
-this tighter range. Set capacity, battery power and initial energy to zero to
-disable storage. The battery model is continuous and convex: simultaneous
-charging/discharging is not explicitly forbidden, nor is an asymmetric
-charge/discharge power limit modeled (`battery_power` bounds both
-directions equally). Simultaneous grid buying/selling is also not explicitly
-forbidden; the supplied import tariff exceeds the export tariff.
-
-### Peer-market constraints — `algo.py`
-
-Each trading edge requires reciprocal contracts in every period:
-
-$$
-q_{ij,t}+q_{ji,t}=0.
-$$
-
-The supplied undirected trading graph is the four-node cycle
-
-$$
-\mathcal E_{\mathrm{P2P}}=\{(0,1),(1,2),(2,3),(0,3)\}.
-$$
-
-An edge means that the two prosumers may trade; it does not prescribe the
-direction. For the stored orientation $(i,j)$, $q_{ij,t}>0$ means $i$ sells to
-$j$, while $q_{ij,t}<0$ means $j$ sells to $i$. The small absolute-volume
-`trade_fee` discourages unnecessary circulating trades when several allocations
-have the same physical system cost. This trading graph is independent of the
-33-bus electrical feeder topology.
-The centralized solver adds these as equality constraints. The distributed
-solver enforces them through edge-consensus ADMM.
-
-### Optional pandapower 33-bus constraints — `network.py`
-
-The network is loaded with `pandapower.networks.case33bw()`. The code does not
-contain a handwritten list of buses, lines, impedances or loads. It reads:
-
-- bus nominal voltages and voltage limits from `net.bus`;
-- the slack bus and voltage from `net.ext_grid`;
-- active/reactive demands from `net.load`;
-- line endpoints, lengths, resistance and reactance from `net.line`.
-
-Only in-service lines are used. In `case33bw()` this gives 33 buses and 32
-radial branches; the five normally open tie lines are excluded. The original
-case loads remain in place, and the four prosumers are additional resources
-at zero-based bus indices `[5, 11, 17, 32]`.
-
-The physical injection of prosumer $i$ is
-
-$$
-p_{i,t}=G_{i,t}-D_{i,t}-c_{i,t}+d_{i,t}
-=s_{i,t}-b_{i,t}+\sum_jq_{ij,t}.
-$$
-
-Physical injections are aggregated by bus. Peer contracts are not line flows.
-Let $P_{uv,t}$ and $Q_{uv,t}$ denote active and reactive branch flow in MW and
-Mvar, $v_{b,t}$ squared voltage in p.u., $P_b^L,Q_b^L$ the imported
-`case33bw()` load, and $\beta(i)$ prosumer $i$'s bus. Prosumers operate at unity
-power factor in this example. The implemented lossless LinDistFlow equations are
-
-$$
-\begin{aligned}
-P_{uv,t}&=\sum_{w:(v,w)\in\mathcal E}P_{vw,t}
-+P_v^L-10^{-3}\sum_{i:\beta(i)=v}p_{i,t},\\
-Q_{uv,t}&=\sum_{w:(v,w)\in\mathcal E}Q_{vw,t}+Q_v^L,\\
-v_{v,t}&=v_{u,t}-\frac{2(r_{uv}P_{uv,t}+x_{uv}Q_{uv,t})}{V_{\mathrm{base},u}^2}.
-\end{aligned}
-$$
-
-The factor $10^{-3}$ converts prosumer injections from kW to MW. Line
-resistance and reactance are obtained as the imported per-kilometre values
-multiplied by imported line length.
-
-The limits are
-
-$$
-P_{uv,t}^2+Q_{uv,t}^2\le\overline S^2,
-\qquad \underline V_v^2\le v_{v,t}\le\overline V_v^2,
-\qquad v_{0,t}=1.
-$$
-
-Voltage bounds come from `net.bus`. `case33bw()` uses placeholder line-current
-ratings (`max_i_ka=99999`), so they are not meaningful thermal limits. The
-example therefore exposes `line_limit_mva=5.0` in `main.py` as a study setting
-for $\overline S$, rather than presenting the placeholder as physical data.
-
-This is the standard balanced Baran--Wu 33-bus case represented by a lossless
-LinDistFlow approximation inside Gurobi. It is not a nonlinear AC power flow.
-Battery decisions change physical injections, so network constraints can affect
-the battery schedule.
-
-## Algorithms and results
-
-Both solvers call the same prosumer function. The centralized solver adds
-reciprocity and optional network constraints. Distributed ADMM alternates
-local optimization, reciprocal-trade projection and, for network cases, a
-DSO projection of physical injections onto feeder constraints. Battery
-schedules therefore participate in network coordination.
-
-`results/<case>/summary.json` contains purchases, sales, trades, charging,
-discharging, SOC, costs and network results. Variables also remain available
-in the interactive session. `reference_results/` contains checked outputs.
-The final cell checks energy balance, battery dynamics, trade reciprocity and
-aggregate cost agreement. Individual schedules can differ at equal cost.
-
-### Distributed local subproblem — `algo.py`'s `distributed()`
-
-Consensus ADMM decomposes the same problem `centralized()` solves (minimize
-$\sum_iJ_i$ subject to $q_{ij,t}+q_{ji,t}=0$, plus the feeder equations when
-`with_network=True`) into a per-agent local step, a market projection, and
-— for network cases — a DSO projection, repeated until both the primal and
-dual residuals fall below `tolerance`. Let $z_{ij,t}$ be the shared
-consensus value for edge $(i,j)$ at period $t$, $u_{ij,t}$ agent $i$'s own
-scaled dual for its trade with $j$, and $\rho$ the penalty parameter (`rho`
-in code, default $0.5$).
-
-**Local step** (agent $i$; one small independent Gurobi model per agent —
-the `for i,(m,a) in enumerate(...)` loop): minimize the agent's own
-operating cost plus a quadratic penalty pulling its trade decisions toward
-last iteration's consensus target, subject only to that agent's own
-constraints from `add_prosumer()` — no other agent's variables appear:
-
-$$
-\min_{q_{ij,t},\,b_{i,t},\,s_{i,t},\,c_{i,t},\,d_{i,t},\,e_{i,t}}\quad
-J_i+\frac{\rho}{2}\sum_{j\in\mathcal N_i,\,t}\bigl(q_{ij,t}-z_{ij,t}+u_{ij,t}\bigr)^2
-\;\Bigl[+\frac{\rho}{2}\sum_t\bigl(p_{i,t}-\sigma_{i,t}+\omega_{i,t}\bigr)^2\Bigr].
-$$
-
-The bracketed term (and $\sigma,\omega$ below) appears only when
-`with_network=True`; $\sigma_{i,t}$ is the DSO's consensus copy of the
-physical injection $p_{i,t}$ and $\omega_{i,t}$ its scaled dual (code
-`s`/`w`), distinct from the grid-sale variable $s_{i,t}$.
-
-**Market projection** (closed form, no optimization — the `# Market
-projection` step): average the two agents' local proposals for each edge
-into one shared value, so the reciprocity constraint gets a single common
-multiplier instead of two agent-specific ones:
-
-$$
-z_{ij,t}\leftarrow\tfrac12\bigl(q_{ij,t}+u_{ij,t}-q_{ji,t}-u_{ji,t}\bigr),
-\qquad z_{ji,t}\leftarrow-z_{ij,t}.
-$$
-
-This symmetric averaging is what makes the fixed point a *variational* GNE
-of the underlying bilateral-trading game rather than a general one: without
-it, $i$ and $j$ could settle on different shadow prices for the same
-reciprocity constraint.
-
-**DSO projection** (network case only, one small QP — the `dso_projection`
-model): project the agents' reported injections onto the feeder-feasible
-set defined by `add_network()`:
-
-$$
-\sigma_t\leftarrow\arg\min_{\sigma_t\ \text{feeder-feasible}}
-\sum_i\bigl(\sigma_{i,t}-p_{i,t}-\omega_{i,t}\bigr)^2.
-$$
-
-**Dual update:**
-
-$$
-u_{ij,t}\leftarrow u_{ij,t}+q_{ij,t}-z_{ij,t},
-\qquad
-\omega_{i,t}\leftarrow\omega_{i,t}+p_{i,t}-\sigma_{i,t}.
-$$
-
-Iteration stops once both the primal residual ($\|q-z\|$, and
-$\|p-\sigma\|$ for network cases) and the dual residual
-($\rho\|z^{(k+1)}-z^{(k)}\|$, similarly for $\sigma$) drop below
-`tolerance`.
-
-**Why individual schedules can differ from the centralized solution at equal
-cost.** The linear `trade_fee` term in $J_i$ is convex but not *strictly*
-convex in the trade variables: rerouting a constant amount of trade around a
-cycle in $\mathcal E_{\mathrm{P2P}}$ can leave every agent's net position —
-and therefore every term of every agent's cost — unchanged. The centralized
-solver and ADMM can each land on a different point of that flat optimal
-face; both are correct, and `main.py`'s final cell only asserts agreement on
-the *aggregate* cost, not the individual allocation. A small strictly convex
-penalty added to $J_i$ (e.g. $\epsilon\sum_{j,t}q_{ij,t}^2$) would select a
-unique point on that face and make the two solvers agree at the individual
-level too, at the cost of a small, $\epsilon$-proportional perturbation to
-the true optimum — but ADMM's convergence rate turned out to be noticeably
-more sensitive to `rho` once that term is added, so it is not implemented
-here.
+See `analysis/STATUS.md`.
