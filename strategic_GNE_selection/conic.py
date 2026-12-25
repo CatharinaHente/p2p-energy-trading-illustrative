@@ -34,15 +34,32 @@ def tie_break(a=None):
 
 
 def _solve(P, q, A, b, cones, tag, ok=OK):
-    st = clarabel.DefaultSettings()
-    st.verbose = False
-    st.max_iter = 200
-    st.max_threads = 1                       # parallelism is over days (batch_runs.py)
-    for k in ('tol_gap_abs', 'tol_gap_rel', 'tol_feas'):
-        setattr(st, k, 1e-9)
-    s = clarabel.DefaultSolver(sp.triu(P, format='csc'), q, sp.csc_matrix(A), b, cones, st).solve()
-    if str(s.status) not in ok or not np.isfinite(s.x).all():
-        raise RuntimeError(f'{tag}: {s.status}')
+    # Retries only after a failure: same tolerances and constraints, other scaling / linear algebra.
+    # A retry must end with 'Solved'; a weaker accepted status is used only if no retry gets there.
+    weak = None
+    for attempt, (reg, equil) in enumerate(((None, None), (1e-8, 50), (1e-7, 10), (1e-7, 50), (1e-6, 50), (1e-9, 50), (1e-8, 0))):
+        st = clarabel.DefaultSettings()
+        st.verbose = False
+        st.max_iter = 200
+        st.max_threads = 1                   # parallelism is over days (batch_runs.py)
+        for k in ('tol_gap_abs', 'tol_gap_rel', 'tol_feas'):
+            setattr(st, k, 1e-9)
+        if reg is not None:
+            st.static_regularization_constant, st.equilibrate_max_iter = reg, max(equil, 1)
+            st.equilibrate_enable = equil > 0
+        s = clarabel.DefaultSolver(sp.triu(P, format='csc'), q, sp.csc_matrix(A), b, cones, st).solve()
+        if str(s.status) in ok and np.isfinite(s.x).all():
+            if not attempt:
+                break
+            if str(s.status) == 'Solved':
+                print(f'    {tag}: Solved at retry {attempt}, tolerance unchanged', flush=True)
+                break
+            weak = weak or s
+    else:
+        if weak is None:
+            raise RuntimeError(f'{tag}: {s.status}')
+        s = weak
+        print(f'    {tag}: only {s.status} after all retries', flush=True)
     return np.array(s.x), np.array(s.z), dict(status=str(s.status), iterations=int(s.iterations),
                                               gap=float(abs(s.obj_val - s.obj_val_dual)))
 

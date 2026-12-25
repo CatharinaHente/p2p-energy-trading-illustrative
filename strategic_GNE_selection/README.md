@@ -67,3 +67,5 @@
 - `gains`: 48 h = what the players minimise; GNE check, rules and certificates hold here
 - `gains_24h`: first 24 h + value of energy left in BESS/EV; `SW_IR`, `MM` can be slightly negative here
 - Heat pump: indoor temperature at midnight equal with and without trade (N = 8, 14 Jan, 14 Jun) → no heat term needed
+
+`run_sets.py`: N = 8, 20 random prosumer sets (pool) + 10 ring orders, 1080 days; `--list`, `--dry-run`, `--workers 3`. Waits for `batch_runs.py --plan all36`; `--now` skips the wait.

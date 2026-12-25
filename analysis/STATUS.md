@@ -87,3 +87,23 @@ Known limits: PV yield 575-697 kWh/kWp (typical for Germany: ~900-1000); househo
 ## Deleted 2026-12-22 (all in commit `c8bc964`)
 
 `.ipynb/`, `ieee33.ipynb`, `main.py`, `plots.py`, `fairness_optima.py`, `validated_versions.txt`, `own_criterion_check.*`, `run_sw_ir.py`, old GNE suite + 2 notebooks + tests, `p2p/vgne.py`, `p2p/fairness.py`, 3 finished log files
+
+## Added 2026-12-23
+
+| topic | state |
+|---|---|
+| other loads on the feeder | constant rated values (LV3/5/6: 331/409/441 kW); SimBench time series: max 144/186/186 kW, net min -90/-42/-6 kW incl. PV of other households |
+| effect on results | none found: N = 16, pool 2016/2024 + cyclic 2024, 31 cases, all saved rules: max loading 0.36 (LV) with real series, v 0.982-1.009, 0 violations; IEEE33 also with 0 kW other load. Not checked: kNN, N = 4/8, KS ideal points |
+| TODO | time-varying loads in `network.py` / `p2p/setup.py` after the campaign; recheck all schedules; re-solve only days with a violated limit; IEEE33 has no time series |
+| prosumer sets | `run_sets.py`: set01-20 (8 of 33, pool), ord01-10 (ring order), 12 days x 3 prices = 1080 days, results `structures_v2_sets/` |
+| NBS undefined | 2016-01-21, price 2020, N = 4 and 8: no gain from trade possible |
+
+## Added 2026-12-25
+
+| topic | state |
+|---|---|
+| open work | `TODO_2026-12-25.md` (repo root) |
+| solver failures | 3 of 3456 days, all kNN, price 2024, `NumericalError`: N = 16 lv5 2016-05-07 (ideal gain, whole day missing), N = 16 ieee33 2016-10-07 (MM_a3), N = 8 ieee33 2016-06-07 (MM_cost) |
+| fix | `conic.py`, `_solve`: retry only after a failure; same constraints, same 1e-9 target, other scaling / regularisation of the linear algebra |
+| solver status `AlmostSolved` | frequent for MM, LMM, KS, MM_a3, MM_cost (38-58 % of points): cone solver stopped before 1e-9. Points are then polished with exact best responses and certified independently |
+| accuracy of stored points, 3455 days | max constraint violation 5e-9, max best-response gain 6e-9 EUR, certified gap <= 9.2e-6 EUR (without the undefined NBS day), ideal gains <= 5.1e-5 EUR |
