@@ -107,3 +107,20 @@ Known limits: PV yield 575-697 kWh/kWp (typical for Germany: ~900-1000); househo
 | fix | `conic.py`, `_solve`: retry only after a failure; same constraints, same 1e-9 target, other scaling / regularisation of the linear algebra |
 | solver status `AlmostSolved` | frequent for MM, LMM, KS, MM_a3, MM_cost (38-58 % of points): cone solver stopped before 1e-9. Points are then polished with exact best responses and certified independently |
 | accuracy of stored points, 3455 days | max constraint violation 5e-9, max best-response gain 6e-9 EUR, certified gap <= 9.2e-6 EUR (without the undefined NBS day), ideal gains <= 5.1e-5 EUR |
+
+## Added 2026-12-28: prosumer groups and ring orders
+
+N = 8, ieee33, 12 days x 3 prices, 48 h; `python analysis/set_results.py` -> `set_results.csv`, `set_summary.csv`. Median PoF per label, then range over labels:
+
+| | 20 groups, pool: min / median / max | reference pool | 10 ring orders: min / median / max | reference ring |
+|---|---|---|---|---|
+| S(v-GNE), mean, EUR | 1.68 / 8.90 / 16.22 | 10.34 | 10.22 / 10.25 / 10.30 | 10.27 |
+| share with u >= 0, v-GNE | 0.59 / 0.73 / 0.86 | 0.75 | 0.69 / 0.71 / 0.75 | 0.71 |
+| PoF SW_IR | 0.4 / 0.8 / 5.2 % | 0.9 % | 1.0 / 1.1 / 1.2 % | 1.1 % |
+| PoF KS | 1.0 / 1.9 / 5.7 % | 2.0 % | 2.4 / 2.7 / 2.8 % | 2.7 % |
+| PoF MM | 1.1 / 3.1 / 5.7 % | 3.0 % | 4.0 / 4.4 / 5.0 % | 4.7 % |
+| PoF NBS | 1.1 / 2.9 / 5.7 % | 3.3 % | 4.0 / 4.2 / 4.6 % | 4.5 % |
+| PoF LMM | 1.1 / 3.3 / 5.8 % | 3.8 % | 4.7 / 5.4 / 6.7 % | 6.3 % |
+
+- order SW_IR < KS < {MM, NBS, LMM} in all 30 labels; SW_IR lowest by construction; MM, NBS, LMM change places
+- checks: 0 points not certified, max loading 0.939, no feeder limit active
